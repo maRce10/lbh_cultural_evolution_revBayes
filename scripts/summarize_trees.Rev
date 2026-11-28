@@ -1,0 +1,37 @@
+################################################################################
+#
+# RevBayes script: Cultural evolution under the fossilized birth-death model
+#
+# This file: Summarizes the posterior tree sample of one dataset as a maximum a
+#            posteriori (MAP) tree and/or a maximum clade credibility (MCC) tree,
+#            and reports how concentrated the posterior is on topologies.
+#
+#            In both summary trees, node labels are posterior clade
+#            probabilities (fraction of samples containing the clade), node ages
+#            are posterior means with 95% HPD intervals, and fossil tips carry
+#            the probability of being a sampled ancestor.
+#
+# Expects (set by MAP.sh): trees_file, burnin_frac, do_map, do_mcc,
+#                          map_file, mcc_file
+#
+# authors: B. Willink, M. Araya
+################################################################################
+
+# read the trees sampled by the MCMC, discarding the first burnin_frac of samples
+trace = readTreeTrace(trees_file, treetype="clock", burnin=burnin_frac)
+
+# number of distinct topologies in the (post burn-in) sample
+n_unique = trace.getUniqueTrees(credibleTreeSetSize=1.0, verbose=FALSE).size()
+print("N_UNIQUE_TOPOLOGIES", n_unique)
+
+# MAP tree: the most frequently sampled topology
+if (do_map) {
+    map_tree = mapTree(trace, positiveBranchLengths=TRUE, file=map_file)
+    print("MAP_TOPOLOGY_FREQUENCY", trace.getTopologyFrequency(map_tree, verbose=FALSE))
+}
+
+# MCC tree: the sampled tree whose clades have the highest product of posteriors
+if (do_mcc) {
+    mcc_tree = mccTree(trace, positiveBranchLengths=TRUE, file=mcc_file)
+    print("MCC_TOPOLOGY_FREQUENCY", trace.getTopologyFrequency(mcc_tree, verbose=FALSE))
+}

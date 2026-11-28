@@ -1,0 +1,33 @@
+###########################
+#   Minimal PPS example  #
+########################## 
+
+data <- readDiscreteCharacterData("example_with_gaps.nex") # any alignment with - and/or ?
+taxa <- data.taxa()
+n_branches <- 2 * data.ntaxa() - 3
+
+topology ~ dnUniformTopology(taxa)
+moves = VectorMoves()
+moves.append( mvNNI(topology, weight=5) )
+
+for (i in 1:n_branches) {
+bl[i] ~ dnExponential(10)
+moves.append( mvScale(bl[i], weight=1) )
+}
+
+psi := treeAssembly(topology, bl)
+seq ~ dnPhyloCTMC(tree=psi, Q=fnJC(4), type="DNA") # gapMatchClamped=TRUE by default
+seq.clamp(data)
+
+mymodel = model(psi)
+
+monitors = VectorMonitors()
+monitors.append( mnStochasticVariable(filename="out/test_v142.var", printgen=10) )
+mymcmc = mcmc(mymodel, monitors, moves)
+mymcmc.run(generations=2000)
+
+trace = readStochasticVariableTrace("out/test_v142.var", delimiter=TAB)
+pps = posteriorPredictiveSimulation(mymodel, directory="out/pps_v142", trace)
+pps.run(thinning=10)
+
+q()

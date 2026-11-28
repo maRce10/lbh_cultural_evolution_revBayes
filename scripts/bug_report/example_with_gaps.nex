@@ -1,0 +1,17 @@
+#NEXUS
+[ Minimal example for a RevBayes bug report: posteriorPredictiveSimulation
+  ignores gapMatchClamped since v1.3.1. Contains gaps (-) and missing data (?)
+  in known cells, so simulated alignments can be checked for the same pattern. ]
+
+BEGIN DATA;
+    DIMENSIONS NTAX=6 NCHAR=20;
+    FORMAT DATATYPE=DNA MISSING=? GAP=-;
+    MATRIX
+        taxon_1    ACGTACGTAC--ACGTACGT
+        taxon_2    ACGTACGTACGTACGTAC--
+        taxon_3    ACGAACGTAC--ACGAACGT
+        taxon_4    ACGAACCTACGTACGAAC--
+        taxon_5    ----ACCTACGTACGTACGT
+        taxon_6    ACGTACCTAGGTAC--ACGT
+    ;
+END;

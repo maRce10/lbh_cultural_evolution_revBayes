@@ -32,7 +32,11 @@ write(file=sim_pps_file, sep=",", append=FALSE,
       "Segregating-Sites",
       "Theta",
       "Tajima-D",
-      "Tajima-Pi")
+      "Tajima-Pi",
+      "Segregating-Sites Excluding Ambiguous",
+      "Theta Excluding Ambiguous",
+      "Tajima-D Excluding Ambiguous",
+      "Tajima-Pi Excluding Ambiguous")
 write(file=sim_pps_file, "\n", append=TRUE)
 
 ## one line per simulated data set
@@ -56,12 +60,17 @@ for ( i in 1:num_post_sims ) {
     theta           = fnWattersonsTheta( sim_data )
     tajima_d        = fnTajimasD( sim_data )
     tajima_pi       = fnTajimasPi( sim_data )
+    seg_sites_amb   = fnSegregatingSites( sim_data, excludeAmbiguous=TRUE )
+    theta_amb       = fnWattersonsTheta( sim_data, excludeAmbiguous=TRUE )
+    tajima_d_amb    = fnTajimasD( sim_data, excludeAmbiguous=TRUE )
+    tajima_pi_amb   = fnTajimasPi( sim_data, excludeAmbiguous=TRUE )
 
     write(file=sim_pps_file, append=TRUE, sep=",",
           num_inv, num_inv_amb, max_inv_bl, max_inv_bl_amb,
           max_pd, max_pd_amb, max_var_bl, max_var_bl_amb,
           min_pd, min_pd_amb, n_inv_b, n_inv_b_amb,
-          seg_sites, theta, tajima_d, tajima_pi)
+          seg_sites, theta, tajima_d, tajima_pi,
+          seg_sites_amb, theta_amb, tajima_d_amb, tajima_pi_amb)
     write(file=sim_pps_file, "\n", append=TRUE)
 }
 
@@ -85,7 +94,11 @@ write(file=emp_pps_file, sep=",", append=FALSE,
       "Segregating-Sites",
       "Theta",
       "Tajima-D",
-      "Tajima-Pi")
+      "Tajima-Pi",
+      "Segregating-Sites Excluding Ambiguous",
+      "Theta Excluding Ambiguous",
+      "Tajima-D Excluding Ambiguous",
+      "Tajima-Pi Excluding Ambiguous")
 write(file=emp_pps_file, "\n", append=TRUE)
 
 d = readDiscreteCharacterData(alignment)
@@ -106,10 +119,15 @@ seg_sites       = fnSegregatingSites( d )
 theta           = fnWattersonsTheta( d )
 tajima_d        = fnTajimasD( d )
 tajima_pi       = fnTajimasPi( d )
+seg_sites_amb   = fnSegregatingSites( d, excludeAmbiguous=TRUE )
+theta_amb       = fnWattersonsTheta( d, excludeAmbiguous=TRUE )
+tajima_d_amb    = fnTajimasD( d, excludeAmbiguous=TRUE )
+tajima_pi_amb   = fnTajimasPi( d, excludeAmbiguous=TRUE )
 
 write(file=emp_pps_file, append=TRUE, sep=",",
       num_inv, num_inv_amb, max_inv_bl, max_inv_bl_amb,
       max_pd, max_pd_amb, max_var_bl, max_var_bl_amb,
       min_pd, min_pd_amb, n_inv_b, n_inv_b_amb,
-      seg_sites, theta, tajima_d, tajima_pi)
+      seg_sites, theta, tajima_d, tajima_pi,
+          seg_sites_amb, theta_amb, tajima_d_amb, tajima_pi_amb)
 write(file=emp_pps_file, "\n", append=TRUE)

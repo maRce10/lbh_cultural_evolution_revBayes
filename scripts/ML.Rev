@@ -16,16 +16,18 @@ monitors = VectorMonitors()
 # 2. the tree #
 #monitors.append( mnFile(filename= base_str + ".trees", printgen=100, bd_tree) )
 
-pow_p = powerPosterior(mymodel, moves, monitors, output_file_name + ".out", cats=100)
-pow_p.burnin(generations=5000,tuningInterval=200)
-# for datasets that didin't converge
-pow_p.burnin(generations=10000,tuningInterval=200)
+# Run lengths (ml_burnin, ml_gens) are set by ML.sh: longer runs for datasets
+# with the full historical record.
+# All replicates write to the same power-posterior files, so only the last
+# replicate's stones are kept (enough for spot checks, far fewer files).
+pp_file = output_file_name + ".out"
 
-pow_p.run(generations=2000)
-# for datasets that didin't converge
-#pow_p.run(generations=3000)
-ss = steppingStoneSampler(file=output_file_name + ".out", powerColumnName="power", likelihoodColumnName="likelihood")
-ps = pathSampler(file=output_file_name  + ".out", powerColumnName="power", likelihoodColumnName="likelihood")
+pow_p = powerPosterior(mymodel, moves, monitors, pp_file, cats=100)
+pow_p.burnin(generations=ml_burnin, tuningInterval=200)
+
+pow_p.run(generations=ml_gens)
+ss = steppingStoneSampler(file=pp_file, powerColumnName="power", likelihoodColumnName="likelihood")
+ps = pathSampler(file=pp_file, powerColumnName="power", likelihoodColumnName="likelihood")
 print("SS_lnML", ss.marginal())
 print("PS_lnML", ps.marginal())
 

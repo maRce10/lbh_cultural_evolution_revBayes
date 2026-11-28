@@ -1,0 +1,41 @@
+################################################################################
+#
+# RevBayes script: Cultural evolution under the fossilized birth-death model
+#
+# This file: One long Metropolis-coupled MCMC run (settings from MCMC.Rev),
+#            for assessing convergence and estimating diversification
+#            parameters. Run it twice per dataset (run1, run2) with different
+#            seeds; MCMC_runs.sh does this. Writes
+#     <base_str>.log     all parameters
+#     <base_str>.trees   sampled trees
+#     <base_str>.done    marker: the run finished
+#
+# Expects (set by MCMC_runs.sh): fbd_tree, moves (from pps_model_Uexp.Rev),
+#     base_str, state_name, printgen, burnin_gens, run_gens, n_chains
+#
+# authors: B. Willink, M. Araya
+################################################################################
+
+# initialize the model object #
+mymodel = model(fbd_tree)
+
+monitors = VectorMonitors()
+
+# 1. the full model #
+monitors.append( mnModel(filename=base_str + ".log", printgen=printgen) )
+
+# 2. the tree #
+monitors.append( mnFile(filename=base_str + ".trees", printgen=printgen, fbd_tree) )
+
+# 3. progress and a few selected parameters, written to the run's log #
+monitors.append( mnScreen(printgen=10 * printgen, age_extant, num_samp_anc, origin_time) )
+
+# Metropolis-coupled MCMC: one run with heated chains (the second independent
+# run is a separate call, so each run gets its own files and can be resumed)
+mymcmc = mcmcmc(mymodel, monitors, moves, nruns=1, nchains=n_chains, tuneHeat=TRUE)
+
+mymcmc.burnin(generations=burnin_gens, tuningInterval=400)
+mymcmc.run(generations=run_gens, checkpointInterval=10000, checkpointFile=state_name)
+
+# Mark the run as finished (MCMC_runs.sh checks for this file)
+write(file=base_str + ".done", "done", append=FALSE)

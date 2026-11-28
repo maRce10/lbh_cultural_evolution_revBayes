@@ -1,0 +1,15 @@
+#NEXUS
+
+Begin data;
+Dimensions ntax=6 nchar=20;
+Format datatype=DNA missing=? gap=-;
+Matrix
+taxon_1   TCTTCTTGAGCAATACACAG
+taxon_2   ACCCCTGGAGCATCACAAAG
+taxon_3   GCCACCGATCCAGCACACAG
+taxon_4   TCCACCGATCCAGCACACAG
+taxon_5   TCCTCCGATCCAGCACACAG
+taxon_6   TGCTCTGATGCAAGACACAG
+;
+End;
+

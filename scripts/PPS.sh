@@ -172,22 +172,42 @@ source(\"${SCRIPT_DIR}/pps_Simulation.Rev\");"
       fi
     fi
 
-    # ---- stage 3: summary statistics and p-values (needs finished simulations)
+    # ---- stage 3: summary statistics, then p-values (needs finished simulations)
     if wants stats; then
       if [[ ! -f "${base}.sim_done" ]]; then
         echo "[skip] ${dataset}: stats needs finished simulations"; n_skip=$(( n_skip + 1 )); continue
       fi
       n_sims=$(find "$sim_dir" -mindepth 1 -maxdepth 1 -type d -name 'posterior_predictive_sim_*' | wc -l)
+      sim_csv="${ddir}/simulated_data.csv"
+      sim_clean="${ddir}/simulated_data_finite.csv"
+
+      # 3a: summary statistics of every simulated data set and of the observed data
       cmd="${vars}
 num_post_sims = ${n_sims};
-sim_pps_file = \"${ddir}/simulated_data.csv\";
+sim_pps_file = \"${sim_csv}\";
+emp_pps_file = \"${ddir}/empirical_data.csv\";
+source(\"${SCRIPT_DIR}/pps_DataSummary.Rev\");"
+      if ! run_stage stats "$cmd" || [[ ! -s "$sim_csv" ]]; then n_fail=$(( n_fail + 1 )); continue; fi
+
+      # 3b: drop simulations with an undefined statistic (inf/nan, e.g. Tajima's D
+      # when a simulated matrix has no segregating sites). The original file is kept.
+      n_dropped=$(awk -F',' -v out="$sim_clean" '
+        NR == 1 { print > out; next }
+        { for (i = 1; i <= NF; i++) if (tolower($i) ~ /^[+-]?(nan|inf)/) { bad++; next }
+          print > out }
+        END { print bad + 0 }' "$sim_csv")
+      echo "${n_dropped}" > "${ddir}/dropped_simulations.txt"
+      [[ "$n_dropped" -gt 0 ]] && echo "    dropped ${n_dropped} of ${n_sims} simulations with inf/nan values"
+
+      # 3c: p-values and effect sizes from the finite simulations
+      cmd="${vars}
+sim_pps_file = \"${sim_clean}\";
 emp_pps_file = \"${ddir}/empirical_data.csv\";
 outfileName  = \"${ddir}/data_pvalues_effectsizes.csv\";
-source(\"${SCRIPT_DIR}/pps_DataSummary.Rev\");
 source(\"${SCRIPT_DIR}/pps_PValues.Rev\");"
-      if run_stage stats "$cmd" && [[ -s "${ddir}/data_pvalues_effectsizes.csv" ]]; then
+      if run_stage pvalues "$cmd" && [[ -s "${ddir}/data_pvalues_effectsizes.csv" ]]; then
         n_run=$(( n_run + 1 ))
-        echo "    ${n_sims} simulated data sets summarized"
+        echo "    $(( n_sims - n_dropped )) simulated data sets used for p-values"
       else
         n_fail=$(( n_fail + 1 ))
       fi
@@ -197,7 +217,7 @@ source(\"${SCRIPT_DIR}/pps_PValues.Rev\");"
   done
  done
 done
-
+ 
 # --------------------- combine p-values across datasets ---------------------
 RESULTS="${OUT_DIR}/pps_results.tsv"
 printf "lek\talignment\thistorical\ttimes\tclock\tstatistic\tlower_1tailed\tupper_1tailed\ttwo_tailed\tmidpoint\teffect_size\n" > "$RESULTS"
@@ -208,7 +228,7 @@ for f in "${OUT_DIR}"/*/data_pvalues_effectsizes.csv; do
   awk -F',' -v OFS='\t' -v pre="${r_lek}\t${r_aln}\t${r_hist}\t${r_tim}\t${r_clk}" '
     NR > 1 && NF >= 6 { gsub(/\r/, ""); print pre, $1, $2, $3, $4, $5, $6 }' "$f" >> "$RESULTS"
 done
-
+ 
 # ------------------------------- summary ------------------------------------
 total=$(( SECONDS - total_start ))
 echo "Finished: $(date)"
@@ -218,3 +238,4 @@ echo "Combinations skipped for missing inputs: $(wc -l < "$MISSING") (see $MISSI
 awk -F'\t' 'NR>1 && $4==0 { n[$2]++; s[$2]+=$3 }
   END { for (k in n) printf "Mean time per dataset, %-5s: %s s over %d runs\n", k, int(s[k]/n[k]), n[k] }' "$TIMING"
 echo "P-values and effect sizes for all datasets: $RESULTS"
+ 

@@ -13,8 +13,12 @@ archive/output/revbayes_output_in_single_R_object.RDS
 # RevBayes command history
 history.txt
 
-# stepping stone output
-output/revbayes/marginal_likelihoods/stones/
+#  revbayes output
+output/revbayes/pps/*
+output/revbayes/marginal_likelihoods/*
+output/revbayes/mcmc_runs/*
+output/revbayes/tree_summaries/*
+output/revbayes/*.out
 
-# full pps output
-output/revbayes/pps/
+
+

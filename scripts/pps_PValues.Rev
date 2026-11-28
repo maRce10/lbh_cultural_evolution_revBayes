@@ -9,7 +9,7 @@
 
 
 ################### define statistic names #######################
-statID = v("Number Invariant Sites", "Number Invariant Sites Excluding Ambiguous", "Max Invariant Block Length", "Max Invariant Block Length Excluding Ambiguous", "Max Pairwise Difference", "Max Pairwise Difference Excluding Ambiguous", "Max Variable Block Length", "Max Variable Block Length Excluding Ambiguous", "Min Pairwise Difference", "Min Pairwise Difference Excluding Ambiguous", "Number Invariable Block", "Number Invariable Block Excluding Ambiguous", "Segregating-Sites", "Theta", "Tajima-D", "Tajima-Pi")
+statID = v("Number Invariant Sites", "Number Invariant Sites Excluding Ambiguous", "Max Invariant Block Length", "Max Invariant Block Length Excluding Ambiguous", "Max Pairwise Difference", "Max Pairwise Difference Excluding Ambiguous", "Max Variable Block Length", "Max Variable Block Length Excluding Ambiguous", "Min Pairwise Difference", "Min Pairwise Difference Excluding Ambiguous", "Number Invariable Block", "Number Invariable Block Excluding Ambiguous", "Segregating-Sites", "Theta", "Tajima-D", "Tajima-Pi", "Segregating-Sites Excluding Ambiguous", "Theta Excluding Ambiguous", "Tajima-D Excluding Ambiguous", "Tajima-Pi Excluding Ambiguous")
 
 ################### start of effect size calculations ########################
 
@@ -45,11 +45,12 @@ for (x in 1:simData.ncolumns()) {
     midpoint_p_value = lower_p_value + 0.5*equal_p_value
 
     ## 2-tailed
-    two_tail_p_value = 2 * (min(v(lower_p_value+equal_p_value, upper_p_value+equal_p_value)))
+    ## capped at 1: with many ties (e.g. observed = all simulated values) the
+    ## formula can exceed 1
+    two_tail_p_value = min( v(1, 2 * (min(v(lower_p_value+equal_p_value, upper_p_value+equal_p_value)))) )
 
     write(file=outfileName, statID[x], lower_p_value+equal_p_value, upper_p_value+equal_p_value, two_tail_p_value, midpoint_p_value, effect_size, sep=",", append=TRUE)
     write(file=outfileName, "\n", sep=",", append=TRUE)  
 
 }
 ################### end of effect size calculations ##########################
-
