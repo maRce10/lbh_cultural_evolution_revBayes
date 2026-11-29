@@ -20,7 +20,7 @@ monitors = VectorMonitors()
 # with the full historical record.
 # All replicates write to the same power-posterior files, so only the last
 # replicate's stones are kept (enough for spot checks, far fewer files).
-pp_file = output_file_name + ".out"
+pp_file = output_file_name + "_" + rep +  ".out"
 
 pow_p = powerPosterior(mymodel, moves, monitors, pp_file, cats=100)
 pow_p.burnin(generations=ml_burnin, tuningInterval=200)

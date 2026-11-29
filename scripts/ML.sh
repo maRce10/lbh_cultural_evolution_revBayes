@@ -71,6 +71,10 @@ OUT_DIR="./output/revbayes/marginal_likelihoods"
 RESUME="${RESUME:-0}"                        # 1 = skip runs with a finished log
 GENERATE_ONLY="${GENERATE_ONLY:-0}"          # 1 = write Rev scripts, then stop
 ONLY_HIST="${ONLY_HIST:-}"                   # e.g. full = run only those datasets
+ONLY="${ONLY:-}"                             # dataset name(s), comma-separated
+BURNIN="${BURNIN:-}"                         # override burnin for this call
+GENS="${GENS:-}"                             # override generations per stone
+
 
 leks=("BR1" "CCE" "HC1" "SUR" "TR1")
 aligns=("agnostic" "optimal" "prank")
@@ -239,6 +243,7 @@ for lek in "${leks[@]}"; do
       rev_script="${MODEL_DIR}/${dataset}.Rev"
       [[ -f "$rev_script" ]] || continue      # skipped in step 1
       [[ -z "$ONLY_HIST" || "$hist" == "$ONLY_HIST" ]] || continue
+      [[ -z "$ONLY" || ",${ONLY}," == *",${dataset},"* ]] || continue
 
       # Settings for this dataset
       if [[ "$hist" == "full" ]]; then
@@ -246,6 +251,8 @@ for lek in "${leks[@]}"; do
       else
         reps=("${reps_default[@]}"); burnin=$burnin_default; gens=$gens_default
       fi
+      [[ -n "$BURNIN" ]] && burnin=$BURNIN
+      [[ -n "$GENS"   ]] && gens=$GENS
       settings="burnin=${burnin} generations=${gens}"
 
       for rep in "${reps[@]}"; do
