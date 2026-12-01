@@ -14,6 +14,7 @@ archive/output/revbayes_output_in_single_R_object.RDS
 history.txt
 
 #  revbayes output
+# Ignore everything inside the directory
 output/revbayes/pps/*
 output/revbayes/marginal_likelihoods/*
 output/revbayes/mcmc_runs/*
@@ -21,4 +22,10 @@ output/revbayes/tree_summaries/*
 output/revbayes/*.out
 
 
-
+# Re-include specific files
+!output/revbayes/marginal_likelihoods/ml_results.tsv
+!output/revbayes/tree_summaries/**/all_Uexp_MCC.tre
+!output/revbayes/diagnostics_revbayes_output.csv
+!/output/revbayes/mcmc_runs/**/*run[0-9].log
+!/output/revbyes/mcmc_runs/**/*run[0-9].trees
+!output/revbayes/pps/pps_results.tsv

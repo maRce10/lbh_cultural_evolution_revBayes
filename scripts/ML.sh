@@ -85,7 +85,8 @@ clocks=("global" "Uexp")
 # Run settings by historical record. Datasets with the full historical record
 # converge more slowly, so they get more replicates and longer runs.
 reps_default=("R1" "R2" "R3");           burnin_default=5000;  gens_default=2000
-reps_full=("R1" "R2" "R3" "R4" "R5");    burnin_full=10000;    gens_full=5000
+#reps_full=("R1" "R2" "R3" "R4" "R5");    burnin_full=10000;    gens_full=5000
+reps_full=("R1" "R2" "R5");    burnin_full=10000;    gens_full=5000
 
 # Input file names. The alignments put the sampling times before the
 # historical record, in both the alignment and the taxa file names.

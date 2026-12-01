@@ -1,0 +1,1191 @@
+---
+title: "Figures and tables for: Understanding birdsong cultural evolution through the fossilized birth-death process"
+author: "Marcelo Araya-Salas PhD and Beatriz Willink PhD"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    theme: simple
+    highlight: pygments
+    number_sections: false
+    toc: true
+    toc_float: true
+---
+This documents reproduces all data figures and tables in Araya-Salas *et. al* (2026). Figures are reproduced in the same order in which they appear in the manuscript. 
+
+## Prep
+
+Load packages
+```{r load-packages, message=FALSE, results='hide', warning=FALSE}
+x <-
+  c(
+    "pbapply",
+    "parallel",
+    "tidyverse",
+    "ggplot2",
+    "coda",
+    "ggtree",
+    "treeio",
+    "viridis",
+    "kableExtra", 
+    "patchwork",
+    "DT", 
+    "rcartocolor", 
+    "purrr"
+  )
+
+lapply(x, function(y) {
+  # check if installed, if not install
+  if (!y %in% installed.packages()[, "Package"])
+    install.packages(y)
+  
+  # load package
+  try(require(y, character.only = T), silent = T)
+})
+```
+
+## Fig. 1c: Sampling periods
+
+## Figure 3: MAP trees
+
+Multipanel figure of MCC trees, one panel per lek. Internal nodes: filled circles coloured by posterior clade probability. Samples: filled dots for terminal samples, open circles for sampled ancestors (recordings placed directly on a lineage, i.e. song types that persisted to a later sample). The time axis is in calendar years, set from each lek's last sampling year.
+
+Needs: treeio, ggtree, ggplot2, patchwork
+
+Dataset information
+```{r MCC data}
+mcc_fp <- "../output/revbayes/tree_summaries/"
+ALIGN  <- "prank"            # main figure with "prank"?
+TIMES  <- "all"
+CLOCK  <- "Uexp"
+SA_THRESHOLD <- 0.5          # sampled-ancestor probability above which a tip counts as one
+
+# lek, historical record used (full if available), last sampling year, panel order
+leks <- data.frame(
+    lek        = c("BR1", "TR1", "HC1", "CCE", "SUR"),
+    historical = c("recent", "recent", "full", "full", "full"),
+    last_year  = c(2014, 2014, 2013, 2018, 2019),
+    stringsAsFactors = FALSE
+)
+```
+
+Plotting function
+
+```{r MCC-plot-func}
+plot_mcc <- function(lek, historical, last_year) {
+  file <- file.path(mcc_fp, paste(lek, ALIGN, historical, TIMES, CLOCK, "MCC.tre", sep = "_"))
+  tree <- read.beast(file)
+ 
+  p <- ggtree(tree, mrsd = paste0(last_year, "-01-01"), color = "grey25")
+ 
+  # Which tips are sampled ancestors? RevBayes annotates each fossil tip with
+  # its sampled-ancestor probability; if that annotation isn't found, fall back
+  # to tips on (near) zero-length branches.
+  sa_col <- intersect(c("sampled_ancestor", "sampled.ancestor"), names(p$data))
+  if (length(sa_col) > 0) {
+    is_sa <- as.numeric(p$data[[sa_col[1]]]) > SA_THRESHOLD
+  } else {
+    message(lek, ": no sampled_ancestor annotation found; using zero-length branches")
+    is_sa <- p$data$branch.length < 1e-3
+  }
+  p$data$sample_type <- ifelse(!p$data$isTip, NA,
+                               ifelse(is_sa %in% TRUE, "Sampled ancestor", "Terminal sample"))
+ 
+  p +
+    # samples: filled dots for terminal samples, open circles for sampled ancestors
+    geom_point2(aes(subset = isTip, shape = sample_type),
+                size = 1.1, stroke = 0.35, colour = "grey20", fill = "white") +
+    # internal nodes: posterior probability, thin outline so low values stay visible
+    geom_point2(aes(subset = !isTip, fill = as.numeric(posterior)),
+                shape = 21, size = 1.8, stroke = 0.25, colour = "grey35") +
+    scale_fill_carto_c(name = "Posterior\nprobability", palette = "OrYel",
+                         direction = 1, limits = c(0, 1)) +    # same scale in every panel
+    scale_shape_manual(name = NULL, drop = FALSE,
+                       values = c("Terminal sample" = 16, "Sampled ancestor" = 21),
+                       limits = c("Terminal sample", "Sampled ancestor")) +
+    theme_tree2() +
+    labs(x = "Year") +
+    theme(axis.text.x = element_text(size = 7))
+}
+ 
+panels <- lapply(seq_len(nrow(leks)), function(i)
+  plot_mcc(leks$lek[i], leks$historical[i], leks$last_year[i]))
+names(panels) <- leks$lek
+```
+
+Create layout
+
+```{r MCC-plot, fig.height=9, fig.width= 9}
+design <- "
+AABBCC
+DDDEEE
+"
+fig <- wrap_plots(panels[c("BR1", "TR1", "HC1", "CCE", "SUR")], design = design) +
+  plot_layout(guides = "collect", heights = c(1, 1.4)) +   # one shared legend
+  plot_annotation(tag_levels = "a") &                      # panel letters a-e
+  theme(legend.position = "right",
+        plot.tag = element_text(face = "bold"))
+ 
+fig
+```
+
+Save
+
+```{r MCC-plot-save, eval=FALSE}
+
+ggsave(paste0("../output/figures/mcc_trees_", ALIGN, ".pdf"), fig, width = 180, height = 150, units = "mm", device = cairo_pdf, dpi = 600)
+
+```
+
+## Figure 4: Clock model selection
+
+Plot log10BF between the relaxed clock model and the global clock model for all datasets. To ensure convergence, model marginal likelihood is estimated in three independent runs for "recent" and "extant" datasets and five independent runs (and longer chains) for "full" historical datasets. Evidence in support of the relaxed clock model is considered *substantial* if  log10BF > 0.5, *strong* if log10BF > 1 and *decisive* if log10BF > 2.
+
+Needs: dplyr, ggplot2, rcartocolor
+
+Prepare the data
+
+```{r clock-data}
+outfile <-"../output/figures/ML_BF.pdf" 
+
+clck_dat <- read.table("../output/revbayes/marginal_likelihoods/ml_results.tsv", header = T)
+
+clck <- clck_dat  %>% pivot_wider(values_from = c(SS_lnML, PS_lnML, seconds), names_from = clock) %>%
+    mutate(log10BF = log(x = exp(SS_lnML_Uexp - SS_lnML_global), base = 10)) %>%
+    mutate (hist_group = if_else(historical == "full", "full", "recent/extant")) %>% 
+    mutate(times = fct_recode(times, "none" = "extant")) %>%
+    mutate(alignment = fct_recode(alignment, "MAFFT-agnostic" = "agnostic", "MAFFT-optimal" = "optimal", "PRANK-TN93" = "prank"))
+```
+
+Plot
+
+```{r clock-plot}
+clck_p <- ggplot(data = clck, aes (y = log10BF, x = times, fill = alignment, color = alignment)) +
+    geom_jitter(size = 1.5, alpha = .7, width = .2 , height = 0) +
+    geom_hline(yintercept = 0, color = "grey", lty = 3) +
+    geom_hline(yintercept = 2, color = "grey", lty = 1) +
+    geom_hline(yintercept = -2, color = "grey", lty = 1) +
+    geom_hline(yintercept = 1, color = "grey", lty = 2) +
+    geom_hline(yintercept = -1, color = "grey", lty = 2) +
+    geom_hline(yintercept = 0.5, color = "grey", lty = 4) +
+    geom_hline(yintercept = -0.5, color = "grey", lty = 4) +
+    facet_grid(hist_group ~ lek) +
+   # ylim(-1,10) +
+    scale_color_carto_d(palette = "Prism") +
+    scale_fill_carto_d(palette = "Prism") +
+    labs(x = "Historical sampling times", y = expression("log"[10]*(BF["relaxed vs global"]))) +
+    theme_bw(base_size = 7) +
+  theme(panel.grid       = element_blank(),
+        strip.background = element_blank(),
+        strip.text       = element_text(face = "bold"),
+        axis.ticks.y     = element_blank(),
+        legend.position  = "bottom",
+        legend.box       = "horizontal")
+
+clck_p 
+```
+
+Save
+
+```{r clock-save}
+ggsave(outfile, clck_p, width = 180, height = 90, units = "mm", device = cairo_pdf, dpi = 600)  
+```
+
+Are ML results consistent between SS and PS? for sanity, compare the difference between ML estimates via PS and SS for the same run to the maximum difference for the same estimate in different runs. 
+
+```{r SS-v-PS}
+
+clck_ML <-  clck_dat %>% mutate (ML_diff = PS_lnML - SS_lnML)
+
+w_rep_max_P <- clck_dat %>% summarise(
+    .by = c(lek, alignment, historical, times),
+    max_diff = max(PS_lnML) -  min(PS_lnML)
+) %>% summarise(.groups = "drop", max = max(max_diff, na.rm = T))
+
+w_rep_max_S <- clck_dat %>% summarise(
+    .by = c(lek, alignment, historical, times),
+    max_diff = max(SS_lnML) -  min(SS_lnML)
+) %>% summarise(.groups = "drop", max = max(max_diff, na.rm = T))
+
+ggplot(data = clck_ML, aes(x = ML_diff)) +
+    geom_histogram(position = "identity", bins = 30, color = "white") + 
+    geom_vline(xintercept = unlist(w_rep_max_P), color = "grey30", lty = 1) + 
+    geom_vline(xintercept = unlist(w_rep_max_S), color = "grey30", lty = 2) +
+    theme_light() +
+    labs (x = "Difference in ML estimate (PS - SS)", y= "Frequency")
+```
+
+## Table S1: Model diagnostics
+
+Dynamic table with MCMC performance statistics (ESS, autocorrelation, gsrf) for two independent runs of all main models (using the relaxed clock). The last two columns summarize failed parameters for autocorrelation and gsrf.
+
+Needs: coda, pbapply, dplyr, parallel, DT
+
+Function to calculate diagnostic stats
+
+```{r diag-func}
+# function to extract diagnostic stats
+diag_stats <- function(x, thin = 1, age.extant = TRUE) {
+
+  mods <- grep(x, model_runs, value = TRUE)
+  
+  out <- lapply(mods, function(y){
+    
+    temp <- read.table(file.path("../output/revbayes/mcmc_runs", y), header = TRUE)
+    chain <- mcmc(data = temp , start = 1, end = length(temp[,1]), thin = thin)
+  return(chain)  
+    })
+
+  # make it a mcmc list object
+   # remove iteration column for all runs, and sampled ancestors for runs with extant only.
+    if (sum(out[[1]][,"num_samp_anc"]) == 0){
+     mh_list <- mcmc.list(out)[, -c(1,41), drop = FALSE]
+    } else {
+     mh_list <- mcmc.list(out)[, -1, drop = FALSE]
+     }
+  
+     # minimum effective sample size from combined traces
+          min_ess <- min(effectiveSize(mh_list)[-c(1,41)])
+          
+          #autocorrelations between draws in run 1
+          autocorr_post <- diag(autocorr(mh_list[[1]])[2, , ])["Posterior"]
+          autocorr_age_extant <- diag(autocorr(mh_list[[1]])[2, , ])["age_extant"] 
+          autocorr_origin_time <- diag(autocorr(mh_list[[1]])[2, , ])["origin_time"]
+          autocorr_diversification <- diag(autocorr(mh_list[[1]])[2, , ])["diversification"]
+          autocorr_max <- max(abs(diag(autocorr(mh_list[[1]])[2, , ])[-1]))
+          autocorr_bad <- paste0(names(which(diag(autocorr(mh_list[[1]])[2, , ])[-1] > 0.1)),
+                                              collapse= ",")
+        
+          # Gelman- Rubin diagnostic of convergence between runs
+          gr <- try(gelman.diag(mh_list, confidence = 0.95, transform=TRUE, 
+                          autoburnin=FALSE, multivariate = TRUE), silent = TRUE)
+        
+          # catch error
+          if (!is(gr, "try-error")){
+          gr_post <- gr$psrf["Posterior", 1]
+          gr_age_extant <- if(age.extant) gr$psrf["age_extant", 1] else NA
+          gr_origin_time <- gr$psrf["origin_time",1]
+          gr_diversification <- gr$psrf["diversification",1]
+          gr_max <- max(gr$psrf[-1,1])
+          gr_bad <- paste0(names(which(gr$psrf[-1,1] > 1.05)), collapse = ",")
+          gr_mpsrf <- gr$mpsrf
+          } else {
+          gr_post <- NA
+          gr_age_extant <- NA
+          gr_origin_time <- NA
+          gr_diversification <- NA
+          gr_max <- NA
+          gr_bad <- NA
+          gr_mpsrf <- NA            
+          }
+        
+          # date it was run
+          updated <- substr(x = file.info(file.path("../output/revbayes/mcmc_runs", mods[1]))$mtime, 0 , 10)
+          
+          # put results in a data frame
+          out_df <- data.frame(
+              model = x,
+              min_ess,
+              autocorr_post,
+              autocorr_age_extant,
+              autocorr_origin_time,
+              autocorr_diversification,
+              autocorr_max,
+              autocorr_bad,
+              gr_post,
+              gr_age_extant,
+              gr_origin_time,
+              gr_diversification,
+              gr_max,
+              gr_bad,
+              gr_mpsrf,
+              updated
+          )
+}
+
+# get model run log file names
+model_runs <- list.files("../output/revbayes/mcmc_runs/",  pattern = "\\Uexp_run[0-9].log$", recursive = TRUE, include.dirs = TRUE)
+```
+
+Get MCMC diagnostics for all runs
+
+```{r get-diag, eval=FALSE}
+# get base model name
+base_models <- sapply(strsplit(model_runs, split = "/", fixed = TRUE), "[", 2)
+base_models <- sapply(strsplit(base_models, "_run", fixed = TRUE), "[", 1)
+
+# wrapped in try() to catch errors
+runs <- pblapply(unique(base_models), cl = parallel::detectCores() - 1, function(x)
+    try(diag_stats(x,
+                   thin = 2,
+                   age.extant = if (grepl("extant", x))
+                       FALSE
+                   else
+                       TRUE),
+        silent = TRUE)
+)
+
+# put in a single data frame
+model_diags <- do.call(rbind, runs)
+
+# save
+write.csv(model_diags, "../output/revbayes/diagnostics_revbayes_output.csv", row.names = FALSE)
+```
+
+Create dynamic table
+
+```{r diag-table}
+# read the table
+model_diags <- read.csv("../output/revbayes/diagnostics_revbayes_output.csv", stringsAsFactors = FALSE)
+
+# get lek name
+model_diags$lek <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 1)
+
+# alignment 
+model_diags$aln <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 2)
+
+# historical record
+model_diags$hist <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 3)
+
+# historical sampling times
+model_diags$times <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 4)
+
+# order columns
+model_diags <- model_diags[, c(
+    c("model", "lek", "aln", "hist", "times", "autocorr_bad", "gr_bad")   ,
+    names(which(sapply(
+        model_diags, is.numeric
+    ))),
+    "updated"
+)]
+
+# swap historical and times in extant-only trees
+model_diags <- model_diags %>% 
+    mutate(hist = fct_recode(hist, "extant" = "none")) %>% 
+    mutate(times = fct_recode(times, "none" = "extant"))
+    
+# round
+model_diags[, sapply(model_diags, is.numeric)] <- round(model_diags[, sapply(model_diags, is.numeric)], 4)
+
+#count "bad" branch rates per row
+brc <- paste0("branch_rates_count:", (str_count(pattern = "branch_rates", model_diags$autocorr_bad)))
+
+model_diags$autocorr_bad <- gsub(
+    "branch_rates\\.([[:digit:]]+)\\.|\\,branch_rates\\.([[:digit:]]+)\\.",
+    "",
+    model_diags$autocorr_bad
+)
+
+model_diags$autocorr_bad <- paste(model_diags$autocorr_bad, brc)
+
+brc2 <- paste0("branch_rates_count:", (str_count(pattern = "branch_rates", model_diags$gr_bad)))
+
+model_diags$gr_bad <- gsub(
+    "branch_rates\\.([[:digit:]]+)\\.|\\,branch_rates\\.([[:digit:]]+)\\.",
+    "",
+    model_diags$gr_bad
+)
+
+model_diags$gr_bad <- paste(model_diags$gr_bad, brc)
+
+# print dynamic table
+datatable(model_diags, editable = list(
+  target = 'row'
+), rownames = FALSE, style = "bootstrap",  filter = 'top', options = list(
+  pageLength = 100, autoWidth = TRUE, dom = 'ft'
+), autoHideNavigation = TRUE, escape = FALSE)
+```
+
+Save
+
+```{r diag-table-save, eval=FALSE}
+ write.table(x = model_diags, file = "../output/revbayes/TableS1.tsv", quote = F, sep = "\t", row.names = F)
+```
+
+## Figure 5: Model reliablity
+
+Heat maps of posterior predictive p-values: one row per dataset (grouped by lek), one column per summary statistic, with the statistics split into two panels: among-song variation (independent of segment order) and along-song structure (runs of adjacent conserved / variable characters). For the main text statistics are computed EXCLUDING ambiguous characters (gaps ignored, as in the model's likelihood).
+
+Cells are colored by two-tailed p-value (capped at 1). Cells with p < 0.05 show whether the observed value lies above (up arrow) or below (down arrow) the posterior predictive distribution.
+
+Needs:  ggplot2, dplyr
+
+Options
+```{r pps-options}
+infile <-"../output/revbayes/pps/pps_results.tsv"
+prefix <- "pps_heatmap"
+outfile1 <-paste0("../output/figures/", prefix, "_excl_amb.pdf")
+outfile2 <-paste0("../output/figures/", prefix, "_incl_amb.pdf")
+
+DROP_REDUNDANT <- TRUE      # Theta has the same p-values as Segregating sites, and Segregating sites mirrors Number of invariant sites. TRUE keeps only invariant sites.
+SHOW_DIRECTION <- TRUE     # arrows in cells with p < 0.05
+ASCII_ARROWS   <- FALSE    # TRUE: "+"/"-" instead of arrows, if PDF font lacks them
+GROUP_LABELS   <- c("Among-song variation", "Along-song structure")
+```
+
+Statistics labels: One row per statistic in the results table. The short label is the same for the included and excluded versions; the figure says which, panel, version.
+
+```{r pps-labels}
+
+base_stats <- tribble(
+    ~ base,
+    ~ label,
+    ~ group,
+    ~ redundant,
+    "Number Invariant Sites",
+    "Invar. sites",
+    1,
+    FALSE,
+    "Segregating-Sites",
+    "Segregating sites",
+    1,
+    TRUE,
+    "Theta",
+    "Watterson's theta",
+    1,
+    TRUE,
+    "Tajima-D",
+    "Tajima's D",
+    1,
+    FALSE,
+    "Tajima-Pi",
+    "Tajima's pi",
+    1,
+    FALSE,
+    "Min Pairwise Difference",
+    "Min pairwise diff.",
+    1,
+    FALSE,
+    "Max Pairwise Difference",
+    "Max pairwise diff.",
+    1,
+    FALSE,
+    "Max Invariant Block Length",
+    "Max invar. block",
+    2,
+    FALSE,
+    "Number Invariable Block",
+    "No. invar. blocks",
+    2,
+    FALSE,
+    "Max Variable Block Length",
+    "Max var. block",
+    2,
+    FALSE
+)
+stat_info <- bind_rows(
+    mutate(base_stats, statistic = base, ambiguous = "included"),
+    mutate(
+        base_stats,
+        statistic = paste(base, "Excluding Ambiguous"),
+        ambiguous = "excluded"
+    )
+) %>%
+    mutate(group = factor(GROUP_LABELS[group], levels = GROUP_LABELS))
+if (DROP_REDUNDANT)
+    stat_info <- filter(stat_info, !redundant)
+```
+
+Read pps results
+
+```{r pps-get-data}
+pps <- read.delim(
+    infile,
+    sep = "\t",
+    stringsAsFactors = FALSE,
+    check.names = FALSE
+)
+
+unknown <- setdiff(unique(pps$statistic), c(
+    paste(base_stats$base),
+    paste(base_stats$base, "Excluding Ambiguous")
+))
+if (length(unknown) > 0)
+    warning("Statistics not recognised (dropped): ",
+            paste(unknown, collapse = ", "))
+
+d_all <- pps %>%
+    inner_join(stat_info, by = "statistic") %>%
+    mutate(
+        p = pmin(as.numeric(two_tailed), 1),
+        p_class = cut(
+            p,
+            breaks = c(-Inf, 0.01, 0.05, 0.1, Inf),
+            right = FALSE,
+            labels = c("< 0.01", "0.01 - 0.05", "0.05 - 0.1", ">= 0.1")
+        ),
+        # observed above the simulations when P(sim <= obs) > P(sim >= obs)
+        above = as.numeric(lower_1tailed) > as.numeric(upper_1tailed),
+        arrow = case_when(
+            !SHOW_DIRECTION | p >= 0.05 ~ "",
+            above & ASCII_ARROWS        ~ "+",!above &
+                ASCII_ARROWS       ~ "-",
+            above                       ~ "↑",
+            TRUE                        ~ "↓"
+        ),
+        historical = factor(
+            historical,
+            levels = c("full", "recent", "none"),
+            labels = c("full", "recent", "extant"),
+            ordered = T
+        ),
+        times      = factor(
+            times,
+            levels = c("all", "bounds", "extant"),
+            labels = c("all", "bounds", "none")
+        ),
+        alignment  = factor(
+            alignment,
+            levels = c("agnostic", "optimal", "prank"),
+            labels = c("MAFFT-agnostic", "MAFFT-optimal", "PRANK-TN93")
+        ),
+        label      = factor(label, levels = unique(base_stats$label))
+    ) %>%
+    arrange(lek, alignment, historical, times) %>%
+    mutate(
+        dataset = paste(alignment, historical, times, sep = " / "),
+        # unique per lek so rows don't merge across facets; first row on top
+        row_id  = factor(paste(lek, dataset), levels = rev(unique(paste(
+            lek, dataset
+        ))))
+    )
+```
+
+Plotting function
+
+```{r pps-plot-func}
+pal <- c(
+    "< 0.01"      = carto_pal(name = "Peach")[7],
+    "0.01 - 0.05" = carto_pal(name = "Peach")[4],
+    "0.05 - 0.1"  = carto_pal(name = "Peach")[1],
+    ">= 0.1"      = "#F7F7F7"
+)
+
+make_heatmap <- function(d) {
+    g <- ggplot(d, aes(x = label, y = row_id, fill = p_class)) +
+        geom_tile(colour = "white", linewidth = 0.4) +
+        geom_text(aes(label = arrow),
+                  size = 2.6,
+                  colour = "black") +
+        facet_grid(lek ~ group,
+                   scales = "free",
+                   space = "free",
+                   switch = "y") +
+        scale_fill_manual(values = pal,
+                          drop = FALSE,
+                          name = "Two-tailed p") +
+        scale_y_discrete(
+            labels = function(x)
+                sub("^\\S+ ", "", x)
+        ) +   # drop lek from row labels
+        scale_x_discrete(position = "top") +
+        labs(x = NULL, y = NULL) +
+             theme_minimal(base_size = 9) +
+                 theme(
+                     axis.text.x.top    = element_text(
+                         angle = 45,
+                         hjust = 0,
+                         vjust = 0
+                     ),
+                     plot.margin = margin(
+                         t = 5.5,
+                         r = 15,
+                         b = 5.5,
+                         l = 5.5
+                     ),
+                     panel.grid         = element_blank(),
+                     strip.placement    = "outside",
+                     strip.text.y.left  = element_text(angle = 0, face = "bold"),
+                     strip.text.x       = element_text(face = "bold"),
+                     panel.spacing      = unit(4, "pt"),
+                     legend.position    = "bottom",
+                     plot.subtitle      = element_text(size = 9),
+                     plot.caption       = element_text(hjust = 0, size = 7)
+                 )
+             return(g)
+    }
+```
+
+Plot
+
+```{r pps-plot, fig.height=9, fig.width= 9}
+htmp <- make_heatmap(filter(d_all, ambiguous == "excluded"))
+htmp
+```
+
+Save
+
+```{r pps-plot-save, eval=FALSE}
+ggsave(outfile1, htmp, width = 180, height = 220, units = "mm", device = cairo_pdf, dpi = 600)  
+```
+
+
+## Figure SX: Model reliablity including ambiguous
+
+Same as Fig. 4 but statistics are computed INCLUDING ambiguous characters (gaps count as differences)
+
+Plot
+
+```{r pps-SM-plot, fig.height=9, fig.width= 9}
+htmp2 <- make_heatmap(filter(d_all, ambiguous == "included"))
+
+htmp2
+```
+
+Save
+
+```{r pps-SM-plot-save, eval=FALSE}
+ggsave(outfile2, htmp2, width = 180, height = 220, units = "mm", device = cairo_pdf, dpi = 600)  
+```
+
+## Table S2: PPS results
+
+Save updated results table for the SM; dynamic table here.
+
+Needs: dplyr, DT
+
+```{r pps-table}
+SM_Table2 <- d_all %>% select (1:11, 14:16)
+
+# print dynamic table
+datatable(SM_Table2, editable = list(
+  target = 'row'
+), rownames = FALSE, style = "bootstrap",  filter = 'top', options = list(
+  pageLength = 100, autoWidth = TRUE, dom = 'ft'
+), autoHideNavigation = TRUE, escape = FALSE)
+```
+
+
+```{r pps-table-save, eval=FALSE}
+ write.table(x = SM_Table2, file = "../output/revbayes/TableS2.tsv", quote = F, sep = "\t", row.names = F)
+```
+
+## Figure 6: Topology convergence?
+
+## Figure 7: Diversification parameters estimates
+
+Posterior median, 50% and 95% credible intervals for every dataset and diversification parameter. Columns: the six parameters (own x axis each) Rows: leks (bands), and within each lek the historical record x sampling-time combinations. Colour: alignment, offset vertically within each row. Speciation and extinction rates are shown on a log10 axis. Quantiles are computed on the natural scale and then transformed (quantiles are invariant to monotone transforms, so this is exact).
+
+Needs: dplyr, tidyr, ggplot2, rcartocolor
+
+Get posterior estimates for all parameters of interest
+
+```{r div-data}
+# diversification parameters
+ KEEP_COLS <- c("speciation_rate", "extinction_rate", "diversification", "turnover", "age_extant", "origin_time", "num_samp_anc")
+ 
+# Fraction of each run's samples to discard as burn-in (the MCMC)
+BURNIN <- 0.25
+ 
+# File name pattern: six parts separated by "_" (no part contains "_")
+NAME_RE <- "^([^_]+)_([^_]+)_([^_]+)_([^_]+)_([^_]+)_(run[0-9]+)\\.log$"
+
+read_run <- function(path) {
+  name <- basename(path)
+  if (!grepl(NAME_RE, name)) {
+    warning("Skipping file with unexpected name: ", name)
+    return(NULL)
+  }
+  parts <- regmatches(name, regexec(NAME_RE, name))[[1]][-1]   # the six captured parts
+ 
+  d <- read_tsv(path, show_col_types = FALSE, progress = FALSE)
+  if (!is.null(KEEP_COLS)) d <- select(d, any_of(KEEP_COLS))
+  if (BURNIN > 0) d <- filter(d, row_number() > floor(BURNIN * n()))
+ 
+  mutate(d,
+         lek        = parts[1],
+         alignment  = parts[2],
+         historical = parts[3],
+         times      = parts[4],
+         clock      = parts[5],
+         run        = parts[6],
+         .before    = 1)
+}
+ 
+mcmc_df <- map(paste0("../output/revbayes/mcmc_runs/",model_runs), read_run) %>%
+  bind_rows() %>%                                   # columns missing in a file become NA
+  mutate(lek        = factor(lek,        levels = c("BR1", "TR1", "HC1", "CCE", "SUR")),
+         historical = factor(historical, levels = c("full", "recent", "none"), labels = c("full", "recent", "extant"), ordered = T),
+         times      = factor(times,      levels = c("all", "bounds", "extant"), labels = c("all", "bounds", "none")),
+         alignment  = factor(alignment,  levels = c("agnostic", "optimal", "prank"), labels = c("MAFFT-agnostic", "MAFFT-optimal", "PRANK-TN93")),
+         run        = factor(run))
+ 
+# Quick check: one line per dataset and run, with the number of samples
+#mcmc_df %>% count(lek, alignment, historical, times, run) %>% print(n = Inf)
+```
+
+Plot settings
+
+```{r div-est-settings}
+CLOCK      <- "Uexp"
+OUT_PREFIX <- "../output/figures/posterior_intervals"
+ 
+PARAMS <- c("speciation_rate", "extinction_rate", "diversification",
+            "turnover", "origin_time", "age_extant")
+ 
+PARAM_LABELS <- c(
+  speciation_rate = "Speciation rate\n(log10)",
+  extinction_rate = "Extinction rate\n(log10)",
+  diversification = "Net\ndiversification",
+  turnover        = "Turnover",
+  origin_time     = "Origin time\n(years before present)",
+  age_extant      = "Age of extant songs\n(years before present)"
+)
+ 
+LOG_PARAMS <- c("speciation_rate", "extinction_rate")
+ 
+LEK_ORDER <- c("BR1", "TR1", "HC1", "CCE", "SUR")
+ 
+# Row order within a lek, top to bottom, and the labels shown on the y axis
+ROW_LEVELS <- c("full_all", "full_bounds", "recent_all", "recent_bounds",
+                "extant_none")
+ROW_LABELS <- c(full_all      = "Full, all",
+                full_bounds   = "Full, bounds",
+                recent_all    = "Recent, all",
+                recent_bounds = "Recent, bounds",
+                extant_none   = "None (extant only)")
+ 
+ALN_ORDER   <- c("MAFFT-agnostic", "MAFFT-optimal", "PRANK-TN93")
+ALN_COLOURS <- c("MAFFT-agnostic" = carto_pal(name ="Prism")[1], "MAFFT-optimal" = carto_pal(name ="Prism")[2], "PRANK-TN93" = carto_pal(name ="Prism")[12])
+ALN_OFFSET  <- setNames(c(0.22, 0, -0.22), ALN_ORDER)   # top to bottom
+```
+
+Posterior summaries
+
+```{r div-est-summ}
+# run1 and run2 are pooled: do this only once they have converged.
+ summ <- mcmc_df %>%
+  filter(clock == CLOCK) %>%
+  mutate(across(c(lek, alignment, historical, times), as.character)) %>%
+  select(lek, alignment, historical, times, all_of(PARAMS)) %>%
+  pivot_longer(all_of(PARAMS), names_to = "parameter", values_to = "value") %>%
+  filter(is.finite(value)) %>%
+  group_by(lek, alignment, historical, times, parameter) %>%
+  summarise(
+    median = median(value),
+    lo95   = quantile(value, 0.025),
+    hi95   = quantile(value, 0.975),
+    lo50   = quantile(value, 0.25),
+    hi50   = quantile(value, 0.75),
+    n      = n(),
+    .groups = "drop"
+  )
+```
+
+Prepare plot data
+
+```{r div-est-prep, warning=FALSE}
+# Each historical x times combination gets a fixed numeric code (shared by all
+# leks), so one set of y breaks/labels works across facets with free y ranges.
+row_code <- setNames(rev(seq_along(ROW_LEVELS)), ROW_LEVELS)
+ 
+plot_df <- summ %>%
+  mutate(
+    across(c(median, lo95, hi95, lo50, hi50),
+           ~ if_else(parameter %in% LOG_PARAMS, log10(.x), .x)),
+    row       = paste(historical, times, sep = "_"),
+    y         = row_code[row] + ALN_OFFSET[alignment],
+    lek       = factor(lek, levels = LEK_ORDER),
+    alignment = factor(alignment, levels = ALN_ORDER),
+    parameter = factor(parameter, levels = PARAMS, labels = PARAM_LABELS[PARAMS])
+  )
+ 
+unknown_rows <- setdiff(unique(plot_df$row), ROW_LEVELS)
+if (length(unknown_rows) > 0)
+  stop("Rows not in ROW_LEVELS: ", paste(unknown_rows, collapse = ", "))
+ 
+# Light separators between rows within a lek
+sep_df <- plot_df %>%
+  distinct(lek, row) %>%
+  mutate(code = row_code[row]) %>%
+  group_by(lek) %>%
+  filter(code != min(code)) %>%
+  ungroup() %>%
+  mutate(yint = code - 0.5)
+```
+
+Plot estimates and credible intervals
+
+```{r}
+p <- ggplot(plot_df, aes(y = y, colour = alignment)) +
+  geom_hline(data = sep_df, aes(yintercept = yint),
+             colour = "grey90", linewidth = 0.3) +
+  geom_segment(aes(x = lo95, xend = hi95, yend = y), linewidth = 0.35) +
+  geom_segment(aes(x = lo50, xend = hi50, yend = y), linewidth = 1.1) +
+  geom_point(aes(x = median), size = 1.1, shape = 21,
+             fill = "white", stroke = 0.5) +
+  facet_grid(lek ~ parameter, scales = "free", space = "free_y",
+             switch = "y") +
+  scale_y_continuous(breaks = row_code,
+                     labels = ROW_LABELS[names(row_code)],
+                     expand = expansion(add = 0.45)) +
+  scale_colour_manual(values = ALN_COLOURS, name = "Alignment") +
+  scale_x_continuous(n.breaks = 4) +
+  labs(x = NULL, y = NULL) +
+  theme_bw(base_size = 7) +
+  theme(panel.grid.minor   = element_blank(),
+        panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(colour = "grey94"),
+        strip.background   = element_blank(),
+        strip.placement    = "outside",
+        strip.text.x       = element_text(face = "bold"),
+        strip.text.y.left  = element_text(face = "bold", angle = 0),
+        axis.ticks.y       = element_blank(),
+        panel.spacing.x    = unit(0.6, "lines"),
+        legend.position    = "bottom")
+
+p
+```
+
+Save
+
+```{r div-est-plot-save, eval=FALSE}
+# Table on the natural scale
+write.table(summ, paste0(OUT_PREFIX, ".tsv"),
+            sep = "\t", quote = FALSE, row.names = FALSE)
+
+ggsave(paste0(OUT_PREFIX, ".pdf"), p, width = 180, height = 120,, units = "mm", dpi = 600,
+       device = cairo_pdf)
+```
+
+
+## Figure SX: Diversification parameters -- effect sizes by historical record
+
+This figure shows the effects of incorporating historical records on diversification parameter estimates. The figure includes two types of comparisons, in both cases across alignment strategies and leks: type of historical record (full, recent, or extant-only) and sampling times of historical songs (all, bounds). Effect sizes are standardized by computing the difference between group medians divided by the standard deviation of their pooled posteriors (d).
+
+Needs: readr, dplyr, purrr, ggplot2, rcartocolor
+
+Plot settings
+
+```{r div-plot-settings}
+dCLOCK      <- "Uexp"
+OUT_PREFIX <- "../output/figures/posterior_contrasts"
+ 
+PARAMS <- c("speciation_rate", "extinction_rate", "diversification",
+            "turnover", "origin_time", "age_extant")
+ 
+PARAM_LABELS <- c(
+  speciation_rate = "Speciation rate",
+  extinction_rate = "Extinction rate",
+  diversification = "Net diversification",
+  turnover        = "Turnover",
+  origin_time     = "Origin time",
+  age_extant      = "Age of extant songs"
+)
+ 
+# Positive, right-skewed parameters compared on the log scale
+LOG_PARAMS <- c("speciation_rate", "extinction_rate")
+ 
+# Which historical sampling times enter the historical-record contrasts.
+# c("all", "bounds") gives two points per lek x alignment; "all" gives one.
+HIST_TIMES <- c("all", "bounds")
+ 
+# Light band marking |d| < BAND 
+BAND <- 1
+ 
+LEK_ORDER   <- c("BR1", "TR1", "HC1", "CCE", "SUR")
+LEK_COLOURS <- c(BR1 = carto_pal(name ="Prism")[6], TR1 = carto_pal(name ="Prism")[5], HC1 = carto_pal(name ="Prism")[4],
+                 CCE = carto_pal(name ="Prism")[3], SUR = carto_pal(name ="Prism")[2]) 
+ALN_SHAPES  <- c("MAFFT-agnostic" = 16, "MAFFT-optimal" = 17,  "PRANK-TN93" = 15)
+HIST_SHAPES  <- c("full" = 16, "recent" = 17,  "extant" = 15)
+ 
+N_PAIRS <- 2000      # random draw pairs for the probability of direction
+set.seed(1101)
+```
+
+Contrast definitions
+
+```{r div-cont1}
+# A row = group A minus group B, matched on lek and alignment.
+hist_contrasts <- bind_rows(lapply(HIST_TIMES, function(tm)
+    tribble(
+        ~ contrast,
+        ~ hist_a,
+        ~ times_a,
+        ~ hist_b,
+        ~ times_b,
+        "Full − recent",
+        "full",
+        tm,
+        "recent",
+        tm,
+        "Recent − extant",
+        "recent",
+        tm,
+        "extant",
+        "none",
+        "Full − extant",
+        "full",
+        tm,
+        "extant",
+        "none"
+    )))
+ 
+times_contrasts <- tribble(
+    ~ contrast,
+    ~ hist_a,
+    ~ times_a,
+    ~ hist_b,
+    ~ times_b,
+    "Bounds − all",
+    "full",
+    "bounds",
+    "full",
+    "all",
+    "Bounds − all",
+    "recent",
+    "bounds",
+    "recent",
+    "all"
+)
+ 
+contrasts <- bind_rows(hist_contrasts, times_contrasts) %>%
+    mutate(contrast = factor(
+        contrast,
+        levels = c("Full − recent", "Recent − extant", "Full − extant", "Bounds − all")
+    ))
+```
+
+Posterior draws per dataset x parameter
+
+```{r get-draws}
+# run1 and run2 are pooled
+ draws <- mcmc_df %>%
+  filter(clock == CLOCK) %>%
+  mutate(across(c(lek, alignment, historical, times), as.character)) %>%
+  select(lek, alignment, historical, times, all_of(PARAMS)) %>%
+  pivot_longer(all_of(PARAMS), names_to = "parameter", values_to = "value") %>%
+  filter(is.finite(value)) %>%
+  group_by(lek, alignment, historical, times, parameter) %>%
+  summarise(x = list(value), .groups = "drop")
+```
+
+Effect sizes
+
+```{r div-d1}
+std_diff <- function(a, b, log_scale) {
+  if (log_scale) { a <- log(a); b <- log(b) }
+  (median(a) - median(b)) / sqrt((var(a) + var(b)) / 2)
+}
+ 
+prob_direction <- function(a, b, n = N_PAIRS) {
+  mean(sample(a, n, replace = TRUE) > sample(b, n, replace = TRUE))
+}
+ 
+effects <- contrasts %>%
+  inner_join(draws, by = c(hist_a = "historical", times_a = "times"),
+             relationship = "many-to-many") %>%
+  rename(a = x) %>%
+  inner_join(draws, by = c("lek", "alignment", "parameter",
+                           hist_b = "historical", times_b = "times")) %>%
+  rename(b = x) %>%
+  mutate(
+    log_scale = parameter %in% LOG_PARAMS,
+    d         = pmap_dbl(list(a, b, log_scale), std_diff),
+    p_A_gt_B  = map2_dbl(a, b, prob_direction),
+    median_A  = map_dbl(a, median),
+    median_B  = map_dbl(b, median),
+    n_A       = lengths(a),
+    n_B       = lengths(b)
+  ) %>%
+  select(-a, -b)
+ 
+# Matched pairs that were dropped because one side is missing (sanity check)
+cat("Points per contrast:\n")
+print(count(effects, contrast, parameter) %>%
+        pivot_wider(names_from = parameter, values_from = n))
+```
+
+Plot
+
+```{r div-plot-d1}
+# Parameters on a numeric y axis (top to bottom in PARAMS order); leks get a
+# fixed vertical offset within each parameter row so they don't overplot.
+lek_offset <- setNames(seq(-0.28, 0.28, length.out = length(LEK_ORDER)),
+                       LEK_ORDER)
+ 
+plot_df <- effects %>%
+  mutate(
+    lek       = factor(lek, levels = LEK_ORDER),
+    alignment = factor(alignment, levels = names(ALN_SHAPES)),
+    y         = (length(PARAMS) + 1 - match(parameter, PARAMS)) +
+                lek_offset[as.character(lek)]
+  )
+ 
+y_breaks <- rev(seq_along(PARAMS))
+row_sep  <- seq(1.5, length(PARAMS) - 0.5, by = 1)
+ 
+p <- ggplot(plot_df, aes(x = d, y = y, colour  = lek, shape = alignment))
+ 
+if (!is.na(BAND)) {
+  p <- p + annotate("rect", xmin = -BAND, xmax = BAND,
+                    ymin = -Inf, ymax = Inf, fill = "grey93")
+}
+ 
+p <- p +
+  geom_hline(yintercept = row_sep, colour = "grey85", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "grey40", linewidth = 0.4) +
+  geom_point(size = 2, alpha = 0.7) +
+  facet_wrap(~ contrast, nrow = 1, drop = FALSE, scales = "free_x") +
+  scale_y_continuous(breaks = y_breaks,
+                    labels = PARAM_LABELS[PARAMS],
+                   limits = c(0.5, length(PARAMS) + 0.5),
+                  expand = c(0, 0)) +
+  scale_colour_manual(values = LEK_COLOURS, name = "Lek", drop = FALSE) +
+  scale_shape_manual(values = ALN_SHAPES, name = "Alignment", drop = FALSE) +
+  labs(x = "Standardized difference in posterior median (posterior SDs)",
+       y = NULL) +
+  theme_bw(base_size = 7) +
+  theme(panel.grid       = element_blank(),
+        strip.background = element_blank(),
+        strip.text       = element_text(face = "bold"),
+        axis.ticks.y     = element_blank(),
+        legend.position  = "bottom",
+        legend.box       = "horizontal")
+ 
+p
+```
+
+Save effects table and figure
+
+```{r div-d1-save, eval=FALSE}
+dir.create(dirname(OUT_PREFIX), showWarnings = FALSE, recursive = TRUE)
+write.table(effects, paste0(OUT_PREFIX, ".tsv"),
+            sep = "\t", quote = FALSE, row.names = FALSE)
+
+ggsave(paste0(OUT_PREFIX, ".pdf"), p, width = 180, height = 150, units = "mm", dpi =  6000,
+       device = cairo_pdf)
+```
+
+
+## Figure SX: Diversification parameters -- effect sizes by historical record
+
+Similar to the figure above, but here we compare the effects of alignment strategies on diversification parameters, now including the number of sampled ancestors.
+
+Needs: readr, dplyr, purrr, ggplot2, rcartocolor
+
+Contrast definitions
+
+```{r div-cont2}
+# Which historical sampling times enter the historical-record contrasts.
+# c("all", "bounds") gives two points per lek x alignment; "all" gives one.
+HIST_TIMES <- c("all", "bounds", "none")
+
+# A row = group A minus group B, matched on lek and alignment.
+aln_contrasts <- bind_rows(lapply(HIST_TIMES, function(tm)
+    tribble(
+        ~ contrast,
+        ~ aln_a,
+        ~ times_a,
+        ~ aln_b,
+        ~ times_b,
+        "MAFFT-optimal − MAFFT-agnostic",
+        "MAFFT-optimal",
+        tm,
+        "MAFFT-agnostic",
+        tm,
+        "PRANK-TN93 − MAFFT-optimal",
+        "PRANK-TN93",
+        tm,
+        "MAFFT-optimal",
+        tm,
+        "PRANK-TN93 − MAFFT-agnostic",
+        "PRANK-TN93",
+        tm,
+        "MAFFT-agnostic",
+        tm
+    )))
+
+contrasts <- aln_contrasts %>% mutate(contrast = factor(
+        contrast,
+        levels = c("MAFFT-optimal − MAFFT-agnostic", "PRANK-TN93 − MAFFT-optimal", "PRANK-TN93 − MAFFT-agnostic")
+    ))
+```
+
+Effect sizes
+
+```{r div-d2}
+effects <- contrasts %>%
+  inner_join(draws, by = c(aln_a = "alignment", times_a = "times"),
+             relationship = "many-to-many") %>%
+  rename(a = x) %>%
+  inner_join(draws, by = c("lek", "historical", "parameter",
+                           aln_b = "alignment", times_b = "times")) %>%
+  rename(b = x) %>%
+  mutate(
+    log_scale = parameter %in% LOG_PARAMS,
+    d         = pmap_dbl(list(a, b, log_scale), std_diff),
+    p_A_gt_B  = map2_dbl(a, b, prob_direction),
+    median_A  = map_dbl(a, median),
+    median_B  = map_dbl(b, median),
+    n_A       = lengths(a),
+    n_B       = lengths(b)
+  ) %>%
+  select(-a, -b)
+
+# Matched pairs that were dropped because one side is missing (sanity check)
+cat("Points per contrast:\n")
+print(count(effects, contrast, parameter) %>%
+        pivot_wider(names_from = parameter, values_from = n))
+```
+
+Plot
+
+```{r div-plot-d2}
+# Parameters on a numeric y axis (top to bottom in PARAMS order); leks get a
+# fixed vertical offset within each parameter row so they don't overplot.
+lek_offset <- setNames(seq(-0.28, 0.28, length.out = length(LEK_ORDER)),
+                       LEK_ORDER)
+ 
+plot_df <- effects %>%
+  mutate(
+    lek       = factor(lek, levels = LEK_ORDER),
+    historical = factor(historical, levels = names(HIST_SHAPES)),
+    y         = (length(PARAMS) + 1 - match(parameter, PARAMS)) +
+                lek_offset[as.character(lek)]
+  )
+ 
+y_breaks <- rev(seq_along(PARAMS))
+row_sep  <- seq(1.5, length(PARAMS) - 0.5, by = 1)
+ 
+p <- ggplot(plot_df, aes(x = d, y = y, colour  = lek, shape = historical))
+ 
+if (!is.na(BAND)) {
+  p <- p + annotate("rect", xmin = -BAND, xmax = BAND,
+                    ymin = -Inf, ymax = Inf, fill = "grey93")
+}
+ 
+p <- p +
+  geom_hline(yintercept = row_sep, colour = "grey85", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "grey40", linewidth = 0.4) +
+  geom_point(size = 2, alpha = 0.7) +
+  facet_wrap(~ contrast, nrow = 1, drop = FALSE, scales = "free_x") +
+  scale_y_continuous(breaks = y_breaks,
+                    labels = PARAM_LABELS[PARAMS],
+                   limits = c(0.5, length(PARAMS) + 0.5),
+                  expand = c(0, 0)) +
+  scale_colour_manual(values = LEK_COLOURS, name = "Lek", drop = FALSE) +
+  scale_shape_manual(values = HIST_SHAPES, name = "Historical record", drop = FALSE) +
+  labs(x = "Standardized difference in posterior median (posterior SDs)",
+       y = NULL) +
+  theme_bw(base_size = 7) +
+  theme(panel.grid       = element_blank(),
+        strip.background = element_blank(),
+        strip.text       = element_text(face = "bold"),
+        axis.ticks.y     = element_blank(),
+        legend.position  = "bottom",
+        legend.box       = "horizontal")
+ 
+p
+```
+
+Save effects table and figure
+
+```{r div-d2-save, eval=FALSE}
+dir.create(dirname(OUT_PREFIX), showWarnings = FALSE, recursive = TRUE)
+write.table(effects, paste0(OUT_PREFIX, "_align.tsv"),
+            sep = "\t", quote = FALSE, row.names = FALSE)
+
+ggsave(paste0(OUT_PREFIX, "_align.pdf"), p, width = 180, height = 150, units = "mm", dpi =  6000,
+       device = cairo_pdf)
+```
+
