@@ -1,0 +1,62 @@
+#NEXUS
+
+	Begin taxa;
+	Dimensions ntax=51;
+	Taxlabels
+		CCE-A1-1969
+		CCE-A1-1970
+		CCE-A1-1971
+		CCE-C1-1969
+		CCE-C1-1970
+		CCE-C1-1971
+		CCE-C2-1970
+		CCE-C3-1971
+		CCE-D1-1969
+		CCE-D1-1970
+		CCE-D1-1971
+		CCE-E1-1970
+		CCE-E1-1971
+		CCE-F1-1982
+		CCE-F1-1983
+		CCE-F1-1984
+		CCE-F1-1985
+		CCE-F1-1986
+		CCE-F1-1987
+		CCE-F1-1988
+		CCE-F1-1989
+		CCE-F2-1982
+		CCE-F3-1989
+		CCE-F4-1989
+		CCE-F5-1989
+		CCE-G1-1989
+		CCE-H1-2008
+		CCE-H1-2009
+		CCE-I1-2008
+		CCE-I1-2009
+		CCE-I1-2010
+		CCE-I1-2011
+		CCE-I1-2012
+		CCE-I1-2013
+		CCE-I1-2014
+		CCE-I2-2008
+		CCE-I2-2009
+		CCE-I2-2010
+		CCE-I2-2011
+		CCE-I2-2012
+		CCE-I2-2013
+		CCE-I2-2014
+		CCE-I3-2011
+		CCE-I4-2018
+		CCE-I5-2018
+		CCE-J1-2011
+		CCE-J1-2012
+		CCE-J1-2013
+		CCE-J1-2014
+		CCE-J2-2014
+		CCE-K1-2011
+		;
+End;
+
+Begin trees;
+tree TREE1 = [&R](((((((((((((((((((((CCE-I1-2014[&index=35,sampled_ancestor=0.002221,age_95%_HPD={4,4}]:1.000000,CCE-I1-2013[&index=36,sampled_ancestor=0.666815,age_95%_HPD={5,5}]:0.000000)[&index=52,age_95%_HPD={5,5}]:1.000000[&posterior=0.665038],CCE-I1-2012[&index=32,sampled_ancestor=0.689027,age_95%_HPD={6,6}]:0.000000)[&index=53,age_95%_HPD={6,6}]:1.000000[&posterior=0.481564],CCE-I1-2011[&index=31,sampled_ancestor=0.746335,age_95%_HPD={7,7}]:0.000000)[&index=54,age_95%_HPD={7,7}]:1.000000[&posterior=0.391382],CCE-I1-2010[&index=33,sampled_ancestor=0.796535,age_95%_HPD={8,8}]:0.000000)[&index=55,age_95%_HPD={8,8}]:1.000000[&posterior=0.318525],CCE-I1-2009[&index=34,sampled_ancestor=0.850289,age_95%_HPD={9,9}]:0.000000)[&index=56,age_95%_HPD={9,9}]:0.649113[&posterior=0.233230],CCE-K1-2011[&index=37,sampled_ancestor=0.003998,age_95%_HPD={7,7}]:2.649113)[&index=57,age_95%_HPD={9.00249,10.5808}]:0.350887[&posterior=0.194136],CCE-I1-2008[&index=30,sampled_ancestor=0.898267,age_95%_HPD={10,10}]:0.000000)[&index=58,age_95%_HPD={10,10}]:8.867464[&posterior=0.213683],(((((((CCE-I2-2014[&index=24,sampled_ancestor=0.002665,age_95%_HPD={4,4}]:1.000000,CCE-I2-2013[&index=23,sampled_ancestor=0.644158,age_95%_HPD={5,5}]:0.000000)[&index=59,age_95%_HPD={5,5}]:1.000000[&posterior=0.641493],CCE-I2-2012[&index=22,sampled_ancestor=0.713905,age_95%_HPD={6,6}]:0.000000)[&index=60,age_95%_HPD={6,6}]:1.000000[&posterior=0.474012],CCE-I2-2011[&index=21,sampled_ancestor=0.726344,age_95%_HPD={7,7}]:0.000000)[&index=61,age_95%_HPD={7,7}]:1.000000[&posterior=0.360284],CCE-I2-2010[&index=20,sampled_ancestor=0.775211,age_95%_HPD={8,8}]:0.000000)[&index=62,age_95%_HPD={8,8}]:1.000000[&posterior=0.345624],CCE-I2-2009[&index=25,sampled_ancestor=0.820968,age_95%_HPD={9,9}]:0.000000)[&index=63,age_95%_HPD={9,9}]:1.000000[&posterior=0.377166],CCE-I2-2008[&index=19,sampled_ancestor=0.895158,age_95%_HPD={10,10}]:0.000000)[&index=64,age_95%_HPD={10,10}]:5.329250[&posterior=0.477566],(((CCE-I4-2018[&index=48]:9.000000,CCE-H1-2009[&index=27,sampled_ancestor=0.653487,age_95%_HPD={9,9}]:0.000000)[&index=65,age_95%_HPD={9,9}]:1.000000[&posterior=0.182141],CCE-H1-2008[&index=26,sampled_ancestor=0.845402,age_95%_HPD={10,10}]:0.000000)[&index=66,age_95%_HPD={10,10}]:2.015151[&posterior=0.164371],(CCE-I5-2018[&index=28]:7.000000,CCE-I3-2011[&index=29,sampled_ancestor=0.609951,age_95%_HPD={7,7}]:0.000000)[&index=67,age_95%_HPD={7,7}]:5.015151[&posterior=0.433585])[&index=68,age_95%_HPD={10.0021,15.4743}]:3.314099[&posterior=0.095957])[&index=69,age_95%_HPD={11.0738,20.6424}]:3.538213[&posterior=0.106619])[&index=70,age_95%_HPD={12.6624,26.073}]:10.132536[&posterior=0.288316],CCE-F1-1989[&index=17,sampled_ancestor=0.494447,age_95%_HPD={29,29}]:0.000000)[&index=71,age_95%_HPD={29,29}]:1.000000[&posterior=0.143936],CCE-F1-1988[&index=38,sampled_ancestor=0.644158,age_95%_HPD={30,30}]:0.000000)[&index=72,age_95%_HPD={30,30}]:1.000000[&posterior=0.098623],CCE-F1-1987[&index=18,sampled_ancestor=0.693470,age_95%_HPD={31,31}]:0.000000)[&index=73,age_95%_HPD={31,31}]:1.000000[&posterior=0.071080],CCE-F1-1986[&index=39,sampled_ancestor=0.738339,age_95%_HPD={32,32}]:0.000000)[&index=74,age_95%_HPD={32,32}]:1.000000[&posterior=0.057308],CCE-F1-1985[&index=16,sampled_ancestor=0.763216,age_95%_HPD={33,33}]:0.000000)[&index=75,age_95%_HPD={33,33}]:1.000000[&posterior=0.046202],CCE-F1-1984[&index=13,sampled_ancestor=0.796979,age_95%_HPD={34,34}]:0.000000)[&index=76,age_95%_HPD={34,34}]:1.000000[&posterior=0.052421],CCE-F1-1983[&index=14,sampled_ancestor=0.852066,age_95%_HPD={35,35}]:0.000000)[&index=77,age_95%_HPD={35,35}]:1.000000[&posterior=0.078187],CCE-F1-1982[&index=15,sampled_ancestor=0.866282,age_95%_HPD={36,36}]:0.000000)[&index=78,age_95%_HPD={36,36}]:6.189031[&posterior=0.110618],((((((((CCE-J1-2014[&index=42,sampled_ancestor=0.022212,age_95%_HPD={4,4}]:1.000000,CCE-J1-2013[&index=43,sampled_ancestor=0.793425,age_95%_HPD={5,5}]:0.000000)[&index=79,age_95%_HPD={5,5}]:1.000000[&posterior=0.753443],CCE-J1-2012[&index=41,sampled_ancestor=0.849845,age_95%_HPD={6,6}]:0.000000)[&index=80,age_95%_HPD={6,6}]:1.000000[&posterior=0.655709],CCE-J1-2011[&index=44,sampled_ancestor=0.900933,age_95%_HPD={7,7}]:0.000000)[&index=81,age_95%_HPD={7,7}]:5.168256[&posterior=0.648601],CCE-J2-2014[&index=40,sampled_ancestor=0.007552,age_95%_HPD={4,4}]:8.168256)[&index=82,age_95%_HPD={7.01986,19.6458}]:16.831744[&posterior=0.869391],CCE-F3-1989[&index=45,sampled_ancestor=0.550422,age_95%_HPD={29,29}]:0.000000)[&index=83,age_95%_HPD={29,29}]:2.538125[&posterior=0.482896],CCE-F5-1989[&index=50,sampled_ancestor=0.215016,age_95%_HPD={29,29}]:2.538125)[&index=84,age_95%_HPD={29.001,35.8929}]:4.461875[&posterior=0.518436],CCE-F2-1982[&index=46,sampled_ancestor=0.556641,age_95%_HPD={36,36}]:0.000000)[&index=85,age_95%_HPD={36,36}]:3.242987[&posterior=0.214127],(CCE-F4-1989[&index=47,sampled_ancestor=0.219014,age_95%_HPD={29,29}]:1.454489,CCE-G1-1989[&index=49,sampled_ancestor=0.264327,age_95%_HPD={29,29}]:1.454489)[&index=86,age_95%_HPD={29.0009,33.6484}]:8.788499[&posterior=0.340293])[&index=87,age_95%_HPD={36.1484,44.0679}]:2.946043[&posterior=0.087517])[&index=88,age_95%_HPD={38.0103,47.775}]:5.810969[&posterior=0.229676],CCE-C2-1970[&index=8,sampled_ancestor=0.402044,age_95%_HPD={48,48}]:0.000000)[&index=89,age_95%_HPD={48,48}]:2.977299[&posterior=0.098179],(CCE-E1-1971[&index=51,sampled_ancestor=0.216793,age_95%_HPD={47,47}]:1.000000,CCE-E1-1970[&index=12,sampled_ancestor=0.909818,age_95%_HPD={48,48}]:0.000000)[&index=90,age_95%_HPD={48,48}]:2.977299[&posterior=0.679698])[&index=91,age_95%_HPD={48.1573,54.119}]:1.616268[&posterior=0.088405],((CCE-C1-1971[&index=7,sampled_ancestor=0.113727,age_95%_HPD={47,47}]:1.000000,CCE-C1-1970[&index=6,sampled_ancestor=0.838294,age_95%_HPD={48,48}]:0.000000)[&index=92,age_95%_HPD={48,48}]:1.000000[&posterior=0.724123],CCE-C1-1969[&index=5,sampled_ancestor=0.916926,age_95%_HPD={49,49}]:0.000000)[&index=93,age_95%_HPD={49,49}]:3.593566[&posterior=0.699689])[&index=94,age_95%_HPD={49.603,56.9476}]:6.696046[&posterior=0.122612],((((CCE-A1-1971[&index=10,sampled_ancestor=0.251888,age_95%_HPD={47,47}]:1.000000,CCE-A1-1970[&index=9,sampled_ancestor=0.791648,age_95%_HPD={48,48}]:0.000000)[&index=95,age_95%_HPD={48,48}]:2.003863[&posterior=0.536206],CCE-A1-1969[&index=11,sampled_ancestor=0.881386,age_95%_HPD={49,49}]:1.003863)[&index=96,age_95%_HPD={49.0042,51.904}]:3.375545[&posterior=0.103510],CCE-C3-1971[&index=4,age_95%_HPD={47,47}]:6.379408)[&index=97,age_95%_HPD={49.0235,59.3404}]:1.823005[&posterior=0.144825],((CCE-D1-1971[&index=2,sampled_ancestor=0.040426,age_95%_HPD={47,47}]:1.000000,CCE-D1-1970[&index=3,sampled_ancestor=0.837850,age_95%_HPD={48,48}]:0.000000)[&index=98,age_95%_HPD={48,48}]:1.000000[&posterior=0.795202],CCE-D1-1969[&index=1,sampled_ancestor=0.905820,age_95%_HPD={49,49}]:0.000000)[&index=99,age_95%_HPD={49,49}]:6.202414[&posterior=0.780098])[&index=100,age_95%_HPD={51.311,60.217}]:4.087198[&posterior=0.035540])[&index=101,age_95%_HPD={52.4702,66.2632}]:0.000000[&posterior=1.000000];
+End;

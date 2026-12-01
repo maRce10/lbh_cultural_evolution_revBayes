@@ -1,0 +1,34 @@
+#NEXUS
+
+	Begin taxa;
+	Dimensions ntax=23;
+	Taxlabels
+		BR1-A1-2011
+		BR1-A1-2012
+		BR1-A1-2013
+		BR1-A1-2014
+		BR1-A2-2014
+		BR1-C1-2011
+		BR1-C1-2012
+		BR1-C1-2013
+		BR1-C1-2014
+		BR1-C2-2014
+		BR1-D1-2011
+		BR1-D1-2012
+		BR1-D1-2013
+		BR1-D2-2013
+		BR1-D2-2014
+		BR1-D3-2013
+		BR1-D4-2013
+		BR1-E1-2012
+		BR1-E1-2013
+		BR1-E1-2014
+		BR1-E2-2014
+		BR1-E3-2014
+		BR1-F1-2014
+		;
+End;
+
+Begin trees;
+tree TREE1 = [&R](((((((BR1-A1-2014[&index=6]:1.000000,BR1-A1-2013[&index=5,sampled_ancestor=0.562417,age_95%_HPD={1,1}]:0.000000)[&index=24,age_95%_HPD={1,1}]:0.446130[&posterior=0.552643],BR1-D4-2013[&index=12,sampled_ancestor=0.389605,age_95%_HPD={1,1}]:0.446130)[&index=25,age_95%_HPD={1.00249,2.03423}]:0.553870[&posterior=0.146602],BR1-A1-2012[&index=10,sampled_ancestor=0.939138,age_95%_HPD={2,2}]:0.000000)[&index=26,age_95%_HPD={2,2}]:1.000000[&posterior=0.106175],BR1-A1-2011[&index=9,sampled_ancestor=0.952021,age_95%_HPD={3,3}]:0.000000)[&index=27,age_95%_HPD={3,3}]:1.210118[&posterior=0.140382],(((BR1-D2-2014[&index=8]:1.000000,BR1-D2-2013[&index=7,sampled_ancestor=0.984007,age_95%_HPD={1,1}]:0.000000)[&index=28,age_95%_HPD={1,1}]:0.941899[&posterior=0.984007],BR1-D3-2013[&index=11,sampled_ancestor=0.359840,age_95%_HPD={1,1}]:0.941899)[&index=29,age_95%_HPD={1.0499,3.0315}]:1.029108[&posterior=0.099511],((BR1-E1-2014[&index=15]:1.000000,BR1-E1-2013[&index=14,sampled_ancestor=0.653487,age_95%_HPD={1,1}]:0.000000)[&index=30,age_95%_HPD={1,1}]:1.000000[&posterior=0.641937],BR1-E1-2012[&index=13,sampled_ancestor=0.971124,age_95%_HPD={2,2}]:0.000000)[&index=31,age_95%_HPD={2,2}]:0.971007[&posterior=0.338516])[&index=32,age_95%_HPD={2.01723,4.64454}]:1.239112[&posterior=0.145713])[&index=33,age_95%_HPD={3.01489,5.69692}]:0.107857[&posterior=0.128387],((BR1-A2-2014[&index=22]:1.252878,BR1-F1-2014[&index=21]:1.252878)[&index=34,age_95%_HPD={0.237175,2.89133}]:0.968628[&posterior=0.334518],(BR1-E2-2014[&index=23]:0.602909,BR1-E3-2014[&index=20]:0.602909)[&index=35,age_95%_HPD={0.000141,1.78762}]:1.618596[&posterior=0.512217])[&index=36,age_95%_HPD={0.479363,4.50188}]:2.096470[&posterior=0.960462])[&index=37,age_95%_HPD={3.00113,6.37723}]:2.165828[&posterior=0.179032],((((BR1-C1-2014[&index=19]:1.000001,BR1-C1-2013[&index=18,sampled_ancestor=0.938250,age_95%_HPD={1,1}]:0.000000)[&index=38,age_95%_HPD={1,1}]:1.000000[&posterior=0.937361],BR1-C1-2012[&index=17,sampled_ancestor=0.938694,age_95%_HPD={2,2}]:0.000000)[&index=39,age_95%_HPD={2,2}]:1.000000[&posterior=0.910706],BR1-C1-2011[&index=16,sampled_ancestor=0.971124,age_95%_HPD={3,3}]:0.000000)[&index=40,age_95%_HPD={3,3}]:1.154735[&posterior=0.921813],(((BR1-C2-2014[&index=4]:1.000000,BR1-D1-2013[&index=3,sampled_ancestor=0.919591,age_95%_HPD={1,1}]:0.000000)[&index=41,age_95%_HPD={1,1}]:1.000000[&posterior=0.919147],BR1-D1-2012[&index=2,sampled_ancestor=0.928476,age_95%_HPD={2,2}]:0.000000)[&index=42,age_95%_HPD={2,2}]:1.000000[&posterior=0.876499],BR1-D1-2011[&index=1,sampled_ancestor=0.951133,age_95%_HPD={3,3}]:0.000000)[&index=43,age_95%_HPD={3,3}]:1.154735[&posterior=0.859618])[&index=44,age_95%_HPD={3.07943,5.68426}]:2.329068[&posterior=0.380275])[&index=45,age_95%_HPD={3.54968,10.3918}]:0.000000[&posterior=1.000000];
+End;
