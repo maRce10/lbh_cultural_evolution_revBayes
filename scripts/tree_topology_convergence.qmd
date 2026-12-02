@@ -1,0 +1,242 @@
+---
+title: Tree topology convergence
+subtitle: Agreement between the two MCMC runs of each RevBayes model
+author: <a href="https://marce10.github.io/">Marcelo Araya-Salas</a>
+date: "`r Sys.Date()`"
+toc: true
+toc-depth: 2
+toc-location: left
+number-sections: true
+highlight-style: pygments
+execute:
+  freeze: auto
+format:
+  html:
+    df-print: kable
+    code-fold: true
+    code-tools: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r set root directory, echo = FALSE}
+
+# set working directory as project directory
+knitr::opts_knit$set(root.dir = "..")
+
+```
+
+<div class="alert alert-info">
+
+# Purpose {.unnumbered .unlisted}
+
+Check that the two independent MCMC runs of each RevBayes model sampled the same distribution of tree topologies, before using the trees in the analyses.
+
+</div>
+
+```{r load packages, message = FALSE, warning = FALSE}
+
+sketchy::load_packages(packages = c("knitr", "ggplot2", "ape"))
+theme_set(theme_classic(base_size = 13))
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, dpi = 120, fig.retina = 1)
+
+conv_dir <- "./output/revbayes/topology_convergence"
+runs_dir <- "./output/revbayes/mcmc_runs"
+lek_cols <- c(BR1 = "#2a6f97", CCE = "#e07a5f", HC1 = "#81b29a", SUR = "#7b6d8d", TR1 = "#c9a227")
+
+```
+
+```{r read results}
+
+conv <- read.csv(file.path(conv_dir, "topology_convergence.csv"))
+cum <- read.csv(file.path(conv_dir, "cumulative_asdsf.csv"))
+conv$label <- paste(conv$lek, conv$alignment, conv$dataset, conv$historical)
+conv$min_ess <- pmin(conv$ess_run1, conv$ess_run2)
+conv$flag <- conv$asdsf > 0.01 | conv$max_diff > 0.1 | conv$min_ess < 200
+flagged <- conv[conv$asdsf > 0.02 | conv$max_diff > 0.1, ]
+
+```
+
+# Bottom line {.unnumbered .unlisted}
+
+- **`r sum(!(conv$asdsf > 0.02 | conv$max_diff > 0.1))` of `r nrow(conv)` models converged**: the two runs agree on the clades they sample (median ASDSF `r sprintf("%.3f", median(conv$asdsf))`, largest difference in clade frequency of `r sprintf("%.2f", max(conv$max_diff[!(conv$asdsf > 0.02 | conv$max_diff > 0.1)]))` or less) and every run has a topological effective sample size above `r floor(min(conv$min_ess) / 100) * 100`
+- **`r paste(flagged$model, collapse = ", ")` did not converge**: each run is stable on its own, but they disagree on the placement of one song type (see [Model that did not converge](#model-that-did-not-converge)). It needs a third, longer run before its trees are used
+
+# Data and methods
+
+The runs are those of `scripts/MCMC_runs.sh`: for each of the `r nrow(conv)` datasets (lek, alignment, dataset and historical records), two independent runs with different seeds under the relaxed clock, each a Metropolis-coupled MCMC with 4 chains in RevBayes 1.4.2. The burn-in (100,000 generations) is not saved, and the following 300,000 generations are sampled every 100, which gives `r unique(conv$trees_run1)` trees per run in `output/revbayes/mcmc_runs/`. All of them are used here.
+
+For each model, `scripts/topology_convergence.R` computes:
+
+- **Clade frequencies** in each run. A clade is the set of taxa (song type and year) below a node, excluding single taxa and the whole tree. Sampled ancestors are tips with a zero-length branch, so they are counted in the same way
+- **ASDSF**: the average standard deviation of clade frequencies between the two runs, for clades with a frequency of at least 0.1 in one run, as in MrBayes. Values below 0.01 indicate very good agreement and below 0.05 acceptable agreement
+- **Largest difference** in the frequency of a clade between runs. As the ASDSF is an average, it can hide one clade on which the runs disagree
+- **The same at the level of song types**, counting a song type in a clade when any of its years is there, as in the RevBayes and BEAST2 comparison
+- **Stationarity within runs**: the ASDSF between the first and second half of each run
+- **Topological ESS**: the effective sample size of the Robinson-Foulds distance between each tree and a focal tree, with the median over 20 focal trees from the run (pseudo-ESS, Lanfear et al. 2016). Values above 200 are usually considered enough
+- **Cumulative ASDSF**: the ASDSF between runs using only their first samples, which should decrease and stabilize as samples are added
+
+# Results
+
+## Agreement between runs
+
+```{r asdsf plot, fig.width = 10, fig.height = 9}
+
+conv$label <- factor(conv$label, levels = conv$label[order(conv$lek, conv$asdsf)])
+ggplot(conv, aes(x = asdsf, y = label, color = lek)) +
+  geom_vline(xintercept = c(0.01, 0.05), linetype = "dashed", color = "gray60") +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = lek_cols) +
+  scale_x_log10() +
+  labs(x = "ASDSF between runs (log scale)", y = NULL, color = "Lek") +
+  theme(axis.text.y = element_text(size = 8))
+
+```
+
+ASDSF between the two runs of each model. Dashed lines mark 0.01 (very good agreement) and 0.05 (acceptable agreement).
+
+```{r max diff plot, fig.width = 8, fig.height = 4}
+
+ggplot(conv, aes(x = asdsf, y = max_diff, color = lek)) +
+  geom_hline(yintercept = 0.1, linetype = "dashed", color = "gray60") +
+  geom_vline(xintercept = 0.01, linetype = "dashed", color = "gray60") +
+  geom_point(size = 2.5) +
+  scale_color_manual(values = lek_cols) +
+  labs(x = "ASDSF between runs", y = "Largest difference\nin clade frequency", color = "Lek")
+
+```
+
+Average (ASDSF) and largest difference in clade frequency between runs. The model on the top right disagrees on a few clades by more than 0.4, while all others differ by less than `r sprintf("%.2f", max(conv$max_diff[conv$max_diff < 0.1]))` in any clade.
+
+## Stabilization and stationarity
+
+```{r cumulative plot, fig.width = 9, fig.height = 4.5}
+
+cum$lek <- sub("_.*", "", cum$model)
+cum$flagged <- cum$model %in% flagged$model
+ggplot(cum, aes(x = samples, y = asdsf, group = model, color = lek)) +
+  geom_line(data = cum[!cum$flagged, ], alpha = 0.5) +
+  geom_line(data = cum[cum$flagged, ], linewidth = 1.2) +
+  scale_color_manual(values = lek_cols) +
+  scale_y_log10() +
+  labs(x = "Trees per run", y = "ASDSF between runs\n(log scale)", color = "Lek")
+
+```
+
+ASDSF between runs using the first trees of each run. The thick line is the model that did not converge: its ASDSF stays above 0.04 however many trees are added, so the runs do not approach each other with longer sampling.
+
+```{r halves}
+
+halves <- data.frame(statistic = c("Between runs", "Between halves, run 1", "Between halves, run 2"),
+                     median = c(median(conv$asdsf), median(conv$asdsf_halves_run1), median(conv$asdsf_halves_run2)),
+                     maximum = c(max(conv$asdsf), max(conv$asdsf_halves_run1), max(conv$asdsf_halves_run2)))
+halves$median <- round(halves$median, 4); halves$maximum <- round(halves$maximum, 4)
+halves
+
+```
+
+ASDSF across models. Within runs, the first and second halves agree about as closely as the two runs do, so the runs were stationary after the burn-in.
+
+## Effective sample size
+
+```{r ess plot, fig.width = 8, fig.height = 3.5}
+
+ess <- data.frame(lek = rep(conv$lek, 2), ess = c(conv$ess_run1, conv$ess_run2))
+ggplot(ess, aes(x = ess, y = lek, color = lek)) +
+  geom_vline(xintercept = 200, linetype = "dashed", color = "gray60") +
+  geom_jitter(height = 0.15, width = 0, size = 2, alpha = 0.7) +
+  scale_color_manual(values = lek_cols, guide = "none") +
+  labs(x = "Topological ESS per run", y = NULL)
+
+```
+
+Topological ESS of each run (`r unique(conv$trees_run1)` trees). The lowest is `r round(min(conv$min_ess))`, in `r conv$model[which.min(conv$min_ess)]`; the dashed line marks 200. The ESS can slightly exceed the number of trees when consecutive samples are negatively correlated.
+
+## All models
+
+```{r table}
+
+tab <- conv[order(conv$lek, conv$alignment, conv$dataset, conv$historical),
+            c("lek", "alignment", "dataset", "historical", "taxa", "asdsf", "max_diff", "asdsf_song_type",
+              "asdsf_halves_run1", "asdsf_halves_run2", "ess_run1", "ess_run2")]
+for (v in c("asdsf", "max_diff", "asdsf_song_type", "asdsf_halves_run1", "asdsf_halves_run2")) tab[[v]] <- round(tab[[v]], 3)
+for (v in c("ess_run1", "ess_run2")) tab[[v]] <- round(tab[[v]])
+rownames(tab) <- NULL
+tab
+
+```
+
+ASDSF and largest difference in clade frequency between runs (taxa and song types), ASDSF between the halves of each run and topological ESS of each run.
+
+# Model that did not converge {#model-that-did-not-converge}
+
+```{r flagged clades}
+
+read_run <- function(model, run) {
+  d <- read.delim(file.path(runs_dir, model, paste0(model, "_", run, ".trees")))
+  tr <- read.tree(text = d$fbd_tree)
+  class(tr) <- "multiPhylo"
+  tr
+}
+
+# clade frequencies of song types in each run, with the same tip order in all trees
+song_type_clades <- function(model) {
+  r1 <- read_run(model, "run1"); r2 <- read_run(model, "run2")
+  all <- .compressTipLabel(c(r1, r2))
+  st <- sub("^[A-Z0-9]+-", "", sub("-[0-9]{4}$", "", attr(all, "TipLabel")))
+  freq <- function(idx) {
+    tab <- table(unlist(lapply(idx, function(i) unique(vapply(prop.part(all[[i]]), function(p) paste(sort(unique(st[p])), collapse = " "), "")))))
+    tab / length(idx)
+  }
+  a <- freq(seq_along(r1)); b <- freq(length(r1) + seq_along(r2))
+  k <- union(names(a), names(b))
+  out <- data.frame(clade = k, run1 = as.numeric(a[k]), run2 = as.numeric(b[k]))
+  out[is.na(out)] <- 0
+  out$difference <- out$run1 - out$run2
+  out <- out[order(-abs(out$difference)), ]
+  out[, 2:4] <- round(out[, 2:4], 2)
+  rownames(out) <- NULL
+  out
+}
+
+bad_clades <- lapply(setNames(flagged$model, flagged$model), song_type_clades)
+for (m in names(bad_clades)) print(kable(head(bad_clades[[m]], 6), caption = m))
+
+post <- do.call(rbind, lapply(flagged$model, function(m) do.call(rbind, lapply(c("run1", "run2"), function(r) {
+  l <- read.delim(file.path(runs_dir, m, paste0(m, "_", r, ".log")))
+  data.frame(model = m, run = r, mean_posterior = round(mean(l$Posterior), 1), mean_likelihood = round(mean(l$Likelihood), 1))
+}))))
+post
+
+```
+
+```{r flagged text, echo = FALSE}
+
+bc <- bad_clades[[1]]
+
+```
+
+Clades of song types with the largest difference in frequency between runs, and the mean posterior and likelihood of each run. In `r flagged$model[1]`, the runs disagree on where song type G1 goes: run 1 places it almost always in the clade with F3, J1 to J7, K4 and K5 (frequency `r bc$run1[bc$clade == "F3 G1 J1 J2 J3 J4 J5 J6 J7 K4 K5"]`), while run 2 splits between that position (`r bc$run2[bc$clade == "F3 G1 J1 J2 J3 J4 J5 J6 J7 K4 K5"]`) and next to E4 and E5 (`r bc$run2[bc$clade == "E4 E5 G1"]`). Run 2 also has a higher mean posterior. Each run is stationary (ASDSF between halves of `r round(flagged$asdsf_halves_run1[1], 3)` and `r round(flagged$asdsf_halves_run2[1], 3)`), so run 1 seems to have stayed in one of the two placements of G1 without visiting the other.
+
+All clades whose frequency differs by more than 0.1 between runs are the group of F3, J1 to J7, K4 and K5 or the group of E4 and E5, with or without G1, or larger clades that contain them. The rest of the tree agrees between runs. Before using this model:
+
+- Run a third independent run, and longer runs if the disagreement persists, to check whether run 2 is representative
+- Alternatively, report the placement of G1 as uncertain, as run 2 suggests
+
+# Notes
+
+- **Only the relaxed clock** was run for these trees
+- **Model names** in `output/revbayes/mcmc_runs/` put the historical records before the dataset (`<lek>_<alignment>_<historical>_<dataset>_Uexp`, e.g. `BR1_agnostic_recent_all_Uexp`), while the nexus and taxon files put the dataset first (`BR1_agnostic_all_recent`)
+- **Taxa with identical sequences**: all years of a song type share the same sequence, so their order within the song type is arbitrary. This adds low-frequency clades of taxa but does not affect the agreement between runs, which is the same at the level of song types (median ASDSF `r sprintf("%.3f", median(conv$asdsf_song_type))`)
+
+---
+
+&nbsp;
+
+<font size="4">Session information</font>
+
+```{r session info, echo = FALSE}
+
+sessionInfo()
+
+```
