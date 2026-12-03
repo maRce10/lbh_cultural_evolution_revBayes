@@ -7,6 +7,7 @@ project:
     - scripts/song_alignment.qmd
     - scripts/revbayes_beast2_comparison.qmd
     - scripts/tree_topology_convergence.qmd
+    - scripts/tree_topology_similarity.qmd
 
 execute:
   freeze: auto
@@ -30,6 +31,8 @@ website:
         text: Compare RevBayes and BEAST2
       - href: scripts/tree_topology_convergence.qmd
         text: Tree topology convergence
+      - href: scripts/tree_topology_similarity.qmd
+        text: Tree topology similarity
     right:
       - icon: github
         href: https://github.com/maRce10/lbh_cultural_evolution_revBayes

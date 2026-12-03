@@ -1,0 +1,204 @@
+---
+title: Tree topology similarity
+subtitle: Do different alignments, historical records and datasets lead to the same topologies?
+author: <a href="https://marce10.github.io/">Marcelo Araya-Salas</a>
+date: "`r Sys.Date()`"
+toc: true
+toc-depth: 2
+toc-location: left
+number-sections: true
+highlight-style: pygments
+execute:
+  freeze: auto
+format:
+  html:
+    df-print: kable
+    code-fold: true
+    code-tools: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r set root directory, echo = FALSE}
+
+# set working directory as project directory
+knitr::opts_knit$set(root.dir = "..")
+
+```
+
+<div class="alert alert-info">
+
+# Purpose {.unnumbered .unlisted}
+
+Compare the posterior tree topologies of RevBayes models that differ in the alignment, the historical records or the dataset, using the difference between two runs of the same model as the reference for "the same topologies".
+
+</div>
+
+```{r load packages, message = FALSE, warning = FALSE}
+
+sketchy::load_packages(packages = c("knitr", "ggplot2"))
+theme_set(theme_classic(base_size = 13))
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, dpi = 120, fig.retina = 1)
+
+sim_dir <- "./output/revbayes/topology_similarity"
+lek_cols <- c(BR1 = "#2a6f97", CCE = "#e07a5f", HC1 = "#81b29a", SUR = "#7b6d8d", TR1 = "#c9a227")
+aln_cols <- c(agnostic = "#2a6f97", optimal = "#e07a5f", prank = "#81b29a")
+contrast_labels <- c(alignment = "Alignment", historical = "Historical records\n(full vs recent)",
+                     dataset = "Dataset\n(all vs bounds)", none = "No historical records\nvs any")
+
+```
+
+```{r read results}
+
+pairs <- read.csv(file.path(sim_dir, "model_pairs.csv"))
+pairs$contrast <- factor(pairs$contrast, levels = names(contrast_labels))
+space <- read.csv(file.path(sim_dir, "tree_space_alignments.csv"))
+conv <- read.csv("./output/revbayes/topology_convergence/topology_convergence.csv")
+excluded <- conv$model[conv$asdsf > 0.02 | conv$max_diff > 0.1]
+med <- function(x) sprintf("%.0f", median(x))
+r <- function(cn) pairs$ratio_song_type[pairs$contrast == cn]
+
+```
+
+# Bottom line {.unnumbered .unlisted}
+
+- **The alignment changes the topology**: models that differ only in the alignment disagree on song type clades about `r med(r("alignment"))` times more than two runs of the same model (median ASDSF `r sprintf("%.2f", median(pairs$asdsf_song_type[pairs$contrast == "alignment"]))` vs `r sprintf("%.3f", median(pairs$asdsf_runs_song_type))`), in all leks and for the three pairs of alignments
+- **So do the historical records**: full vs recent historical records, and models without historical records vs any model with them, disagree `r med(r("historical"))` and `r med(r("none"))` times more than two runs, on the taxa they share
+- **The dataset matters much less**: all vs bounds disagree `r med(r("dataset"))` times more than two runs, with no clade differing by more than `r sprintf("%.2f", max(pairs$max_diff_song_type[pairs$contrast == "dataset"]))` in frequency
+- Which alignment and historical records are used is therefore a main source of variation in the trees, and results should be checked across them
+
+# Data and methods
+
+The trees are those of `scripts/MCMC_runs.sh` (two independent runs per model, relaxed clock, `r unique(conv$trees_run1)` trees per run after the burn-in). `r paste(excluded, collapse = ", ")` is excluded because its runs did not converge (see [Tree topology convergence](tree_topology_convergence.qmd)).
+
+`scripts/topology_similarity.R` compares pairs of models of the same lek that differ in one factor:
+
+- **Alignment** (agnostic, optimal, prank), with the same dataset and historical records. Both models have the same taxa
+- **Historical records** (full vs recent), with the same alignment and dataset
+- **Dataset** (all vs bounds), with the same alignment and historical records
+- **No historical records** (`extant_none`) vs each of the other datasets, with the same alignment
+
+When the two models have different taxa, all their trees are pruned to the taxa they share before comparing them. The pruning is done once for each pair of models, so both are compared on the same taxa, and the reference (below) uses the same pruned taxa.
+
+For each pair, using 1,000 trees evenly spaced along each run:
+
+- **Clade frequencies** in each model, at the level of song types: a tree contains a song type clade when one of its nodes has exactly that set of song types below it. This is the main measure, because the years of a song type have identical sequences and their order within the song type is arbitrary. The same is also computed for clades of taxa (song type and year)
+- **ASDSF between models**: the average standard deviation of clade frequencies between the two models, for clades with a frequency of at least 0.1 in one of them, averaged over the four comparisons between a run of one model and a run of the other
+- **Reference**: the ASDSF between the two runs of the same model, on the same taxa, averaged over both models. It is the difference expected from MCMC sampling alone
+- **Ratio** of the ASDSF between models to the reference. A ratio close to 1 means the models reach the same topologies; larger ratios mean the topologies differ beyond sampling error
+- **Largest difference** in clade frequency, and the number of **conflicting clades**: with a frequency of at least 0.9 in one model and at most 0.1 in the other
+- **Tree space** of the alignments: for each lek, dataset and historical records, 50 trees of each run of each alignment, placed by classical multidimensional scaling of the distances among them. The distance between two trees is the number of song type clades found in only one of them (a Robinson-Foulds distance on song type clades). All the trees in one space have the same taxa. Song type clades are used, as for the clade frequencies, because the order of the years of a song type is arbitrary
+
+# Results
+
+## Differences between models
+
+```{r ratio plot, fig.width = 9, fig.height = 4.5}
+
+set.seed(1)
+pairs$y <- as.numeric(pairs$contrast) + runif(nrow(pairs), -0.2, 0.2)
+ggplot(pairs, aes(x = ratio_song_type, y = y, color = lek)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray60") +
+  geom_point(size = 2.2, alpha = 0.75) +
+  scale_color_manual(values = lek_cols) +
+  scale_x_log10() +
+  scale_y_continuous(breaks = seq_along(contrast_labels), labels = contrast_labels, trans = "reverse") +
+  labs(x = "ASDSF between models / ASDSF between runs\n(song types, log scale)", y = NULL, color = "Lek")
+
+```
+
+Each point is a pair of models that differ in one factor. The dashed line marks the difference between two runs of the same model.
+
+```{r summary table}
+
+agg <- function(x) aggregate(x ~ contrast + levels, pairs, median)
+summ <- data.frame(
+  agg(pairs$asdsf_song_type)[, 1:2],
+  pairs = aggregate(model1 ~ contrast + levels, pairs, length)$model1,
+  asdsf_models = round(agg(pairs$asdsf_song_type)$x, 3),
+  asdsf_runs = round(agg(pairs$asdsf_runs_song_type)$x, 3),
+  ratio = round(agg(pairs$ratio_song_type)$x, 1),
+  max_diff = round(agg(pairs$max_diff_song_type)$x, 2),
+  conflicts = agg(pairs$conflicts_song_type)$x,
+  asdsf_models_taxa = round(agg(pairs$asdsf)$x, 3))
+summ <- summ[order(summ$contrast, summ$levels), ]
+summ$contrast <- gsub("\n", " ", contrast_labels[as.character(summ$contrast)])
+rownames(summ) <- NULL
+summ
+
+```
+
+Medians across pairs of models (song types, except the last column): ASDSF between models and between runs of the same model, their ratio, largest difference in clade frequency, number of conflicting clades (frequency of at least 0.9 in one model and at most 0.1 in the other) and ASDSF between models for clades of taxa.
+
+```{r lek plot, fig.width = 9, fig.height = 4}
+
+ggplot(pairs, aes(x = asdsf_runs_song_type, y = asdsf_song_type, color = lek, shape = contrast)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "gray60") +
+  geom_point(size = 2.5, alpha = 0.8) +
+  scale_color_manual(values = lek_cols) +
+  scale_shape_manual(values = c(16, 17, 15, 4), labels = gsub("\n", " ", contrast_labels)) +
+  scale_x_log10() + scale_y_log10() +
+  labs(x = "ASDSF between runs (log scale)", y = "ASDSF between models\n(log scale)", color = "Lek", shape = "Contrast")
+
+```
+
+ASDSF between models against the ASDSF between runs of the same models (song types). The dashed line is equality. Only `r sum(pairs$ratio_song_type < 2)` of `r nrow(pairs)` pairs differ less than twice as much as two runs: `r sum(pairs$ratio_song_type < 2 & pairs$contrast == "dataset")` all vs bounds pairs (squares), mostly with few song types, and `r paste(sub("_Uexp", "", unlist(pairs[pairs$ratio_song_type < 2 & pairs$contrast != "dataset", c("model1", "model2")])), collapse = " vs ")`, with only `r min(pairs$shared_song_types)` song types.
+
+## Tree space of the alignments
+
+```{r tree space, results = "asis", fig.width = 11, fig.height = 3.6}
+
+space$set <- paste(space$dataset, space$historical, sep = "_")
+cat("::: {.panel-tabset}\n\n")
+for (l in sort(unique(space$lek))) {
+  cat("###", l, "\n\n")
+  sl <- space[space$lek == l, ]
+  print(ggplot(sl, aes(x = x, y = y, color = alignment)) +
+          geom_point(size = 1.6, alpha = 0.6) +
+          scale_color_manual(values = aln_cols) +
+          facet_wrap(~ set, scales = "free", nrow = 1) +
+          labs(x = "MDS 1", y = "MDS 2", color = "Alignment") +
+          theme(axis.text = element_blank(), axis.ticks = element_blank()))
+  cat("\n\n")
+}
+cat(":::\n\n")
+
+```
+
+Tree space of the three alignments for each dataset and historical records (panels), with 100 trees per alignment (50 per run). When the alignments reach different topologies, their trees occupy different regions. In most panels each alignment forms its own cluster; the alignments overlap more only in some models without historical records, which have 5 to 8 extant taxa and few possible topologies.
+
+## All pairs of models
+
+```{r table}
+
+tab <- pairs[order(pairs$lek, pairs$contrast, pairs$levels),
+             c("lek", "contrast", "model1", "model2", "shared_taxa", "shared_song_types", "asdsf_song_type",
+               "asdsf_runs_song_type", "ratio_song_type", "max_diff_song_type", "conflicts_song_type", "asdsf", "asdsf_runs")]
+tab$model1 <- sub("_Uexp$", "", tab$model1); tab$model2 <- sub("_Uexp$", "", tab$model2)
+for (v in c("asdsf_song_type", "asdsf_runs_song_type", "asdsf", "asdsf_runs")) tab[[v]] <- round(tab[[v]], 3)
+tab$ratio_song_type <- round(tab$ratio_song_type, 1); tab$max_diff_song_type <- round(tab$max_diff_song_type, 2)
+tab$conflicts_song_type <- round(tab$conflicts_song_type, 1)
+rownames(tab) <- NULL
+tab
+
+```
+
+Shared taxa and song types compared, ASDSF between models and between runs, their ratio, largest difference in clade frequency and conflicting clades at the level of song types, and ASDSF between models and between runs for clades of taxa. Values are averages over the four (between models) or two (between runs) comparisons of runs.
+
+# Notes
+
+- **Only the relaxed clock** was run for these trees
+- **Changes from the earlier topology analysis** (`archive/source/tree_topology_diagnostics_oct_2024.qmd`): the models of each lek were placed in a single tree space of unrooted Robinson-Foulds distances on taxa, after dropping, for each pair of trees, the taxa they did not share, and the size and overlap of the models in the first two dimensions were compared. Here all trees compared in one measure have the same taxa, the comparison uses all clades rather than a two dimensional projection, trees are rooted, and the difference between runs of the same model gives the reference for what counts as the same topologies
+- **Pruned comparisons** (historical records, dataset, no historical records) use only the taxa both models share, so they ask whether the shared taxa are arranged in the same way, not how the extra taxa are placed. Comparisons with `extant_none` use only extant taxa (`r paste(range(pairs$shared_taxa[pairs$contrast == "none"]), collapse = " to ")`)
+
+---
+
+&nbsp;
+
+<font size="4">Session information</font>
+
+```{r session info, echo = FALSE}
+
+sessionInfo()
+
+```

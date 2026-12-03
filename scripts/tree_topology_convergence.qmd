@@ -60,7 +60,7 @@ flagged <- conv[conv$asdsf > 0.02 | conv$max_diff > 0.1, ]
 # Bottom line {.unnumbered .unlisted}
 
 - **`r sum(!(conv$asdsf > 0.02 | conv$max_diff > 0.1))` of `r nrow(conv)` models converged**: the two runs agree on the clades they sample (median ASDSF `r sprintf("%.3f", median(conv$asdsf))`, largest difference in clade frequency of `r sprintf("%.2f", max(conv$max_diff[!(conv$asdsf > 0.02 | conv$max_diff > 0.1)]))` or less) and every run has a topological effective sample size above `r floor(min(conv$min_ess) / 100) * 100`
-- **`r paste(flagged$model, collapse = ", ")` did not converge**: each run is stable on its own, but they disagree on the placement of one song type (see [Model that did not converge](#model-that-did-not-converge)). It needs a third, longer run before its trees are used
+- **`r paste(flagged$model, collapse = ", ")` did not converge**: each run is stable on its own, but they disagree on the placement of one song type (see [Model that did not converge](#model-that-did-not-converge)). It needs a third, longer run before its trees are used. The tree space of the runs shows the same: only in this model does one run visit a region of tree space that the other does not
 
 # Data and methods
 
@@ -75,6 +75,7 @@ For each model, `scripts/topology_convergence.R` computes:
 - **Stationarity within runs**: the ASDSF between the first and second half of each run
 - **Topological ESS**: the effective sample size of the Robinson-Foulds distance between each tree and a focal tree, with the median over 20 focal trees from the run (pseudo-ESS, Lanfear et al. 2016). Values above 200 are usually considered enough
 - **Cumulative ASDSF**: the ASDSF between runs using only their first samples, which should decrease and stabilize as samples are added
+- **Tree space**, as in our earlier topology diagnostics (`archive/source/custom_treespace.R`): 100 trees evenly spaced along each run, rooted Robinson-Foulds distances among the 200 trees and classical multidimensional scaling to two dimensions. If the runs converged, their trees occupy the same region. The overlap of the two runs in that space is the mean kernel density overlap (`PhenotypeSpace::space_similarity`), divided by the overlap expected if both runs sampled the same distribution (mean over 20 random shuffles of the run labels), so that 1 means as much overlap as expected
 
 # Results
 
@@ -152,21 +153,65 @@ ggplot(ess, aes(x = ess, y = lek, color = lek)) +
 
 Topological ESS of each run (`r unique(conv$trees_run1)` trees). The lowest is `r round(min(conv$min_ess))`, in `r conv$model[which.min(conv$min_ess)]`; the dashed line marks 200. The ESS can slightly exceed the number of trees when consecutive samples are negatively correlated.
 
+## Tree space
+
+```{r tree space, results = "asis", fig.width = 11, fig.height = 8.5}
+
+space <- read.csv(file.path(conv_dir, "tree_space.csv"))
+space$lek <- sub("_.*", "", space$model)
+space$label <- sub("^[A-Z0-9]+_(.*)_Uexp$", "\\1", space$model)
+run_cols <- c(run1 = "#2a6f97", run2 = "#e07a5f")
+
+cat("::: {.panel-tabset}\n\n")
+for (l in sort(unique(space$lek))) {
+  cat("###", l, "\n\n")
+  print(ggplot(space[space$lek == l, ], aes(x = x, y = y, color = run)) +
+          geom_point(size = 1.6, alpha = 0.6, position = position_jitter(width = 0, height = 0, seed = 1)) +
+          scale_color_manual(values = run_cols) +
+          facet_wrap(~ label, scales = "free", ncol = 4) +
+          labs(x = "MDS 1", y = "MDS 2", color = "Run") +
+          theme(axis.text = element_blank(), axis.ticks = element_blank(), strip.text = element_text(size = 9)))
+  cat("\n\n")
+}
+cat(":::\n\n")
+
+```
+
+Tree space of each model: 100 trees evenly spaced along each run, placed by multidimensional scaling of their Robinson-Foulds distances. Panels are labeled alignment, historical records and dataset. Several trees can share a topology and fall on the same point. In `r flagged$model`, part of run 2 forms a cluster that run 1 never visits: the trees in which `r "G1"` joins E4 and E5.
+
+```{r overlap plot, fig.width = 8, fig.height = 3.5}
+
+conv$overlap_ratio <- conv$space_overlap / conv$space_overlap_null
+set.seed(1)
+conv$lek_y <- as.numeric(factor(conv$lek)) + runif(nrow(conv), -0.15, 0.15)
+ggplot(conv, aes(x = overlap_ratio, y = lek_y, color = lek)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray60") +
+  geom_point(size = 2, alpha = 0.7) +
+  geom_point(data = conv[conv$model %in% flagged$model, ], shape = 21, size = 4.5, color = "black", stroke = 1) +
+  scale_y_continuous(breaks = seq_along(levels(factor(conv$lek))), labels = levels(factor(conv$lek))) +
+  scale_color_manual(values = lek_cols, guide = "none") +
+  labs(x = "Tree space overlap between runs\n(relative to the expected overlap)", y = NULL)
+
+```
+
+Overlap of the two runs in tree space relative to the overlap expected if they sampled the same distribution (dashed line). The circled point is `r flagged$model`. The other models below 0.9 (`r paste(conv$model[conv$overlap_ratio < 0.9 & !conv$model %in% flagged$model], collapse = ", ")`) have `r paste(range(conv$taxa[conv$overlap_ratio < 0.9 & !conv$model %in% flagged$model]), collapse = " to ")` taxa and an ASDSF below 0.01: their runs visit the same clusters of topologies, in slightly different proportions within 100 trees, which is sampling noise rather than lack of convergence. The overlap is therefore a coarser check than the clade frequencies, but it agrees with them on the model that did not converge.
+
 ## All models
 
 ```{r table}
 
 tab <- conv[order(conv$lek, conv$alignment, conv$dataset, conv$historical),
             c("lek", "alignment", "dataset", "historical", "taxa", "asdsf", "max_diff", "asdsf_song_type",
-              "asdsf_halves_run1", "asdsf_halves_run2", "ess_run1", "ess_run2")]
+              "asdsf_halves_run1", "asdsf_halves_run2", "ess_run1", "ess_run2", "overlap_ratio")]
 for (v in c("asdsf", "max_diff", "asdsf_song_type", "asdsf_halves_run1", "asdsf_halves_run2")) tab[[v]] <- round(tab[[v]], 3)
+tab$overlap_ratio <- round(tab$overlap_ratio, 2)
 for (v in c("ess_run1", "ess_run2")) tab[[v]] <- round(tab[[v]])
 rownames(tab) <- NULL
 tab
 
 ```
 
-ASDSF and largest difference in clade frequency between runs (taxa and song types), ASDSF between the halves of each run and topological ESS of each run.
+ASDSF and largest difference in clade frequency between runs (taxa and song types), ASDSF between the halves of each run, topological ESS of each run and tree space overlap between runs relative to the expected overlap.
 
 # Model that did not converge {#model-that-did-not-converge}
 

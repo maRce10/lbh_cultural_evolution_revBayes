@@ -10,13 +10,17 @@
 #   - topological ESS of each run: effective sample size of the Robinson-Foulds distance to a focal tree, median
 #     over 20 focal trees taken from the run (pseudo-ESS, Lanfear et al. 2016, Genome Biol Evol 8: 2319-2332)
 #   - ASDSF between runs using the first k samples of each run, to show whether it stabilizes
+#   - tree space (as in archive/source/custom_treespace.R): 100 trees evenly spaced along each run, rooted
+#     Robinson-Foulds distances among the 200 trees, classical MDS to 2 dimensions, and the overlap of the two
+#     runs in that space (mean kernel density overlap, PhenotypeSpace::space_similarity), compared with the
+#     overlap expected if both runs sampled the same distribution (mean over 20 random shuffles of the run labels)
 #
 # The .trees files already exclude the burn-in (100,000 generations): 300,000 generations sampled every 100.
 #
 # Run from the project root (about 2 min with 16 cores):
 #   Rscript scripts/topology_convergence.R <cores>
 
-suppressMessages({ library(ape); library(phangorn); library(coda) })
+suppressMessages({ library(ape); library(phangorn); library(coda); library(PhenotypeSpace) })
 
 args <- commandArgs(TRUE)
 cores <- if (length(args) > 0) as.integer(args[1]) else 16
@@ -27,6 +31,8 @@ dir.create(out_dir, showWarnings = FALSE)
 min_freq <- 0.1        # clades included in the ASDSF
 n_focal <- 20          # focal trees for the topological ESS
 cum_steps <- 10        # points of the cumulative ASDSF
+n_space <- 100         # trees per run in the tree space
+n_perm <- 20           # label shuffles for the expected tree space overlap
 
 read_run <- function(model, run) {
   d <- read.delim(file.path(in_dir, model, paste0(model, "_", run, ".trees")))
@@ -81,6 +87,22 @@ topo_ess <- function(trees) {
   median(ess)
 }
 
+# tree space of the two runs: MDS of rooted RF distances among n_space trees evenly spaced along each run
+tree_space <- function(r1, r2, model) {
+  idx <- function(tr) unique(round(seq(1, length(tr), length.out = n_space)))
+  i1 <- idx(r1); i2 <- idx(r2)
+  trees <- c(r1[i1], r2[i2])
+  d <- as.matrix(RF.dist(.compressTipLabel(trees), rooted = TRUE))
+  xy <- if (sum(d) == 0) matrix(0, nrow(d), 2) else cmdscale(d, k = 2)
+  if (ncol(xy) < 2) xy <- cbind(xy, 0)
+  pts <- data.frame(model = model, run = rep(c("run1", "run2"), c(length(i1), length(i2))),
+                    sample = c(i1, i2), x = xy[, 1], y = xy[, 2])
+  overlap <- function(run) if (sum(d) == 0) 1 else
+    space_similarity(run ~ x + y, data = data.frame(run, x = pts$x, y = pts$y), method = "mean.density.overlap", pb = FALSE)$overlap
+  set.seed(1)
+  list(points = pts, overlap = overlap(pts$run), overlap_null = mean(replicate(n_perm, overlap(sample(pts$run)))))
+}
+
 models <- list.files(in_dir)
 models <- models[file.exists(file.path(in_dir, models, paste0(models, "_run2.trees")))]
 
@@ -97,13 +119,15 @@ res <- parallel::mclapply(models, mc.cores = cores, mc.preschedule = FALSE, func
   cum <- data.frame(model = m, samples = k, asdsf = vapply(k, function(i)
     compare_freq(clade_freq(r1[seq_len(i)], "taxon"), clade_freq(r2[seq_len(i)], "taxon"))["asdsf"], 1))
 
+  space <- tree_space(r1, r2, m)
+
   list(summary = data.frame(model = m, taxa = Ntip(r1[[1]]), trees_run1 = length(r1), trees_run2 = length(r2),
                             asdsf = between$taxon[["asdsf"]], max_diff = between$taxon[["max_diff"]],
                             clades = between$taxon[["n_clades"]],
                             asdsf_song_type = between$song_type[["asdsf"]], max_diff_song_type = between$song_type[["max_diff"]],
                             asdsf_halves_run1 = within[[1]], asdsf_halves_run2 = within[[2]],
-                            ess_run1 = topo_ess(r1), ess_run2 = topo_ess(r2)),
-       cumulative = cum)
+                            ess_run1 = topo_ess(r1), ess_run2 = topo_ess(r2), space_overlap = space$overlap, space_overlap_null = space$overlap_null),
+       cumulative = cum, space = space$points)
 })
 
 bad <- vapply(res, inherits, TRUE, "try-error")
@@ -115,6 +139,7 @@ summ <- data.frame(model = summ$model, lek = sapply(p, `[`, 2), alignment = sapp
                    historical = sapply(p, `[`, 4), dataset = sapply(p, `[`, 5), clock = sapply(p, `[`, 6), summ[, -1])
 write.csv(summ, file.path(out_dir, "topology_convergence.csv"), row.names = FALSE)
 write.csv(do.call(rbind, lapply(res, `[[`, "cumulative")), file.path(out_dir, "cumulative_asdsf.csv"), row.names = FALSE)
+write.csv(do.call(rbind, lapply(res, `[[`, "space")), file.path(out_dir, "tree_space.csv"), row.names = FALSE)
 
 cat(nrow(summ), "models\n")
-print(summary(summ[, c("asdsf", "max_diff", "asdsf_song_type", "ess_run1", "ess_run2")]))
+print(summary(summ[, c("asdsf", "max_diff", "asdsf_song_type", "ess_run1", "ess_run2", "space_overlap", "space_overlap_null")]))
