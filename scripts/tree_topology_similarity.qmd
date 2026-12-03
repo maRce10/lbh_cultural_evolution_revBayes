@@ -36,7 +36,7 @@ Compare the posterior tree topologies of RevBayes models that differ in the alig
 
 ```{r load packages, message = FALSE, warning = FALSE}
 
-sketchy::load_packages(packages = c("knitr", "ggplot2"))
+sketchy::load_packages(packages = c("knitr", "ggplot2", "brms"))
 theme_set(theme_classic(base_size = 13))
 knitr::opts_chunk$set(message = FALSE, warning = FALSE, dpi = 120, fig.retina = 1)
 
@@ -58,6 +58,14 @@ excluded <- conv$model[conv$asdsf > 0.02 | conv$max_diff > 0.1]
 med <- function(x) sprintf("%.0f", median(x))
 r <- function(cn) pairs$ratio_song_type[pairs$contrast == cn]
 
+# regression models (scripts/topology_similarity_models.R)
+m_contrast <- readRDS(file.path(sim_dir, "model_contrast.rds"))
+m_song_types <- readRDS(file.path(sim_dir, "model_contrast_song_types.rds"))
+m_alignment <- readRDS(file.path(sim_dir, "model_alignment.rds"))
+draws <- as.data.frame(m_contrast, variable = "^b_", regex = TRUE)
+names(draws) <- sub("^b_contrast", "", names(draws))
+fx <- function(cn) sprintf("%.0f", exp(median(draws[[cn]])))
+
 ```
 
 # Bottom line {.unnumbered .unlisted}
@@ -65,6 +73,7 @@ r <- function(cn) pairs$ratio_song_type[pairs$contrast == cn]
 - **The alignment changes the topology**: models that differ only in the alignment disagree on song type clades about `r med(r("alignment"))` times more than two runs of the same model (median ASDSF `r sprintf("%.2f", median(pairs$asdsf_song_type[pairs$contrast == "alignment"]))` vs `r sprintf("%.3f", median(pairs$asdsf_runs_song_type))`), in all leks and for the three pairs of alignments
 - **So do the historical records**: full vs recent historical records, and models without historical records vs any model with them, disagree `r med(r("historical"))` and `r med(r("none"))` times more than two runs, on the taxa they share
 - **The dataset matters much less**: all vs bounds disagree `r med(r("dataset"))` times more than two runs, with no clade differing by more than `r sprintf("%.2f", max(pairs$max_diff_song_type[pairs$contrast == "dataset"]))` in frequency
+- **Regression models** agree: accounting for lek and for the models in each pair, alignment, historical records and no historical records each make models differ `r fx("alignment")`, `r fx("historical")` and `r fx("none")` times more than two runs, and all vs bounds `r fx("dataset")` times (95% credible intervals in [Regression models](#regression-models)). The three alignments differ from each other about equally
 - Which alignment and historical records are used is therefore a main source of variation in the trees, and results should be checked across them
 
 # Data and methods
@@ -143,6 +152,123 @@ ggplot(pairs, aes(x = asdsf_runs_song_type, y = asdsf_song_type, color = lek, sh
 ```
 
 ASDSF between models against the ASDSF between runs of the same models (song types). The dashed line is equality. Only `r sum(pairs$ratio_song_type < 2)` of `r nrow(pairs)` pairs differ less than twice as much as two runs: `r sum(pairs$ratio_song_type < 2 & pairs$contrast == "dataset")` all vs bounds pairs (squares), mostly with few song types, and `r paste(sub("_Uexp", "", unlist(pairs[pairs$ratio_song_type < 2 & pairs$contrast != "dataset", c("model1", "model2")])), collapse = " vs ")`, with only `r min(pairs$shared_song_types)` song types.
+
+## Regression models {#regression-models}
+
+The pairs of models are not independent: each model is in several pairs, and pairs of the same lek share taxa. `scripts/topology_similarity_models.R` fits Bayesian regression models (brms, Gaussian, 4 chains of 10,000 iterations) with the log of the ratio between the ASDSF between models and the ASDSF between runs (song types) as response, so that 0 means the two models differ as much as two runs of the same model:
+
+- **Contrast model**: `log_ratio ~ 0 + contrast + (1 | lek) + (1 | mm(model1, model2))`. The coefficient of each contrast is its mean log ratio; the multi-membership term is a random effect of the two models of each pair
+- **Song type check**: the same, plus the (log, scaled) number of song types compared, as pruned comparisons and leks differ in it
+- **Alignment model**: only the pairs of alignments, `log_ratio ~ 0 + levels + (1 | lek) + (1 | mm(model1, model2))`, to see whether some alignments differ more than others. Each model is in only two alignment pairs, so the standard deviation of the model effect is weakly identified: with an exponential prior the sampler had divergent transitions, so it has a gamma(2, 8) prior (mean 0.25, zero density at 0)
+
+Priors: normal(0, 2) for the coefficients and exponential(1) for the standard deviations, except the model effect of the alignment model.
+
+```{r regression table}
+
+coef_table <- function(fit, drop = "^b_", lab = NULL) {
+  d <- as.data.frame(fit, variable = "^b_", regex = TRUE)
+  rh <- rhat(fit)[names(d)]
+  names(d) <- sub(drop, "", names(d))
+  out <- data.frame(term = names(d),
+                    log_ratio = round(sapply(d, median), 2),
+                    ratio = round(exp(sapply(d, median)), 1),
+                    lower_95 = round(exp(sapply(d, quantile, 0.025)), 1),
+                    upper_95 = round(exp(sapply(d, quantile, 0.975)), 1),
+                    rhat = round(rh, 3), row.names = NULL)
+  if (!is.null(lab)) out$term <- ifelse(out$term %in% names(lab), lab[out$term], out$term)
+  out
+}
+lab <- gsub("\n", " ", contrast_labels)
+coef_table(m_contrast, "^b_contrast", lab)
+
+```
+
+Contrast model: posterior median of each coefficient (log ratio) and, back-transformed, the ratio between the ASDSF between models and between runs with its 95% credible interval. A ratio of 1 would mean the models reach the same topologies.
+
+```{r regression plot, fig.width = 8, fig.height = 3.5}
+
+dl <- stack(draws)
+dl$ind <- factor(dl$ind, levels = rev(names(contrast_labels)))
+ggplot(dl, aes(x = exp(values), y = ind)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray60") +
+  geom_violin(fill = "#2a6f97", alpha = 0.4, color = NA, scale = "width", width = 0.7) +
+  stat_summary(fun = median, fun.min = function(x) quantile(x, 0.025), fun.max = function(x) quantile(x, 0.975),
+               color = "#2a6f97") +
+  scale_x_log10(limits = c(0.8, NA)) +
+  scale_y_discrete(labels = contrast_labels) +
+  labs(x = "ASDSF between models / ASDSF between runs\n(log scale)", y = NULL)
+
+```
+
+Posterior of the ratio for each contrast (median and 95% credible interval). The dashed line marks models that differ as much as two runs of the same model.
+
+```{r regression contrasts}
+
+cmp <- combn(names(contrast_labels), 2)
+contr <- do.call(rbind, lapply(seq_len(ncol(cmp)), function(i) {
+  d <- draws[[cmp[1, i]]] - draws[[cmp[2, i]]]
+  data.frame(comparison = paste(lab[cmp[1, i]], "vs", lab[cmp[2, i]]),
+             ratio_of_ratios = round(exp(median(d)), 2), lower_95 = round(exp(quantile(d, 0.025)), 2),
+             upper_95 = round(exp(quantile(d, 0.975)), 2), prob_greater = round(mean(d > 0), 3), row.names = NULL)
+}))
+contr
+
+```
+
+Differences between contrasts: how many times larger the ratio of the first contrast is than that of the second, with its 95% credible interval and the posterior probability that it is larger. Alignment, historical records and no historical records change the topology about equally, and each much more than all vs bounds.
+
+```{r song types check}
+
+st <- coef_table(m_song_types, "^b_contrast", lab)
+st$term[st$term == "b_song_types"] <- "Number of song types (log, scaled)"
+st
+
+```
+
+Song type check: the coefficients of the contrasts barely change when the number of song types compared is included, and its own effect is small (a log ratio of `r sprintf("%.2f", median(as.data.frame(m_song_types, variable = "b_song_types")[[1]]))` per standard deviation). The differences between contrasts are therefore not due to the number of song types.
+
+```{r alignment model}
+
+al <- coef_table(m_alignment, "^b_levels")
+al$term <- gsub("vs", " vs ", al$term)
+al
+da <- as.data.frame(m_alignment, variable = "^b_", regex = TRUE)
+names(da) <- gsub("vs", " vs ", sub("^b_levels", "", names(da)))
+cmp <- combn(names(da), 2)
+do.call(rbind, lapply(seq_len(ncol(cmp)), function(i) {
+  d <- da[[cmp[1, i]]] - da[[cmp[2, i]]]
+  data.frame(comparison = paste(cmp[1, i], "/", cmp[2, i]), ratio_of_ratios = round(exp(median(d)), 2),
+             lower_95 = round(exp(quantile(d, 0.025)), 2), upper_95 = round(exp(quantile(d, 0.975)), 2),
+             prob_greater = round(mean(d > 0), 3), row.names = NULL)
+}))
+
+```
+
+Alignment model: the ratio for each pair of alignments and the differences between them. The three pairs of alignments differ from each other about equally, so no alignment is closer to another; optimal vs prank is slightly lower than the pairs with agnostic.
+
+```{r regression diagnostics}
+
+diag <- do.call(rbind, lapply(list(contrast = m_contrast, song_types = m_song_types, alignment = m_alignment), function(f) {
+  np <- nuts_params(f)
+  data.frame(max_rhat = round(max(rhat(f), na.rm = TRUE), 3),
+             min_bulk_ess = round(min(summary(f)$fixed$Bulk_ESS)), min_tail_ess = round(min(summary(f)$fixed$Tail_ESS)),
+             divergent = sum(np$Value[np$Parameter == "divergent__"]))
+}))
+diag <- cbind(model = rownames(diag), diag); rownames(diag) <- NULL
+diag
+
+```
+
+Sampling diagnostics of the regression models: largest R-hat, smallest bulk and tail effective sample sizes of the coefficients, and number of divergent transitions (out of 20,000 draws).
+
+```{r posterior predictive, fig.width = 8, fig.height = 3.5}
+
+pp_check(m_contrast, type = "dens_overlay_grouped", group = "contrast", ndraws = 50) +
+  theme_classic(base_size = 11)
+
+```
+
+Posterior predictive check of the contrast model: observed log ratios (dark line) and 50 simulated datasets, by contrast.
 
 ## Tree space of the alignments
 
