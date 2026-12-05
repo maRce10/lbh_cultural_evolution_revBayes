@@ -45,6 +45,25 @@ lapply(x, function(y) {
 
 ## Fig. 1c: Sampling periods
 
+## Descriptive stats
+
+how many songs appear 3 or more times as identical records in consecutive years?
+
+```{r count-song-series}
+runs <- read.csv("../data/raw/year_range_by_song_type.csv") %>%
+  filter(lek %in% c("BR1", "TR1", "HC1", "CCE", "SUR")) %>%
+  arrange(lek, song.type, year) %>%
+  group_by(lek, song.type) %>%
+  mutate(run = cumsum(c(1, diff(year) != 1))) %>%   # new run after any gap
+  group_by(lek, song.type, run) %>%
+  summarise(first = min(year), last = max(year), n = n(), .groups = "drop")
+
+runs %>% filter(n >= 3) %>% count(lek)                  # per lek
+sum(runs$n >= 3)                                        # N
+sum(pmax(runs$n - 2, 0))                                # how many song sare dropped in bounds vs all 
+```
+
+
 ## Figure 3: MAP trees
 
 Multipanel figure of MCC trees, one panel per lek. Internal nodes: filled circles coloured by posterior clade probability. Samples: filled dots for terminal samples, open circles for sampled ancestors (recordings placed directly on a lineage, i.e. song types that persisted to a later sample). The time axis is in calendar years, set from each lek's last sampling year.
@@ -220,7 +239,7 @@ ggplot(data = clck_ML, aes(x = ML_diff)) +
 
 ## Table S1: Model diagnostics
 
-Dynamic table with MCMC performance statistics (ESS, autocorrelation, gsrf) for two independent runs of all main models (using the relaxed clock). The last two columns summarize failed parameters for autocorrelation and gsrf.
+Dynamic table with MCMC performance statistics (ESS, autocorrelation, psrf) for two independent runs of all main models (using the relaxed clock). The last two columns summarize failed parameters for autocorrelation and psrf.
 
 Needs: coda, pbapply, dplyr, parallel, DT
 
@@ -240,15 +259,15 @@ diag_stats <- function(x, thin = 1, age.extant = TRUE) {
     })
 
   # make it a mcmc list object
-   # remove iteration column for all runs, and sampled ancestors for runs with extant only.
+   # remove iteration and  branch rate columns for all runs, and sampled ancestors for runs with extant only.
     if (sum(out[[1]][,"num_samp_anc"]) == 0){
-     mh_list <- mcmc.list(out)[, -c(1,41), drop = FALSE]
+     mh_list <- mcmc.list(out)[, !grepl("Iteration|num_samp_anc|branch_rates", colnames(out[[1]])), drop = FALSE]
     } else {
-     mh_list <- mcmc.list(out)[, -1, drop = FALSE]
+     mh_list <- mcmc.list(out)[,!grepl("Iteration|branch_rates", colnames(out[[1]])), drop = FALSE]
      }
-  
+ 
      # minimum effective sample size from combined traces
-          min_ess <- min(effectiveSize(mh_list)[-c(1,41)])
+          min_ess <- min(effectiveSize(mh_list))
           
           #autocorrelations between draws in run 1
           autocorr_post <- diag(autocorr(mh_list[[1]])[2, , ])["Posterior"]
@@ -369,27 +388,6 @@ model_diags <- model_diags %>%
     
 # round
 model_diags[, sapply(model_diags, is.numeric)] <- round(model_diags[, sapply(model_diags, is.numeric)], 4)
-
-#count "bad" branch rates per row
-brc <- paste0("branch_rates_count:", (str_count(pattern = "branch_rates", model_diags$autocorr_bad)))
-
-model_diags$autocorr_bad <- gsub(
-    "branch_rates\\.([[:digit:]]+)\\.|\\,branch_rates\\.([[:digit:]]+)\\.",
-    "",
-    model_diags$autocorr_bad
-)
-
-model_diags$autocorr_bad <- paste(model_diags$autocorr_bad, brc)
-
-brc2 <- paste0("branch_rates_count:", (str_count(pattern = "branch_rates", model_diags$gr_bad)))
-
-model_diags$gr_bad <- gsub(
-    "branch_rates\\.([[:digit:]]+)\\.|\\,branch_rates\\.([[:digit:]]+)\\.",
-    "",
-    model_diags$gr_bad
-)
-
-model_diags$gr_bad <- paste(model_diags$gr_bad, brc)
 
 # print dynamic table
 datatable(model_diags, editable = list(
