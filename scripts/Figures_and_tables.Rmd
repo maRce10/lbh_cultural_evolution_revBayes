@@ -149,7 +149,7 @@ outfile <-"../output/figures/ML_BF.pdf"
 
 clck_dat <- read.table("../output/revbayes/marginal_likelihoods/ml_results.tsv", header = T)
 
-clck <- clck_dat  %>% pivot_wider(values_from = c(SS_lnML, PS_lnML, seconds), names_from = clock) %>%
+clck <- clck_dat  %>% select(!c(burnin,generations)) %>% pivot_wider(values_from = c(SS_lnML, PS_lnML, seconds), names_from = clock) %>%
     mutate(log10BF = log(x = exp(SS_lnML_Uexp - SS_lnML_global), base = 10)) %>%
     mutate (hist_group = if_else(historical == "full", "full", "recent/extant")) %>% 
     mutate(times = fct_recode(times, "none" = "extant")) %>%
@@ -196,13 +196,17 @@ Are ML results consistent between SS and PS? for sanity, compare the difference 
 
 clck_ML <-  clck_dat %>% mutate (ML_diff = PS_lnML - SS_lnML)
 
-w_rep_max_P <- clck_dat %>% summarise(
-    .by = c(lek, alignment, historical, times),
+# Difference in PS between runs within model (excluding SUR optimal full all)
+w_rep_max_P <- clck_dat %>% filter_out(lek == "SUR" & alignment == "optimal" & historical == "full" & times == "all") %>%
+    summarise(
+    .by = c(lek, alignment, historical, times,clock),
     max_diff = max(PS_lnML) -  min(PS_lnML)
 ) %>% summarise(.groups = "drop", max = max(max_diff, na.rm = T))
 
-w_rep_max_S <- clck_dat %>% summarise(
-    .by = c(lek, alignment, historical, times),
+# Difference in SS between runs within model (excluding SUR optimal full all)
+w_rep_max_S <- clck_dat %>% filter_out(lek == "SUR" & alignment == "optimal" & historical == "full" & times == "all") %>% 
+    summarise(
+    .by = c(lek, alignment, historical, times, clock),
     max_diff = max(SS_lnML) -  min(SS_lnML)
 ) %>% summarise(.groups = "drop", max = max(max_diff, na.rm = T))
 
