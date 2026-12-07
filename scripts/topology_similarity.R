@@ -15,6 +15,12 @@
 #     (4 comparisons) and the results averaged
 #   - the baseline: the ASDSF between the two runs of the same model, on the same pruned taxa, averaged over the
 #     two models. Two models are as similar as two runs of the same model when the ratio is close to 1
+#   - a scaled index for song type clades: 0 when the two models differ as much as two runs of the same model, 1
+#     when they differ as much as two unrelated topologies with the same uncertainty. The unrelated topologies are
+#     simulated by shuffling the song type names in the clades of the second model (n_perm shuffles)
+#   - the retention of well-supported song type clades: of the clades with a frequency of at least 0.9 in one model
+#     (both runs pooled), the proportion with a frequency of at least 0.5 in the other model (both directions
+#     pooled), and the same between the two runs of each model as the baseline
 # Tree space of the alignments: for each lek, dataset and historical records, 100 trees of each alignment (50 per
 # run), Robinson-Foulds distances on song type clades and classical multidimensional scaling to 2 dimensions.
 #
@@ -34,6 +40,7 @@ dir.create(out_dir, showWarnings = FALSE)
 min_freq <- 0.1     # clades included in the ASDSF
 n_trees <- 1000     # trees per run used (evenly spaced)
 n_space <- 50       # trees per run in the tree space
+n_perm <- 20        # shuffles of song type names for the scaled index
 
 # models and their factors
 conv <- read.csv("./output/revbayes/topology_convergence/topology_convergence.csv")
@@ -98,6 +105,25 @@ clade_freq <- function(trees, level = "taxon") {
   setNames(f[keep], keys[keep])
 }
 
+# frequencies of the same clades with the song type names shuffled (a one-to-one map, so keys stay unique)
+shuffle_freq <- function(fr, map)
+  setNames(fr, vapply(strsplit(names(fr), " "), function(x) paste(sort(map[x]), collapse = " "), ""))
+
+# mean clade frequencies of two runs
+pool_freq <- function(a, b) {
+  k <- union(names(a), names(b))
+  fa <- a[k]; fa[is.na(fa)] <- 0
+  fb <- b[k]; fb[is.na(fb)] <- 0
+  setNames((fa + fb) / 2, k)
+}
+
+# well-supported clades (>= 0.9) of a found at >= 0.5 in b: c(number, kept)
+retained <- function(a, b) {
+  hi <- names(a)[a >= 0.9]
+  fb <- b[hi]; fb[is.na(fb)] <- 0
+  c(length(hi), sum(fb >= 0.5))
+}
+
 compare_freq <- function(a, b) {
   k <- union(names(a), names(b))
   fa <- a[k]; fa[is.na(fa)] <- 0
@@ -109,6 +135,7 @@ compare_freq <- function(a, b) {
 }
 
 res <- parallel::mclapply(seq_len(nrow(pairs)), mc.cores = cores, mc.preschedule = FALSE, function(k) {
+  set.seed(k)
   p <- pairs[k, ]
   runs <- list()
   runs$m1r1 <- read_run(p$model1, "run1", n_trees); runs$m1r2 <- read_run(p$model1, "run2", n_trees)
@@ -123,18 +150,34 @@ res <- parallel::mclapply(seq_len(nrow(pairs)), mc.cores = cores, mc.preschedule
     c(between, runs = within)
   }
   tx <- cmp("taxon"); st <- cmp("song_type")
+  # scaled index and retention of well-supported clades (song types)
+  f <- lapply(pruned, clade_freq, level = "song_type")
+  song_types <- unique(sub("-[0-9]{4}$", "", shared))
+  asdsf_null <- mean(vapply(seq_len(n_perm), function(i) {
+    map <- setNames(sample(song_types), song_types)
+    mean(sapply(list(c("m1r1", "m2r1"), c("m1r1", "m2r2"), c("m1r2", "m2r1"), c("m1r2", "m2r2")),
+                function(x) compare_freq(f[[x[1]]], shuffle_freq(f[[x[2]]], map))[["asdsf"]]))
+  }, 0))
+  f1 <- pool_freq(f$m1r1, f$m1r2); f2 <- pool_freq(f$m2r1, f$m2r2)
+  ret <- retained(f1, f2) + retained(f2, f1)
+  ret_runs <- retained(f$m1r1, f$m1r2) + retained(f$m1r2, f$m1r1) + retained(f$m2r1, f$m2r2) + retained(f$m2r2, f$m2r1)
   data.frame(p, taxa1 = Ntip(runs$m1r1[[1]]), taxa2 = Ntip(runs$m2r1[[1]]), shared_taxa = length(shared),
              shared_song_types = length(unique(sub("-[0-9]{4}$", "", shared))),
              asdsf = tx[["asdsf"]], max_diff = tx[["max_diff"]], conflicts = tx[["conflicts"]],
              asdsf_runs = tx[["runs.asdsf"]], max_diff_runs = tx[["runs.max_diff"]],
              asdsf_song_type = st[["asdsf"]], max_diff_song_type = st[["max_diff"]], conflicts_song_type = st[["conflicts"]],
-             asdsf_runs_song_type = st[["runs.asdsf"]])
+             asdsf_runs_song_type = st[["runs.asdsf"]], asdsf_null_song_type = asdsf_null,
+             supported_clades = ret[1], retained_clades = ret[2],
+             supported_clades_runs = ret_runs[1], retained_clades_runs = ret_runs[2])
 })
 bad <- vapply(res, inherits, TRUE, "try-error")
 if (any(bad)) stop(paste(res[bad], collapse = "\n"))
 out <- do.call(rbind, res)
 out$ratio <- out$asdsf / out$asdsf_runs
 out$ratio_song_type <- out$asdsf_song_type / out$asdsf_runs_song_type
+out$scaled_song_type <- (out$asdsf_song_type - out$asdsf_runs_song_type) / (out$asdsf_null_song_type - out$asdsf_runs_song_type)
+out$retention <- out$retained_clades / out$supported_clades
+out$retention_runs <- out$retained_clades_runs / out$supported_clades_runs
 write.csv(out, file.path(out_dir, "model_pairs.csv"), row.names = FALSE)
 
 # tree space of the alignments of each lek, dataset and historical records (same taxa). The distance between two
@@ -169,3 +212,5 @@ write.csv(do.call(rbind, space), file.path(out_dir, "tree_space_alignments.csv")
 cat("excluded:", excluded, "\n")
 print(aggregate(cbind(asdsf, asdsf_runs, ratio, max_diff, conflicts) ~ contrast, out, median))
 print(aggregate(cbind(asdsf_song_type, asdsf_runs_song_type, ratio_song_type, max_diff_song_type, conflicts_song_type) ~ contrast, out, median))
+print(aggregate(cbind(scaled_song_type, supported_clades, retained_clades, supported_clades_runs, retained_clades_runs) ~ contrast, out,
+                function(x) round(mean(x), 2)))

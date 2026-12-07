@@ -30,7 +30,7 @@ knitr::opts_knit$set(root.dir = "..")
 
 # Purpose {.unnumbered .unlisted}
 
-Compare the posterior tree topologies of RevBayes models that differ in the alignment, the historical records or the dataset, using the difference between two runs of the same model as the reference for "the same topologies".
+Compare the posterior tree topologies of RevBayes models that differ in the alignment, the historical records or the dataset, using the difference between two runs of the same model as the reference for "the same topologies", and check whether the fossilized birth-death and clock parameters change as much.
 
 </div>
 
@@ -65,6 +65,27 @@ m_alignment <- readRDS(file.path(sim_dir, "model_alignment.rds"))
 draws <- as.data.frame(m_contrast, variable = "^b_", regex = TRUE)
 names(draws) <- sub("^b_contrast", "", names(draws))
 fx <- function(cn) sprintf("%.0f", exp(median(draws[[cn]])))
+sc <- function(cn) sprintf("%.2f", median(pairs$scaled_song_type[pairs$contrast == cn]))
+rt <- function(cn) { x <- pairs[pairs$contrast == cn, ]; sprintf("%.0f%%", 100 * sum(x$retained_clades) / sum(x$supported_clades)) }
+
+# parameters (scripts/parameter_similarity.R)
+par_pairs <- read.csv(file.path(sim_dir, "parameter_pairs.csv"))
+par_pairs$contrast <- factor(par_pairs$contrast, levels = names(contrast_labels))
+param_labels <- c(speciation_rate = "Speciation rate", extinction_rate = "Extinction rate",
+                  diversification = "Diversification rate", turnover = "Turnover", psi = "Sampling rate (psi)",
+                  origin_time = "Origin time", age_extant = "Age of extant song types",
+                  num_samp_anc = "Sampled ancestors", branch_rates_mean = "Mean clock rate",
+                  alpha_song = "Site rate shape (alpha)")
+par_pairs$parameter <- factor(par_pairs$parameter, levels = rev(names(param_labels)))
+# marginal likelihoods of the relaxed and global clocks (scripts/ML.sh, stepping stone, mean of the replicates)
+ml <- read.delim("./output/revbayes/marginal_likelihoods/ml_results.tsv")
+ml <- aggregate(SS_lnML ~ lek + alignment + historical + times + clock, ml[ml$status == "ok", ], mean)
+ml <- reshape(ml, idvar = c("lek", "alignment", "historical", "times"), timevar = "clock", direction = "wide")
+ml$lnBF <- ml$SS_lnML.Uexp - ml$SS_lnML.global
+bf <- function(h) sprintf("%.1f", median(ml$lnBF[ml$historical == h]))
+
+pk <- function(cn, v) sprintf("%.2f", median(par_pairs$ks[par_pairs$contrast == cn & par_pairs$parameter == v]))
+
 
 ```
 
@@ -74,7 +95,10 @@ fx <- function(cn) sprintf("%.0f", exp(median(draws[[cn]])))
 - **So do the historical records**: full vs recent historical records, and models without historical records vs any model with them, disagree `r med(r("historical"))` and `r med(r("none"))` times more than two runs, on the taxa they share
 - **The dataset matters much less**: all vs bounds disagree `r med(r("dataset"))` times more than two runs, with no clade differing by more than `r sprintf("%.2f", max(pairs$max_diff_song_type[pairs$contrast == "dataset"]))` in frequency
 - **Regression models** agree: accounting for lek and for the models in each pair, alignment, historical records and no historical records each make models differ `r fx("alignment")`, `r fx("historical")` and `r fx("none")` times more than two runs, and all vs bounds `r fx("dataset")` times (95% credible intervals in [Regression models](#regression-models)). The three alignments differ from each other about equally
-- Which alignment and historical records are used is therefore a main source of variation in the trees, and results should be checked across them
+- **The differences are large in absolute terms**: on a scaled index from 0 (as different as two runs of the same model) to 1 (as different as two models whose clades have nothing to do with each other; see [Size of the differences](#size-of-the-differences)), alignment pairs are at `r sc("alignment")`, historical records at `r sc("historical")`, no historical records at `r sc("none")` and all vs bounds at `r sc("dataset")`. The ratios above are large partly because the runs are long, which makes the reference small; this scale does not depend on run length
+- **Few song type clades are well supported, and they are not robust**: models have on average `r sprintf("%.1f", sum(pairs$supported_clades) / 2 / nrow(pairs))` song type clades with a frequency of at least 0.9. Only `r rt("alignment")` of them are recovered (frequency of at least 0.5) with another alignment, and `r rt("historical")` with other historical records, compared with `r sprintf("%.0f%%", 100 * sum(pairs$retained_clades_runs) / sum(pairs$supported_clades_runs))` between two runs of the same model and `r rt("dataset")` between all and bounds
+- **The diversification parameters are robust to the alignment**: the posteriors of diversification and turnover barely change between alignments (median Kolmogorov-Smirnov distance `r pk("alignment", "diversification")` and `r pk("alignment", "turnover")`, vs `r sprintf("%.2f", median(par_pairs$ks_runs))` between runs), and speciation and extinction rates change little. The mean clock rate and the site rate shape change more. Historical records change the ages and the sampling of historical records, as expected from their different time spans, and less so the rates
+- Topology-specific conclusions (which song types are closest) depend on the alignment and the historical records and should not be drawn from a single model; conclusions about diversification and turnover are robust to the alignment
 
 # Data and methods
 
@@ -96,7 +120,11 @@ For each pair, using 1,000 trees evenly spaced along each run:
 - **Reference**: the ASDSF between the two runs of the same model, on the same taxa, averaged over both models. It is the difference expected from MCMC sampling alone
 - **Ratio** of the ASDSF between models to the reference. A ratio close to 1 means the models reach the same topologies; larger ratios mean the topologies differ beyond sampling error
 - **Largest difference** in clade frequency, and the number of **conflicting clades**: with a frequency of at least 0.9 in one model and at most 0.1 in the other
+- **Scaled index** (song types): places the ASDSF between models between a floor (the difference between two runs of the same model) and a ceiling (the difference expected if the two models agreed only by chance). Explained in [Size of the differences](#size-of-the-differences)
+- **Retention of well-supported clades** (song types): of the clades with a frequency of at least 0.9 in one model (both runs pooled), the proportion with a frequency of at least 0.5 in the other, in both directions. The reference is the same between the two runs of each model
 - **Tree space** of the alignments: for each lek, dataset and historical records, 50 trees of each run of each alignment, placed by classical multidimensional scaling of the distances among them. The distance between two trees is the number of song type clades found in only one of them (a Robinson-Foulds distance on song type clades). All the trees in one space have the same taxa. Song type clades are used, as for the clade frequencies, because the order of the years of a song type is arbitrary
+
+`scripts/parameter_similarity.R` compares, for the same pairs of models, the posteriors of the parameters in the `.log` files (both runs pooled, all `r unique(conv$trees_run1)` samples per run): speciation, extinction, diversification and turnover rates, the sampling rate of historical records (psi), origin time, age of the extant song types, number of sampled ancestors, mean clock rate and the gamma shape of the site rates. psi and the number of sampled ancestors are not compared with models without historical records. The measure is the **Kolmogorov-Smirnov distance** between the posteriors of the two models (0 = the same distribution, 1 = no overlap), with the distance between the two runs of each model as reference, and the difference between the medians in posterior standard deviations. Parameters were not pruned, so differences between historical records or datasets partly reflect the different taxa and time spans, as they should
 
 # Results
 
@@ -152,6 +180,45 @@ ggplot(pairs, aes(x = asdsf_runs_song_type, y = asdsf_song_type, color = lek, sh
 ```
 
 ASDSF between models against the ASDSF between runs of the same models (song types). The dashed line is equality. Only `r sum(pairs$ratio_song_type < 2)` of `r nrow(pairs)` pairs differ less than twice as much as two runs: `r sum(pairs$ratio_song_type < 2 & pairs$contrast == "dataset")` all vs bounds pairs (squares), mostly with few song types, and `r paste(sub("_Uexp", "", unlist(pairs[pairs$ratio_song_type < 2 & pairs$contrast != "dataset", c("model1", "model2")])), collapse = " vs ")`, with only `r min(pairs$shared_song_types)` song types.
+
+## Size of the differences {#size-of-the-differences}
+
+The ratio above shows that models differ beyond MCMC sampling error, but it is not a measure of how much they differ: the reference (ASDSF between runs) shrinks as runs get longer, so the same two models would give a larger ratio with longer runs. The scaled index measures instead how far the difference between two models goes between two fixed points:
+
+$$\text{scaled index} = \frac{\text{ASDSF}_\text{models} - \text{ASDSF}_\text{runs}}{\text{ASDSF}_\text{unrelated} - \text{ASDSF}_\text{runs}}$$
+
+- **0, the floor**: ASDSF between two runs of the same model. The two models differ only as much as MCMC sampling alone would make them differ
+- **1, the ceiling**: ASDSF between the first model and an *unrelated* version of the second one. It is made by shuffling the song type names in the clades of the second model: for instance, every clade containing D1 now contains G3 instead, every clade containing D4 now contains E2, and so on. The shuffled posterior keeps exactly the same clade frequencies as the original (one clade at 0.8, a few at 0.2, many at 0.05...), so it is as certain or uncertain as the original, but its clades group song types at random and have no correspondence with those of the first model. The ceiling is the average over 20 shuffles
+
+The ceiling has to keep the uncertainty of the models because posteriors at the level of song types are diffuse: few clades have frequencies above 0.5, so even two models that disagree completely cannot reach a high ASDSF (the ceiling is only about `r sprintf("%.2f", median(pairs$asdsf_null_song_type))` here, instead of the theoretical maximum of `r sprintf("%.2f", 1 / sqrt(2))` for clades at frequency 1 in one model and 0 in the other). Against a theoretical maximum, any two diffuse posteriors would look similar. An index of 0.88 therefore means that the difference between the two models covers 88% of the way from MCMC noise to agreement by chance alone: the clades of one model barely predict those of the other. Values slightly above 1 can occur by chance, mostly in pairs with few song types, because the ceiling is an average over shuffles.
+
+```{r scaled plot, fig.width = 9, fig.height = 4.5}
+
+ggplot(pairs, aes(x = scaled_song_type, y = y, color = lek)) +
+  geom_vline(xintercept = c(0, 1), linetype = "dashed", color = "gray60") +
+  geom_point(size = 2.2, alpha = 0.75) +
+  scale_color_manual(values = lek_cols) +
+  scale_y_continuous(breaks = seq_along(contrast_labels), labels = contrast_labels, trans = "reverse") +
+  labs(x = "Scaled difference (song types)
+0 = two runs of the same model, 1 = unrelated topologies", y = NULL, color = "Lek")
+
+```
+
+Each point is a pair of models. The dashed lines are the floor (0, two runs of the same model) and the ceiling (1, agreement only by chance). Most pairs that differ in the alignment or the historical records are close to 1: their song type clades correspond little more than if the song type names of one model had been shuffled. All vs bounds pairs are close to 0.
+
+```{r retention table}
+
+ret <- aggregate(cbind(supported_clades, retained_clades, supported_clades_runs, retained_clades_runs) ~ contrast, pairs, sum)
+ret <- data.frame(contrast = unname(gsub("\n", " ", contrast_labels[as.character(ret$contrast)])),
+                  pairs = as.vector(table(pairs$contrast)[as.character(ret$contrast)]),
+                  supported_per_model = round(ret$supported_clades / 2 / as.vector(table(pairs$contrast)[as.character(ret$contrast)]), 1),
+                  retained_between_models = sprintf("%.0f%%", 100 * ret$retained_clades / ret$supported_clades),
+                  retained_between_runs = sprintf("%.0f%%", 100 * ret$retained_clades_runs / ret$supported_clades_runs))
+ret
+
+```
+
+Well-supported song type clades (frequency of at least 0.9) per model, on the taxa shared by each pair, and the percentage of them recovered with a frequency of at least 0.5 by the other model of the pair and by the other run of the same model. Posteriors are diffuse at the level of song types: each model has only a few well-supported clades, and with another alignment or other historical records most of them are not recovered.
 
 ## Regression models {#regression-models}
 
@@ -293,6 +360,39 @@ cat(":::\n\n")
 
 Tree space of the three alignments for each dataset and historical records (panels), with 100 trees per alignment (50 per run). When the alignments reach different topologies, their trees occupy different regions. In most panels each alignment forms its own cluster; the alignments overlap more only in some models without historical records, which have 5 to 8 extant taxa and few possible topologies.
 
+## Model parameters
+
+```{r parameter plot, fig.width = 10, fig.height = 5.5}
+
+ggplot(par_pairs, aes(x = ks, y = parameter, color = lek)) +
+  geom_vline(xintercept = median(par_pairs$ks_runs), linetype = "dashed", color = "gray60") +
+  geom_point(size = 1.8, alpha = 0.6, position = position_jitter(height = 0.2, width = 0, seed = 1)) +
+  scale_color_manual(values = lek_cols) +
+  scale_y_discrete(labels = param_labels) +
+  scale_x_continuous(limits = c(0, 1)) +
+  facet_wrap(~ contrast, nrow = 1, labeller = labeller(contrast = contrast_labels)) +
+  labs(x = "Kolmogorov-Smirnov distance between the posteriors of two models", y = NULL, color = "Lek")
+
+```
+
+Each point is a pair of models. The dashed line is the median distance between two runs of the same model. 0 means the same posterior and 1 no overlap.
+
+```{r parameter table}
+
+pt <- aggregate(cbind(ks, ks_runs, abs_std_diff = abs(std_diff)) ~ parameter + contrast, par_pairs, median)
+pt <- reshape(pt[, c("parameter", "contrast", "ks")], idvar = "parameter", timevar = "contrast", direction = "wide")
+names(pt) <- sub("^ks\\.", "", names(pt))
+pt$runs <- aggregate(ks_runs ~ parameter, par_pairs, median)$ks_runs[match(pt$parameter, levels(par_pairs$parameter))]
+pt <- pt[order(match(pt$parameter, names(param_labels))), ]
+pt$parameter <- unname(param_labels[as.character(pt$parameter)])
+pt[-1] <- lapply(pt[-1], round, 2)
+rownames(pt) <- NULL
+pt
+
+```
+
+Median Kolmogorov-Smirnov distance between the posteriors of two models, by contrast, and between two runs of the same model. Diversification and turnover are almost unaffected by the alignment and the dataset. Historical records change origin time, the age of the extant song types, the sampling rate and the number of sampled ancestors, as expected because full and recent records span different times. Bounds vs all changes the number of sampled ancestors and the sampling rate, as the two datasets have different numbers of historical records.
+
 ## All pairs of models
 
 ```{r table}
@@ -311,9 +411,31 @@ tab
 
 Shared taxa and song types compared, ASDSF between models and between runs, their ratio, largest difference in clade frequency and conflicting clades at the level of song types, and ASDSF between models and between runs for clades of taxa. Values are averages over the four (between models) or two (between runs) comparisons of runs.
 
-# Notes
+# Main findings and implications
 
-- **Only the relaxed clock** was run for these trees
+## Findings
+
+1. **The topology depends on the alignment and the historical records.** Models that differ only in the alignment are at `r sc("alignment")` on the scaled index, and full vs recent historical records at `r sc("historical")`: close to what would be expected if their song type clades agreed only by chance. This holds in all leks, and the three alignments are about equally distant from each other, so no alignment is a compromise between the other two
+2. **The dataset (all vs bounds) barely changes the topology** (scaled index `r sc("dataset")`), as expected because both datasets have the same unique sequences. They differ in the number of historical records, which shows in the number of sampled ancestors and the sampling rate (Kolmogorov-Smirnov distance `r pk("dataset", "num_samp_anc")` and `r pk("dataset", "psi")`)
+3. **The sequences carry little information on the relationships among song types.** Each model has on average `r sprintf("%.1f", sum(pairs$supported_clades) / 2 / nrow(pairs))` song type clades with a frequency of at least 0.9, and only `r rt("alignment")` of them are recovered with another alignment (`r rt("historical")` with other historical records). The large differences between models arise from diffuse posteriors that the alignment pushes in different directions, not from well-supported conflicting clades
+4. **Diversification and turnover are robust to the alignment and the dataset** (Kolmogorov-Smirnov distance `r pk("alignment", "diversification")` and `r pk("alignment", "turnover")` between alignments, `r pk("dataset", "diversification")` and `r pk("dataset", "turnover")` between datasets, vs `r sprintf("%.2f", median(par_pairs$ks_runs))` between runs). Speciation and extinction rates change a little (`r pk("alignment", "speciation_rate")` and `r pk("alignment", "extinction_rate")`)
+5. **The mean clock rate and the site rate shape depend on the alignment** (`r pk("alignment", "branch_rates_mean")` and `r pk("alignment", "alpha_song")`, up to about 0.9 in some pairs): the alignment changes how much sequence change is inferred, more than how song types appear and disappear
+6. **The historical records set the time scale.** Full vs recent records change the origin time (`r pk("historical", "origin_time")`) and the age of the extant song types (`r pk("historical", "age_extant")`), and models without historical records change speciation and extinction rates more (`r pk("none", "speciation_rate")` and `r pk("none", "extinction_rate")`) than any other factor
+
+## Implications
+
+- **Do not interpret relationships among song types from a single model** (or its maximum clade credibility tree). If a relationship is reported, it should be one recovered with all three alignments and both historical records; few are
+- **Base the main conclusions on the birth-death parameters**, diversification and turnover in particular, which are robust to the alignment and the dataset. Reporting them for the three alignments (or pooled across them) shows this robustness directly
+- **Report ages separately for full and recent historical records.** The two records span different times, so their ages are not a robustness check of each other but estimates for different periods; the choice between them should rest on how reliable the older records are
+- **Historical records are informative**: dropping them changes the rates and the ages more than changing the alignment, which supports including them
+- **All and bounds can be treated as equivalent** for topologies and diversification parameters; whichever is used, the number of sampled ancestors and the sampling rate should be interpreted with the number of historical records of that dataset in mind
+- **There is no basis in the topologies to prefer one alignment.** If a single alignment is needed, the marginal likelihoods (stepping-stone) of the models could decide; otherwise results should be shown for all three
+- **Avoid strong claims about absolute rates of sequence change** (clock rate), which depend on the alignment
+- These results are for the relaxed clock only (favored by the marginal likelihoods, see [Notes](#notes)), and `r paste(excluded, collapse = ", ")` is excluded because its runs did not converge
+
+# Notes {#notes}
+
+- **Only the relaxed clock** was run for these trees, because the marginal likelihoods (`scripts/ML.sh`, stepping stone, mean of 3 replicates) favor it over the global clock: the log Bayes factor (relaxed minus global) is above 1 in `r sum(ml$lnBF > 1)` of `r nrow(ml)` datasets (median `r sprintf("%.1f", median(ml$lnBF))`, up to `r sprintf("%.1f", max(ml$lnBF))`), below −1 in `r sum(ml$lnBF < -1)`, and between −1 and 1 in `r sum(abs(ml$lnBF) <= 1)`. All the undecided datasets are without historical records (median `r bf("none")`, vs `r bf("full")` with full and `r bf("recent")` with recent records): with only extant song types, sampled in the same years, there is little temporal information to tell the clocks apart. BEAST2 makes the same clock choice (see [RevBayes vs BEAST2](revbayes_beast2_comparison.qmd)). Whether the clock changes the topologies or the parameters of the models without historical records, where both clocks fit equally well, was not tested
 - **Changes from the earlier topology analysis** (`archive/source/tree_topology_diagnostics_oct_2024.qmd`): the models of each lek were placed in a single tree space of unrooted Robinson-Foulds distances on taxa, after dropping, for each pair of trees, the taxa they did not share, and the size and overlap of the models in the first two dimensions were compared. Here all trees compared in one measure have the same taxa, the comparison uses all clades rather than a two dimensional projection, trees are rooted, and the difference between runs of the same model gives the reference for what counts as the same topologies
 - **Pruned comparisons** (historical records, dataset, no historical records) use only the taxa both models share, so they ask whether the shared taxa are arranged in the same way, not how the extra taxa are placed. Comparisons with `extant_none` use only extant taxa (`r paste(range(pairs$shared_taxa[pairs$contrast == "none"]), collapse = " to ")`)
 
