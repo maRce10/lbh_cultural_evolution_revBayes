@@ -60,11 +60,11 @@ runs <- read.csv("../data/raw/year_range_by_song_type.csv") %>%
 
 runs %>% filter(n >= 3) %>% count(lek)                  # per lek
 sum(runs$n >= 3)                                        # N
-sum(pmax(runs$n - 2, 0))                                # how many song sare dropped in bounds vs all 
+sum(pmax(runs$n - 2, 0))                                # how many song are dropped in bounds vs all 
 ```
 
 
-## Figure 3: MAP trees
+## Figure 3: MCC trees
 
 Multipanel figure of MCC trees, one panel per lek. Internal nodes: filled circles coloured by posterior clade probability. Samples: filled dots for terminal samples, open circles for sampled ancestors (recordings placed directly on a lineage, i.e. song types that persisted to a later sample). The time axis is in calendar years, set from each lek's last sampling year.
 
@@ -152,7 +152,7 @@ Save
 ```{r MCC-plot-save, eval=FALSE}
 
 ggsave(paste0("../output/figures/mcc_trees_", ALIGN, ".pdf"), fig, width = 180, height = 150, units = "mm", device = cairo_pdf, dpi = 600)
-
+ggsave(paste0("../output/figures/mcc_trees_", ALIGN, ".png"), fig, width = 180, height = 150, units = "mm", device = png, dpi = 600)
 ```
 
 ## Figure 4: Clock model selection
@@ -164,7 +164,7 @@ Needs: dplyr, ggplot2, rcartocolor
 Prepare the data
 
 ```{r clock-data}
-outfile <-"../output/figures/ML_BF.pdf" 
+outfile <-"../output/figures/ML_BF" 
 
 clck_dat <- read.table("../output/revbayes/marginal_likelihoods/ml_results.tsv", header = T)
 
@@ -205,8 +205,11 @@ clck_p
 
 Save
 
-```{r clock-save}
-ggsave(outfile, clck_p, width = 180, height = 90, units = "mm", device = cairo_pdf, dpi = 600)  
+```{r clock-save, eval=FALSE}
+ggsave(paste0(outfile, ".pdf"), clck_p, width = 180, height = 90, units = "mm", device = cairo_pdf, dpi = 600)
+
+ggsave(paste0(outfile, ".png"), clck_p, width = 180, height = 90, units = "mm", device = png, dpi = 600)  
+
 ```
 
 Are ML results consistent between SS and PS? for sanity, compare the difference between ML estimates via PS and SS for the same run to the maximum difference for the same estimate in different runs. 
@@ -236,173 +239,6 @@ ggplot(data = clck_ML, aes(x = ML_diff)) +
     theme_light() +
     labs (x = "Difference in ML estimate (PS - SS)", y= "Frequency")
 ```
-
-## Table S1: Model diagnostics
-
-Dynamic table with MCMC performance statistics (ESS, autocorrelation, psrf) for two independent runs of all main models (using the relaxed clock). The last two columns summarize failed parameters for autocorrelation and psrf.
-
-Needs: coda, pbapply, dplyr, parallel, DT
-
-Function to calculate diagnostic stats
-
-```{r diag-func}
-# function to extract diagnostic stats
-diag_stats <- function(x, thin = 1, age.extant = TRUE) {
-
-  mods <- grep(x, model_runs, value = TRUE)
-  
-  out <- lapply(mods, function(y){
-    
-    temp <- read.table(file.path("../output/revbayes/mcmc_runs", y), header = TRUE)
-    chain <- mcmc(data = temp , start = 1, end = length(temp[,1]), thin = thin)
-  return(chain)  
-    })
-
-  # make it a mcmc list object
-   # remove iteration and  branch rate columns for all runs, and sampled ancestors for runs with extant only.
-    if (sum(out[[1]][,"num_samp_anc"]) == 0){
-     mh_list <- mcmc.list(out)[, !grepl("Iteration|num_samp_anc|branch_rates", colnames(out[[1]])), drop = FALSE]
-    } else {
-     mh_list <- mcmc.list(out)[,!grepl("Iteration|branch_rates", colnames(out[[1]])), drop = FALSE]
-     }
- 
-     # minimum effective sample size from combined traces
-          min_ess <- min(effectiveSize(mh_list))
-          
-          #autocorrelations between draws in run 1
-          autocorr_post <- diag(autocorr(mh_list[[1]])[2, , ])["Posterior"]
-          autocorr_age_extant <- diag(autocorr(mh_list[[1]])[2, , ])["age_extant"] 
-          autocorr_origin_time <- diag(autocorr(mh_list[[1]])[2, , ])["origin_time"]
-          autocorr_diversification <- diag(autocorr(mh_list[[1]])[2, , ])["diversification"]
-          autocorr_max <- max(abs(diag(autocorr(mh_list[[1]])[2, , ])[-1]))
-          autocorr_bad <- paste0(names(which(diag(autocorr(mh_list[[1]])[2, , ])[-1] > 0.1)),
-                                              collapse= ",")
-        
-          # Gelman- Rubin diagnostic of convergence between runs
-          gr <- try(gelman.diag(mh_list, confidence = 0.95, transform=TRUE, 
-                          autoburnin=FALSE, multivariate = TRUE), silent = TRUE)
-        
-          # catch error
-          if (!is(gr, "try-error")){
-          gr_post <- gr$psrf["Posterior", 1]
-          gr_age_extant <- if(age.extant) gr$psrf["age_extant", 1] else NA
-          gr_origin_time <- gr$psrf["origin_time",1]
-          gr_diversification <- gr$psrf["diversification",1]
-          gr_max <- max(gr$psrf[-1,1])
-          gr_bad <- paste0(names(which(gr$psrf[-1,1] > 1.05)), collapse = ",")
-          gr_mpsrf <- gr$mpsrf
-          } else {
-          gr_post <- NA
-          gr_age_extant <- NA
-          gr_origin_time <- NA
-          gr_diversification <- NA
-          gr_max <- NA
-          gr_bad <- NA
-          gr_mpsrf <- NA            
-          }
-        
-          # date it was run
-          updated <- substr(x = file.info(file.path("../output/revbayes/mcmc_runs", mods[1]))$mtime, 0 , 10)
-          
-          # put results in a data frame
-          out_df <- data.frame(
-              model = x,
-              min_ess,
-              autocorr_post,
-              autocorr_age_extant,
-              autocorr_origin_time,
-              autocorr_diversification,
-              autocorr_max,
-              autocorr_bad,
-              gr_post,
-              gr_age_extant,
-              gr_origin_time,
-              gr_diversification,
-              gr_max,
-              gr_bad,
-              gr_mpsrf,
-              updated
-          )
-}
-
-# get model run log file names
-model_runs <- list.files("../output/revbayes/mcmc_runs/",  pattern = "\\Uexp_run[0-9].log$", recursive = TRUE, include.dirs = TRUE)
-```
-
-Get MCMC diagnostics for all runs
-
-```{r get-diag, eval=FALSE}
-# get base model name
-base_models <- sapply(strsplit(model_runs, split = "/", fixed = TRUE), "[", 2)
-base_models <- sapply(strsplit(base_models, "_run", fixed = TRUE), "[", 1)
-
-# wrapped in try() to catch errors
-runs <- pblapply(unique(base_models), cl = parallel::detectCores() - 1, function(x)
-    try(diag_stats(x,
-                   thin = 2,
-                   age.extant = if (grepl("extant", x))
-                       FALSE
-                   else
-                       TRUE),
-        silent = TRUE)
-)
-
-# put in a single data frame
-model_diags <- do.call(rbind, runs)
-
-# save
-write.csv(model_diags, "../output/revbayes/diagnostics_revbayes_output.csv", row.names = FALSE)
-```
-
-Create dynamic table
-
-```{r diag-table}
-# read the table
-model_diags <- read.csv("../output/revbayes/diagnostics_revbayes_output.csv", stringsAsFactors = FALSE)
-
-# get lek name
-model_diags$lek <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 1)
-
-# alignment 
-model_diags$aln <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 2)
-
-# historical record
-model_diags$hist <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 3)
-
-# historical sampling times
-model_diags$times <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 4)
-
-# order columns
-model_diags <- model_diags[, c(
-    c("model", "lek", "aln", "hist", "times", "autocorr_bad", "gr_bad")   ,
-    names(which(sapply(
-        model_diags, is.numeric
-    ))),
-    "updated"
-)]
-
-# swap historical and times in extant-only trees
-model_diags <- model_diags %>% 
-    mutate(hist = fct_recode(hist, "extant" = "none")) %>% 
-    mutate(times = fct_recode(times, "none" = "extant"))
-    
-# round
-model_diags[, sapply(model_diags, is.numeric)] <- round(model_diags[, sapply(model_diags, is.numeric)], 4)
-
-# print dynamic table
-datatable(model_diags, editable = list(
-  target = 'row'
-), rownames = FALSE, style = "bootstrap",  filter = 'top', options = list(
-  pageLength = 100, autoWidth = TRUE, dom = 'ft'
-), autoHideNavigation = TRUE, escape = FALSE)
-```
-
-Save
-
-```{r diag-table-save, eval=FALSE}
- write.table(x = model_diags, file = "../output/revbayes/TableS1.tsv", quote = F, sep = "\t", row.names = F)
-```
-
 ## Figure 5: Model reliablity
 
 Heat maps of posterior predictive p-values: one row per dataset (grouped by lek), one column per summary statistic, with the statistics split into two panels: among-song variation (independent of segment order) and along-song structure (runs of adjacent conserved / variable characters). For the main text statistics are computed EXCLUDING ambiguous characters (gaps ignored, as in the model's likelihood).
@@ -415,8 +251,8 @@ Options
 ```{r pps-options}
 infile <-"../output/revbayes/pps/pps_results.tsv"
 prefix <- "pps_heatmap"
-outfile1 <-paste0("../output/figures/", prefix, "_excl_amb.pdf")
-outfile2 <-paste0("../output/figures/", prefix, "_incl_amb.pdf")
+outfile1 <-paste0("../output/figures/", prefix, "_excl_amb")
+outfile2 <-paste0("../output/figures/", prefix, "_incl_amb")
 
 DROP_REDUNDANT <- TRUE      # Theta has the same p-values as Segregating sites, and Segregating sites mirrors Number of invariant sites. TRUE keeps only invariant sites.
 SHOW_DIRECTION <- TRUE     # arrows in cells with p < 0.05
@@ -617,7 +453,8 @@ htmp
 Save
 
 ```{r pps-plot-save, eval=FALSE}
-ggsave(outfile1, htmp, width = 180, height = 220, units = "mm", device = cairo_pdf, dpi = 600)  
+ggsave(paste0(outfile1, ".pdf"), htmp, width = 180, height = 220, units = "mm", device = cairo_pdf, dpi = 600)  
+ggsave(paste0(outfile1, ".png"), htmp, width = 180, height = 220, units = "mm", device = png, dpi = 600)  
 ```
 
 
@@ -629,14 +466,14 @@ Plot
 
 ```{r pps-SM-plot, fig.height=9, fig.width= 9}
 htmp2 <- make_heatmap(filter(d_all, ambiguous == "included"))
-
 htmp2
 ```
 
 Save
 
 ```{r pps-SM-plot-save, eval=FALSE}
-ggsave(outfile2, htmp2, width = 180, height = 220, units = "mm", device = cairo_pdf, dpi = 600)  
+ggsave(paste0(outfile2, ".pdf"), htmp, width = 180, height = 220, units = "mm", device = cairo_pdf, dpi = 600)  
+ggsave(paste0(outfile2, ".png"), htmp, width = 180, height = 220, units = "mm", device = png, dpi = 600)  
 ```
 
 ## Table S2: PPS results
@@ -661,9 +498,173 @@ datatable(SM_Table2, editable = list(
  write.table(x = SM_Table2, file = "../output/revbayes/TableS2.tsv", quote = F, sep = "\t", row.names = F)
 ```
 
-## Figure 6: Topology convergence?
+## Table S1: Model diagnostics
 
-## Figure 7: Diversification parameters estimates
+Dynamic table with MCMC performance statistics (ESS, autocorrelation, psrf) for two independent runs of all main models (using the relaxed clock). The last two columns summarize failed parameters for autocorrelation and psrf.
+
+Needs: coda, pbapply, dplyr, parallel, DT
+
+Function to calculate diagnostic stats
+
+```{r diag-func}
+# function to extract diagnostic stats
+diag_stats <- function(x, thin = 1, age.extant = TRUE) {
+
+  mods <- grep(x, model_runs, value = TRUE)
+  
+  out <- lapply(mods, function(y){
+    
+    temp <- read.table(file.path("../output/revbayes/mcmc_runs", y), header = TRUE)
+    chain <- mcmc(data = temp , start = 1, end = length(temp[,1]), thin = thin)
+  return(chain)  
+    })
+
+  # make it a mcmc list object
+   # remove iteration and  branch rate columns for all runs, and sampled ancestors for runs with extant only.
+    if (sum(out[[1]][,"num_samp_anc"]) == 0){
+     mh_list <- mcmc.list(out)[, !grepl("Iteration|num_samp_anc|branch_rates", colnames(out[[1]])), drop = FALSE]
+    } else {
+     mh_list <- mcmc.list(out)[,!grepl("Iteration|branch_rates", colnames(out[[1]])), drop = FALSE]
+     }
+ 
+     # minimum effective sample size from combined traces
+          min_ess <- min(effectiveSize(mh_list))
+          
+          #autocorrelations between draws in run 1
+          autocorr_post <- diag(autocorr(mh_list[[1]])[2, , ])["Posterior"]
+          autocorr_age_extant <- diag(autocorr(mh_list[[1]])[2, , ])["age_extant"] 
+          autocorr_origin_time <- diag(autocorr(mh_list[[1]])[2, , ])["origin_time"]
+          autocorr_diversification <- diag(autocorr(mh_list[[1]])[2, , ])["diversification"]
+          autocorr_max <- max(abs(diag(autocorr(mh_list[[1]])[2, , ])[-1]))
+          autocorr_bad <- paste0(names(which(diag(autocorr(mh_list[[1]])[2, , ])[-1] > 0.1)),
+                                              collapse= ",")
+        
+          # Gelman- Rubin diagnostic of convergence between runs
+          gr <- try(gelman.diag(mh_list, confidence = 0.95, transform=TRUE, 
+                          autoburnin=FALSE, multivariate = TRUE), silent = TRUE)
+        
+          # catch error
+          if (!is(gr, "try-error")){
+          gr_post <- gr$psrf["Posterior", 1]
+          gr_age_extant <- if(age.extant) gr$psrf["age_extant", 1] else NA
+          gr_origin_time <- gr$psrf["origin_time",1]
+          gr_diversification <- gr$psrf["diversification",1]
+          gr_max <- max(gr$psrf[-1,1])
+          gr_bad <- paste0(names(which(gr$psrf[-1,1] > 1.05)), collapse = ",")
+          gr_mpsrf <- gr$mpsrf
+          } else {
+          gr_post <- NA
+          gr_age_extant <- NA
+          gr_origin_time <- NA
+          gr_diversification <- NA
+          gr_max <- NA
+          gr_bad <- NA
+          gr_mpsrf <- NA            
+          }
+        
+          # date it was run
+          updated <- substr(x = file.info(file.path("../output/revbayes/mcmc_runs", mods[1]))$mtime, 0 , 10)
+          
+          # put results in a data frame
+          out_df <- data.frame(
+              model = x,
+              min_ess,
+              autocorr_post,
+              autocorr_age_extant,
+              autocorr_origin_time,
+              autocorr_diversification,
+              autocorr_max,
+              autocorr_bad,
+              gr_post,
+              gr_age_extant,
+              gr_origin_time,
+              gr_diversification,
+              gr_max,
+              gr_bad,
+              gr_mpsrf,
+              updated
+          )
+}
+
+# get model run log file names
+model_runs <- list.files("../output/revbayes/mcmc_runs/",  pattern = "\\Uexp_run[0-9].log$", recursive = TRUE, include.dirs = TRUE)
+```
+
+Get MCMC diagnostics for all runs
+
+```{r get-diag, eval=FALSE}
+# get base model name
+base_models <- sapply(strsplit(model_runs, split = "/", fixed = TRUE), "[", 2)
+base_models <- sapply(strsplit(base_models, "_run", fixed = TRUE), "[", 1)
+
+# wrapped in try() to catch errors
+runs <- pblapply(unique(base_models), cl = parallel::detectCores() - 1, function(x)
+    try(diag_stats(x,
+                   thin = 2,
+                   age.extant = if (grepl("extant", x))
+                       FALSE
+                   else
+                       TRUE),
+        silent = TRUE)
+)
+
+# put in a single data frame
+model_diags <- do.call(rbind, runs)
+
+# save
+write.csv(model_diags, "../output/revbayes/diagnostics_revbayes_output.csv", row.names = FALSE)
+```
+
+Create dynamic table
+
+```{r diag-table}
+# read the table
+model_diags <- read.csv("../output/revbayes/diagnostics_revbayes_output.csv", stringsAsFactors = FALSE)
+
+# get lek name
+model_diags$lek <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 1)
+
+# alignment 
+model_diags$aln <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 2)
+
+# historical record
+model_diags$hist <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 3)
+
+# historical sampling times
+model_diags$times <- sapply(strsplit(model_diags$model, "_", fixed = TRUE), "[", 4)
+
+# order columns
+model_diags <- model_diags[, c(
+    c("model", "lek", "aln", "hist", "times", "autocorr_bad", "gr_bad")   ,
+    names(which(sapply(
+        model_diags, is.numeric
+    ))),
+    "updated"
+)]
+
+# swap historical and times in extant-only trees
+model_diags <- model_diags %>% 
+    mutate(hist = fct_recode(hist, "extant" = "none")) %>% 
+    mutate(times = fct_recode(times, "none" = "extant"))
+    
+# round
+model_diags[, sapply(model_diags, is.numeric)] <- round(model_diags[, sapply(model_diags, is.numeric)], 4)
+
+# print dynamic table
+datatable(model_diags, editable = list(
+  target = 'row'
+), rownames = FALSE, style = "bootstrap",  filter = 'top', options = list(
+  pageLength = 100, autoWidth = TRUE, dom = 'ft'
+), autoHideNavigation = TRUE, escape = FALSE)
+```
+
+Save
+
+```{r diag-table-save, eval=FALSE}
+ write.table(x = model_diags, file = "../output/revbayes/TableS1.tsv", quote = F, sep = "\t", row.names = F)
+```
+
+## Figure 6: Diversification parameters estimates
 
 Posterior median, 50% and 95% credible intervals for every dataset and diversification parameter. Columns: the six parameters (own x axis each) Rows: leks (bands), and within each lek the historical record x sampling-time combinations. Colour: alignment, offset vertically within each row. Speciation and extinction rates are shown on a log10 axis. Quantiles are computed on the natural scale and then transformed (quantiles are invariant to monotone transforms, so this is exact).
 
@@ -729,8 +730,8 @@ PARAM_LABELS <- c(
   extinction_rate = "Extinction rate\n(log10)",
   diversification = "Net\ndiversification",
   turnover        = "Turnover",
-  origin_time     = "Origin time\n(years before present)",
-  age_extant      = "Age of extant songs\n(years before present)"
+  origin_time     = "Origin time\n(years before last sample)",
+  age_extant      = "Age of extant songs\n(years before last sample)"
 )
  
 LOG_PARAMS <- c("speciation_rate", "extinction_rate")
@@ -847,10 +848,13 @@ write.table(summ, paste0(OUT_PREFIX, ".tsv"),
 
 ggsave(paste0(OUT_PREFIX, ".pdf"), p, width = 180, height = 120,, units = "mm", dpi = 600,
        device = cairo_pdf)
+
+ggsave(paste0(OUT_PREFIX, ".png"), p, width = 180, height = 120,, units = "mm", dpi = 600,
+       device = png)
 ```
 
 
-## Figure SX: Diversification parameters -- effect sizes by historical record
+## Figure 7: Diversification parameters -- effect sizes by historical record
 
 This figure shows the effects of incorporating historical records on diversification parameter estimates. The figure includes two types of comparisons, in both cases across alignment strategies and leks: type of historical record (full, recent, or extant-only) and sampling times of historical songs (all, bounds). Effect sizes are standardized by computing the difference between group medians divided by the standard deviation of their pooled posteriors (d).
 
@@ -1054,12 +1058,15 @@ dir.create(dirname(OUT_PREFIX), showWarnings = FALSE, recursive = TRUE)
 write.table(effects, paste0(OUT_PREFIX, ".tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
-ggsave(paste0(OUT_PREFIX, ".pdf"), p, width = 180, height = 150, units = "mm", dpi =  6000,
+ggsave(paste0(OUT_PREFIX, ".pdf"), p, width = 180, height = 150, units = "mm", dpi =  600,
        device = cairo_pdf)
+
+ggsave(paste0(OUT_PREFIX, ".png"), p, width = 180, height = 150, units = "mm", dpi =  600,
+       device = png)
 ```
 
 
-## Figure SX: Diversification parameters -- effect sizes by historical record
+## Figure SX: Diversification parameters -- effect sizes by alignment
 
 Similar to the figure above, but here we compare the effects of alignment strategies on diversification parameters, now including the number of sampled ancestors.
 
@@ -1189,5 +1196,597 @@ write.table(effects, paste0(OUT_PREFIX, "_align.tsv"),
 
 ggsave(paste0(OUT_PREFIX, "_align.pdf"), p, width = 180, height = 150, units = "mm", dpi =  6000,
        device = cairo_pdf)
+```
+
+## Figure 8: Treespace congruence
+
+## Numerical results in text
+
+### Diversification dynamics
+
+Needs: dplyr, readr, purrr, tidyr
+
+Configuration and helpers
+
+```{r div-hist-text-config}
+INTERVALS <- "../output/figures/posterior_intervals.tsv"   
+CONTRASTS <- "../output/figures/posterior_contrasts.tsv"
+ 
+iv <- read.delim(INTERVALS, stringsAsFactors = FALSE) %>%
+  mutate(w95  = hi95 - lo95,
+         rw95 = ifelse(lo95 > 0, log(hi95 / lo95), NA))   # relative width
+ 
+ct <- read.delim(CONTRASTS, stringsAsFactors = FALSE)
+ 
+AGES  <- c("origin_time", "age_extant")
+RATES <- c("speciation_rate", "extinction_rate")
+ 
+# ---- helpers ----------------------------------------------------------------
+ 
+rng <- function(x, digits = 2, pct = FALSE) {
+  x <- x[is.finite(x)]
+  if (pct) x <- 100 * x
+  sprintf("%s - %s (n = %d)", round(min(x), digits), round(max(x), digits),
+          length(x))
+}
+say <- function(label, value) cat(sprintf("%-80s %s\n", label, value))
+section <- function(title) cat("\n==== ", title, " ====\n", sep = "")
+ 
+# Matched interval comparisons
+hist_vs_extant <- iv %>%
+  filter(historical != "extant") %>%
+  inner_join(filter(iv, historical == "extant"),
+             by = c("lek", "alignment", "parameter"), suffix = c("_A", "_B")) %>%
+  mutate(r_abs = w95_A / w95_B, r_rel = rw95_A / rw95_B)
+ 
+full_vs_recent <- iv %>%
+  filter(historical == "full") %>%
+  inner_join(filter(iv, historical == "recent"),
+             by = c("lek", "alignment", "parameter", "times"),
+             suffix = c("_A", "_B")) %>%
+  mutate(r_abs = w95_A / w95_B, r_rel = rw95_A / rw95_B)
+ 
+# Contrast subsets
+rec_ext  <- filter(ct, hist_a == "recent", hist_b == "extant")
+full_ext <- filter(ct, hist_a == "full",   hist_b == "extant")
+full_rec <- filter(ct, hist_a == "full",   hist_b == "recent")
+hist_ext <- bind_rows(rec_ext, full_ext)
+```
+
+Paragraph 1: precision
+
+```{r div-hist-text-precision}
+ages_he <- filter(hist_vs_extant, parameter %in% AGES)
+ages_he <- ages_he %>% arrange(desc(r_abs))
+
+# where are the  largest interval width ratios between historical and extant only age estimates?
+cat("\nAges, historical vs extant: largest width ratios\n")
+print(head(select(ages_he, lek, alignment, historical_A, times_A, parameter, r_abs), 4))
+
+# in how many datasets is the ratio about a third or lower?
+main <- ages_he$r_abs[ages_he$r_abs <= 0.34]
+say("Ages, % of extant-only width, main group (text: 4 - 33%)",
+    rng(main, 0, pct = TRUE))
+say("Ages, comparisons in main group (text: 46 of 48)",
+    sprintf("%d of %d", length(main), nrow(ages_he)))
+
+# did historical records narrow speciation rate intervals?  
+spec_he <- filter(hist_vs_extant, parameter == "speciation_rate")
+say("Speciation, absolute width ratio (narrowed)", rng(spec_he$r_abs))
+say("Speciation, relative width ratio", rng(spec_he$r_rel))
+ 
+# how did historical records affected extinction rate intervals?  
+ext_he <- filter(hist_vs_extant, parameter == "extinction_rate")
+say("Extinction, absolute width ratio (text: widened)", rng(ext_he$r_abs))
+say("Extinction, comparisons wider in absolute terms",
+    sprintf("%d of %d", sum(ext_he$r_abs > 1), nrow(ext_he)))
+say("Extinction, relative width ratio (text: narrowed)", rng(ext_he$r_rel))
+say("Extinction, median with extant songs only",
+    rng(unique(ext_he$median_B), 3))
+say("Extinction, median with historical songs", rng(ext_he$median_A, 3))
+ 
+# Diversification and turnover in SUR
+dt <- c("diversification", "turnover")
+say("SUR, diversification + turnover, % of extant-only width (text: 25 - 65%)",
+    rng(filter(hist_vs_extant, lek == "SUR", parameter %in% dt)$r_abs, 0,
+        pct = TRUE))
+
+# Diversification and turnover in BR1 and TR1
+say("BR1 + TR1, diversification + turnover, % (text: 52 - 104%)",
+    rng(filter(hist_vs_extant, lek %in% c("BR1", "TR1"),
+               parameter %in% dt)$r_abs, 0, pct = TRUE))
+
+# Full vs recent diversification parameters
+for (p in RATES) {
+  x <- filter(full_vs_recent, parameter == p)
+  say(sprintf("Full vs recent, %s, absolute width ratio (text: narrowed)", p),
+      rng(x$r_abs))
+  say(sprintf("Full vs recent, %s, relative width ratio", p), rng(x$r_rel))
+}
+say("Full vs recent, diversification, % of recent width (text: 28 - 64%)",
+    rng(filter(full_vs_recent, parameter == "diversification")$r_abs, 0,
+        pct = TRUE))
+say("Full vs recent, turnover, % of recent width (text: 40 - 75%)",
+    rng(filter(full_vs_recent, parameter == "turnover")$r_abs, 0, pct = TRUE))
+
+# Full vs recent age parameters 
+for (p in AGES) {
+  x <- filter(full_vs_recent, parameter == p)
+  say(sprintf("Full vs recent, %s, absolute width ratio (text: up to ~4x)", p),
+      rng(x$r_abs))
+  say(sprintf("Full vs recent, %s, narrower relative to median (text: mostly)", p),
+      sprintf("%d of %d", sum(x$r_rel < 1), nrow(x)))
+}
+```
+
+Paragraph 2: SUR, historical vs extant songs only
+
+```{r div-hist-text-SUR}
+# Extinction and speciation
+sur <- filter(hist_ext, lek == "SUR")
+ext <- filter(sur, parameter == "extinction_rate")
+say("SUR, number of comparisons per parameter (text: twelve)", nrow(ext))
+say("SUR, extinction d (text: 1.8 - 2.5)", rng(ext$d, 1))
+say("SUR, extinction min P(A > B) (text: >= 0.96)", round(min(ext$p_A_gt_B), 2))
+say("SUR, speciation d (text: 0.6 - 1.9)",
+    rng(filter(sur, parameter == "speciation_rate")$d, 1))
+
+# Turnover and diversification
+tur <- filter(sur, parameter == "turnover")
+div <- filter(sur, parameter == "diversification")
+say("SUR, turnover d (text: 1.9 - 2.5)", rng(tur$d, 1))
+say("SUR, diversification d (text: -1.1 - -0.6)", rng(div$d, 1))
+say("SUR, turnover P (text: 0.89 - 0.93)", rng(tur$p_A_gt_B, 2))
+say("SUR, diversification P (text: 0.12 - 0.28)", rng(div$p_A_gt_B, 2))
+ 
+# Age
+age_re <- filter(rec_ext,  lek == "SUR", parameter == "age_extant")
+age_fe <- filter(full_ext, lek == "SUR", parameter == "age_extant")
+age_fr <- filter(full_rec, lek == "SUR", parameter == "age_extant")
+say("SUR, age extant MRCA, median with recent record (text: 13 - 22)",
+    rng(age_re$median_A, 0))
+say("SUR, age extant MRCA, median with extant only (text: 6 - 10)",
+    rng(unique(age_re$median_B), 0))
+say("SUR, age extant MRCA, d recent - extant (text: 0.7 - 1.2)",
+    rng(age_re$d, 1))
+say("SUR, age extant MRCA, median with full record (text: 53 - 63)",
+    rng(age_fe$median_A, 0))
+say("SUR, age extant MRCA, d full - extant (text: 3.6 - 6.0)", rng(age_fe$d, 1))
+say("SUR, age extant MRCA, d full - recent (text: 5.8 - 16.4)", rng(age_fr$d, 1))
+```
+
+Paragraph 2: BR1 and TR1, historical vs extant songs only
+
+```{r div-hist-text-BR1-TR1}
+# Speciation and extinction
+bt <- filter(rec_ext, lek %in% c("BR1", "TR1"))
+se <- filter(bt, parameter %in% RATES)
+say("BR1 + TR1, speciation + extinction d (text: -0.2 - 1.4)", rng(se$d, 1))
+say("BR1 + TR1, speciation + extinction max P (text: <= 0.88)",
+    round(max(se$p_A_gt_B), 2))
+
+# diversification and turnover
+say("BR1 + TR1, diversification + turnover d (text: small, inconsistent)",
+    rng(filter(bt, parameter %in% dt)$d, 1))
+
+# age parameters
+ages_bt <- filter(bt, parameter %in% AGES)
+say("BR1 + TR1, ages: comparisons with d < 0 (text: tended to be younger)",
+    sprintf("%d of %d", sum(ages_bt$d < 0), nrow(ages_bt)))
+say("BR1 + TR1, ages P (text: 0.08 - 0.57)", rng(ages_bt$p_A_gt_B, 2))
+```
+
+Paragraph 3: full vs recent record (CCE, HC1, SUR)
+
+```{r div-hist-text-full}
+# diversification and turnover
+div_fr <- filter(full_rec, parameter == "diversification")
+tur_fr <- filter(full_rec, parameter == "turnover")
+say("Full - recent, comparisons per parameter (text: 18)", nrow(div_fr))
+say("Full - recent, diversification d < 0",
+    sprintf("%d of %d", sum(div_fr$d < 0), nrow(div_fr)))
+say("Full - recent, diversification d (text: -0.6 - -0.13)", rng(div_fr$d, 2))
+say("Full - recent, turnover d > 0",
+    sprintf("%d of %d", sum(tur_fr$d > 0), nrow(tur_fr)))
+say("Full - recent, turnover d (text: 0.11 - 0.55)", rng(tur_fr$d, 2))
+say("Full record, median turnover (text: 0.95 - 0.99)",
+    rng(filter(iv, historical == "full", parameter == "turnover")$median, 2))
+
+# age parameters 
+age_fr_all <- filter(full_rec, parameter == "age_extant")
+say("Full - recent, age extant MRCA d (text: 0.6 - 16.4)", rng(age_fr_all$d, 1))
+say("Full - recent, age extant MRCA min P (text: >= 0.87)",
+    round(min(age_fr_all$p_A_gt_B), 2))
+
+```
+
+Number of sampled ancestors. 
+
+```{r div-samp-anc}
+TAXA_DIR <- "../data/processed/taxa"
+
+# Number of historical (non-extant) samples per lek x historical record x times
+n_hist <- mcmc_df %>%
+  distinct(lek, historical, times) %>%
+  mutate(across(everything(), as.character)) %>%
+  filter(historical != "extant") %>%
+  mutate(n_historical = pmap_int(list(lek, times, historical), function(l, t, h) {
+    tx <- read_tsv(file.path(TAXA_DIR, sprintf("%s_%s_%s_taxa.tsv", l, t, h)),
+                   show_col_types = FALSE)
+    sum(tx$min_age > 0)
+  }))
+
+# Posterior percentage of historical samples inferred as sampled ancestors
+sa <- mcmc_df %>%
+  mutate(across(c(lek, alignment, historical, times), as.character)) %>%
+  filter(clock == "Uexp", historical != "extant") %>%
+  inner_join(n_hist, by = c("lek", "historical", "times")) %>%
+  mutate(pct_sa = 100 * num_samp_anc / n_historical) %>%
+  group_by(lek, alignment, historical, times, n_historical) %>%
+  summarise(median_n_sa = median(num_samp_anc),
+            median_pct  = median(pct_sa),
+            lo95        = quantile(pct_sa, 0.025),
+            hi95        = quantile(pct_sa, 0.975),
+            .groups = "drop")
+
+sa
+
+# All vs bounds, within lek x alignment x historical record
+sa_contrast <- sa %>%
+  select(lek, alignment, historical, times, n_historical, median_n_sa, median_pct) %>%
+  pivot_wider(names_from = times,
+              values_from = c(n_historical, median_n_sa, median_pct)) %>%
+  mutate(extra_samples_all = n_historical_all - n_historical_bounds,
+         extra_sa_all      = median_n_sa_all - median_n_sa_bounds,
+         pct_diff          = median_pct_all - median_pct_bounds)
+
+sa_contrast
+```
+
+Save contrasts to a table
+```{r div-samp-anc-save, eval=FALSE}
+write.table(sa_contrast, "posterior_sampled_ancestors_contrasts.tsv",
+            sep = "\t", quote = FALSE, row.names = FALSE)
+```
+
+Paragraph 4: bounds vs all speciation and extinction
+
+```{r div-times-spec}
+ba <- filter(ct, times_a == "bounds", times_b == "all", hist_a == hist_b)
+
+spec_nohc1 <- filter(ba, parameter == "speciation_rate", lek != "HC1")
+ext_bcs    <- filter(ba, parameter == "extinction_rate",
+                     lek %in% c("BR1", "CCE", "SUR"))
+
+# Outside HC1, how much did bounds reduce speciation and increase extinction
+say("Speciation, leks except HC1: comparisons with d < 0 (text: all 18)",
+    sprintf("%d of %d", sum(spec_nohc1$d < 0), nrow(spec_nohc1)))
+say("Speciation, leks except HC1: d (text: -1.66 to -0.16)", rng(spec_nohc1$d, 2))
+say("Extinction, BR1 + CCE + SUR: comparisons with d < 0 (text: all 15)",
+    sprintf("%d of %d", sum(ext_bcs$d < 0), nrow(ext_bcs)))
+say("Extinction, BR1 + CCE + SUR: d (text: -1.63 to -0.16)", rng(ext_bcs$d, 2))
+
+# Were the effects strongly supported?
+say("Speciation + extinction above: min P(bounds > all) (text: >= 0.12)",
+    round(min(c(spec_nohc1$p_A_gt_B, ext_bcs$p_A_gt_B)), 2))
+
+# In HC1 what was the maximum effect size? 
+hc1_rates <- filter(ba, lek == "HC1", parameter %in% RATES)
+say("HC1, speciation + extinction: max |d| (text: <= 0.22)",
+    round(max(abs(hc1_rates$d)), 2))
+
+# In HC1 what was the range of effect sizes for extinction? 
+say("TR1, extinction d (text: -0.40 to 0.05)",
+    rng(filter(ba, lek == "TR1", parameter == "extinction_rate")$d, 2))
+```
+
+Paragraph 5: bounds vs all turnover and sampled ancestors
+
+```{r div-times-turnover}
+# Confirm net diversification effects are small
+div_ba <- filter(ba, parameter == "diversification")
+say("Diversification, all leks: d (text: -0.37 to 0.01)", rng(div_ba$d, 2))
+say("Diversification, all leks: P(bounds > all) (text: 0.39 - 0.53)",
+    rng(div_ba$p_A_gt_B, 2))
+
+# Confirm turnover effects effects are small outside of BR1
+say("Turnover, leks except BR1: d (text: -0.22 to 0.20)",
+    rng(filter(ba, parameter == "turnover", lek != "BR1")$d, 2))
+
+# Which alignments have turnover effects in BR1? 
+cat("\nBR1 turnover (text: medians 0.44 and 0.41 vs 0.22 and 0.16;",
+    "d = -0.93 and -1.07; P = 0.24 and 0.21):\n")
+print(filter(ba, lek == "BR1", parameter == "turnover") %>%
+        transmute(alignment,
+                  median_all    = round(median_B, 2),
+                  median_bounds = round(median_A, 2),
+                  d             = round(d, 2),
+                  P             = round(p_A_gt_B, 2)))
+ 
+# Share of the intermediate recordings added by "all" placed as sampled ancestors
+absorbed <- sa_contrast %>%
+  mutate(pct_absorbed = 100 * extra_sa_all / extra_samples_all,
+         n_branches   = extra_samples_all - extra_sa_all)
+ 
+cat("\nIntermediate recordings absorbed as sampled ancestors:\n")
+print(absorbed %>%
+        select(lek, alignment, historical, extra_samples_all, extra_sa_all,
+               n_branches, pct_absorbed) %>%
+        mutate(pct_absorbed = round(pct_absorbed)))
+ 
+say("HC1, % absorbed (text: all)",
+    rng(filter(absorbed, lek == "HC1")$pct_absorbed, 0))
+say("TR1, % absorbed (text: 92 - 100%)",
+    rng(filter(absorbed, lek == "TR1")$pct_absorbed, 0))
+say("CCE + SUR, % absorbed (text: 54 - 83%)",
+    rng(filter(absorbed, lek %in% c("CCE", "SUR"))$pct_absorbed, 0))
+say("BR1, % absorbed (text: 50 - 83%)",
+    rng(filter(absorbed, lek == "BR1")$pct_absorbed, 0))
+
+# Confirm CCE and SUR turnover is unchanged
+say("CCE + SUR, turnover d (text: nearly unchanged)",
+    rng(filter(ba, lek %in% c("CCE", "SUR"), parameter == "turnover")$d, 2))
+ 
+# Recordings placed as new branches in BR!, influencing turnover
+cat("\nBR1, recordings placed as new branches (text: 2-3 for optimal and PRANK,",
+    "1 for agnostic):\n")
+print(filter(absorbed, lek == "BR1") %>% select(alignment, n_branches))
+```
+
+Paragraph 6: bounds vs all ages
+
+```{r div-times-ages}
+ori_ba <- filter(ba, parameter == "origin_time")
+age_ba <- filter(ba, parameter == "age_extant")
+ 
+# how widespread and large are the age effects?
+say("Origin: comparisons with d > 0 (text: all 24)",
+    sprintf("%d of %d", sum(ori_ba$d > 0), nrow(ori_ba)))
+say("Age extant MRCA: comparisons with d > 0 (text: all 24)",
+    sprintf("%d of %d", sum(age_ba$d > 0), nrow(age_ba)))
+say("Origin d (text: 0.22 - 1.28)", rng(ori_ba$d, 2))
+say("Age extant MRCA d (text: 0.10 - 2.52)", rng(age_ba$d, 2))
+
+# what are these shifts in units of years? 
+say("Origin, shift in median (years) (text: 0.9 - 8.1)",
+    rng(ori_ba$median_A - ori_ba$median_B, 1))
+age_shift <- age_ba %>% mutate(shift = median_A - median_B,
+                               cce_full = lek == "CCE" & hist_a == "full")
+say("Age extant MRCA, shift in median, excluding CCE full (text: 0.3 - 4)",
+    rng(filter(age_shift, !cce_full)$shift, 1))
+say("Age extant MRCA, shift in median, CCE full record (text: 6 - 40)",
+    rng(filter(age_shift, cce_full)$shift, 0))
+
+# How strongly supported are these effects? 
+say("Both ages: P(bounds > all) (text: 0.54 - 0.88)",
+    rng(c(ori_ba$p_A_gt_B, age_ba$p_A_gt_B), 2))
+```
+
+Alignment effects
+
+```{r div-aln-config}
+CONTRASTS_ALIGN <- "../output/figures/posterior_contrasts_align.tsv"   # adjust path
+ 
+al <- read.delim(CONTRASTS_ALIGN, stringsAsFactors = FALSE) %>%
+  mutate(abs_d = abs(d))
+```
+
+Paragraph 7: alignments magnitude
+
+```{r div-aln-d}
+# How many comparisons and what's the largest effect size among them?
+say("All comparisons (n)", nrow(al))
+say("Age parameters: max |d| (text: 2.7)",
+    round(max(filter(al, parameter %in% AGES)$abs_d), 1))
+say("Speciation + extinction: max |d| (text: 2.0)",
+    round(max(filter(al, parameter %in% RATES)$abs_d), 1))
+
+# How likely were speciation and extinction to shift in the same direction?
+same_sign <- al %>%
+  filter(parameter %in% RATES) %>%
+  select(contrast, lek, historical, times_a, parameter, d) %>%
+  tidyr::pivot_wider(names_from = parameter, values_from = d) %>%
+  mutate(same = sign(speciation_rate) == sign(extinction_rate))
+say("Speciation and extinction shift in the same direction (text: 93%)",
+    sprintf("%d of %d (%.0f%%)", sum(same_sign$same), nrow(same_sign),
+            100 * mean(same_sign$same)))
+
+# What is the median effect size for diversification and turnover combined
+say("Diversification + turnover: median |d| (text: 0.04)",
+    round(median(filter(al, parameter %in% c("diversification", "turnover"))$abs_d), 2))
+```
+
+Paragraph 7: alignments effects by dataset magnitude
+
+```{r div-aln-dataset}
+# effect sizes by historical record
+for (h in c("extant", "recent", "full")) {
+  x <- filter(al, historical == h)
+  say(sprintf("%s: median |d|", h), round(median(x$abs_d), 2))
+  say(sprintf("%s: max |d|", h), round(max(x$abs_d), 2))
+  say(sprintf("%s: comparisons with |d| > 1", h),
+      sprintf("%d of %d", sum(x$abs_d > 1), nrow(x)))
+}
+cat("(text: extant median 0.08, max 0.52; recent median 0.23, 16 of 180;",
+    "full median 0.40, 25 of 108)\n")
+
+# large effect sizes by lek
+big <- filter(al, abs_d > 1)
+say("Effects with |d| > 1 in SUR (text: 24 of 41)",
+    sprintf("%d of %d", sum(big$lek == "SUR"), nrow(big)))
+cat("\n|d| > 1 by lek:\n")
+print(count(big, lek))
+```
+
+Paragraph 7: alignments effects on age parameters
+
+```{r div-aln-age}
+#hat is the direction and magnitude of age effects in SUR
+sur_age <- filter(al, lek == "SUR", parameter == "age_extant",
+                  historical != "extant")
+ 
+# Posterior medians per alignment, recovered from both sides of the contrasts
+med <- bind_rows(
+  sur_age %>% transmute(historical, times = times_a, alignment = aln_a, median = median_A),
+  sur_age %>% transmute(historical, times = times_b, alignment = aln_b, median = median_B)
+) %>% distinct()
+ 
+rec <- filter(med, historical == "recent")
+ful <- filter(med, historical == "full")
+say("Recent record, MAFFT-agnostic median (text: 13 - 15)",
+    rng(filter(rec, alignment == "MAFFT-agnostic")$median, 0))
+say("Recent record, other alignments median (text: 18 - 22)",
+    rng(filter(rec, alignment != "MAFFT-agnostic")$median, 0))
+say("Full record, MAFFT-optimal median (text: 60 - 63)",
+    rng(filter(ful, alignment == "MAFFT-optimal")$median, 0))
+say("Full record, other alignments median (text: 53 - 55)",
+    rng(filter(ful, alignment != "MAFFT-optimal")$median, 0))
+ 
+# P that the standout alignment differs in the stated direction:
+#   recent: P(other alignment older than MAFFT-agnostic)
+#   full:   P(MAFFT-optimal older than other alignment)
+p_dir <- bind_rows(
+  sur_age %>%
+    filter(historical == "recent",
+           aln_a == "MAFFT-agnostic" | aln_b == "MAFFT-agnostic") %>%
+    mutate(P = ifelse(aln_b == "MAFFT-agnostic", p_A_gt_B, 1 - p_A_gt_B)),
+  sur_age %>%
+    filter(historical == "full",
+           aln_a == "MAFFT-optimal" | aln_b == "MAFFT-optimal") %>%
+    mutate(P = ifelse(aln_a == "MAFFT-optimal", p_A_gt_B, 1 - p_A_gt_B))
+)
+cat("\nSUR, age of extant MRCA, comparisons with the standout alignment:\n")
+print(p_dir %>% select(contrast, historical, times_a, d, P) %>%
+        mutate(d = round(d, 2), P = round(P, 3)))
+say("Recent record: P range (text: 0.95 - 0.98)",
+    rng(filter(p_dir, historical == "recent")$P, 2))
+say("Full record: P range (text: 0.96 - 0.99)",
+    rng(filter(p_dir, historical == "full")$P, 2))
+```
+
+### Model reliability
+
+Configure data
+```{r pps-text-config}
+PPS <- "../output/revbayes/TableS2.tsv"
+ALPHA <- 0.05
+ 
+AMONG <- c("Number Invariant Sites", "Max Pairwise Difference",
+           "Min Pairwise Difference", "Tajima-D", "Tajima-Pi")
+ALONG <- c("Number Invariable Block", "Max Invariant Block Length",
+           "Max Variable Block Length")
+ 
+pps_all <- read.delim(PPS, stringsAsFactors = FALSE) %>%
+  mutate(dataset   = paste(lek, alignment, historical, times, sep = "_"),
+         excl      = grepl("Excluding Ambiguous", statistic),
+         stat      = sub(" Excluding Ambiguous", "", statistic),
+         sig       = two_tailed < ALPHA,
+         obs_above = midpoint > 0.5,
+         group     = case_when(stat %in% AMONG ~ "among",
+                               stat %in% ALONG ~ "along",
+                               TRUE            ~ NA_character_)) %>%
+  filter(!is.na(group))                 # drops Theta and Segregating-Sites
+ 
+pps_ex  <- filter(pps_all, excl)        # main text
+pps_inc <- filter(pps_all, !excl)       # SM
+ 
+n_datasets <- n_distinct(pps_ex$dataset)
+ 
+# Helper: one statistic, significant tests and their direction
+stat_summary <- function(df, s) {
+  x <- filter(df, stat == s)
+  sprintf("%d of %d significant (empirical above: %d, below: %d)",
+          sum(x$sig), nrow(x), sum(x$sig & x$obs_above),
+          sum(x$sig & !x$obs_above))
+}
+```
+
+Paragraph 1: among-song statistics
+
+```{r pps-text-among}
+am <- filter(pps_ex, group == "among")
+
+# how many test are significant at p < 0.05 and p < 0.01?
+say("Among-song tests significant (text: 22 of 285)",
+    sprintf("%d of %d", sum(am$sig), nrow(am)))
+say("Among-song tests with p < 0.01 (text: 4)", sum(am$two_tailed < 0.01))
+
+# How many datasets failed at least one test? 
+am_ds <- am %>% group_by(dataset) %>% summarise(n_fail = sum(sig), .groups = "drop")
+say("Datasets with >= 1 among-song failure (text: 19)",
+    sprintf("%d of %d", sum(am_ds$n_fail > 0), n_datasets))
+say("... of which failing a single statistic (text: 16)",
+    sum(am_ds$n_fail == 1))
+
+# How many datasets failed max pairwise distance and Tajima's D? 
+say("Max pairwise difference (text: 11, empirical above)",
+    stat_summary(pps_ex, "Max Pairwise Difference"))
+say("Tajima's D (text: 6, empirical above)",
+    stat_summary(pps_ex, "Tajima-D"))
+cat("\nDatasets with significant Tajima's D (text: PRANK-TN93, full record,",
+    "CCE, HC1, SUR):\n")
+print(filter(pps_ex, stat == "Tajima-D", sig) %>%
+        select(lek, alignment, historical, times, two_tailed))
+```
+Paragraph 2: block statistics
+
+```{r pps-text-block}
+al_ex <- filter(pps_ex, group == "along")
+
+al_ds <- al_ex %>%
+  group_by(dataset, lek, alignment, historical) %>%
+  summarise(any_fail = any(sig),
+            nib      = any(sig & stat == "Number Invariable Block"),
+            length   = any(sig & stat != "Number Invariable Block"),
+            .groups  = "drop")
+
+# How many datasets fail block statistics?
+say("Datasets with >= 1 block-statistic failure (text: 38 of 57)",
+    sprintf("%d of %d", sum(al_ds$any_fail), n_datasets))
+say("Block-statistic tests significant (not in text)",
+    sprintf("%d of %d (p < 0.01: %d)", sum(al_ex$sig), nrow(al_ex),
+            sum(al_ex$two_tailed < 0.01)))
+
+# How many datasets have fewer invariant blocks than simulated?
+nib <- filter(al_ex, stat == "Number Invariable Block")
+say("Number of invariant blocks below simulated median (text: all 57)",
+    sprintf("%d of %d", sum(!nib$obs_above), nrow(nib)))
+say("Number of invariant blocks, significant (text: 34, fewer)",
+    stat_summary(pps_ex, "Number Invariable Block"))
+
+# How many datasets fail no. invariant block and length? 
+say("Datasets failing number of blocks AND a block length (text: 18)",
+    sum(al_ds$nib & al_ds$length))
+say("Max invariant block length (text: 13, longer)",
+    stat_summary(pps_ex, "Max Invariant Block Length"))
+say("... leks with significant max invariant block length (text: CCE, SUR)",
+    paste(sort(unique(filter(al_ex, stat == "Max Invariant Block Length",
+                             sig)$lek)), collapse = ", "))
+say("Max variable block length (text: 10, longer)",
+    stat_summary(pps_ex, "Max Variable Block Length"))
+ 
+cat("\nBlock-statistic failures by lek, alignment and historical record",
+    "(text: in every one):\n")
+for (v in c("lek", "alignment", "historical")) {
+  print(al_ds %>% group_by(.data[[v]]) %>%
+          summarise(failing = sum(any_fail), datasets = n(), .groups = "drop"))
+}
+```
+
+paragraph 2: including ambiguous positions (SM)
+
+```{r pps-text-amb}
+inc_ds <- pps_inc %>%
+  group_by(dataset, group) %>%
+  summarise(any_fail = any(sig), .groups = "drop")
+
+# How many datasets fail statistics including ambiguous positions?
+say("Including ambiguous: datasets with among-song failure (text: 11)",
+    sum(filter(inc_ds, group == "among")$any_fail))
+say("Including ambiguous: datasets with block failure (text: 23)",
+    sum(filter(inc_ds, group == "along")$any_fail))
+cat("\nIncluding ambiguous, significant tests per statistic:\n")
+print(pps_inc %>% group_by(stat) %>%
+        summarise(significant = sum(sig), tests = n(), .groups = "drop"))
 ```
 
