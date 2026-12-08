@@ -1,0 +1,925 @@
+"dataset","clade","sa","sr"
+"BR1_agnostic_recent_bounds","BR1-A1 BR1-A2 BR1-C2 BR1-D1 BR1-D2 BR1-D3 BR1-D4 BR1-E1 BR1-E2 BR1-E3 BR1-F1",0.132,0.091
+"BR1_agnostic_recent_bounds","BR1-A1 BR1-D1",0.161,0.0495
+"BR1_agnostic_recent_bounds","BR1-A1 BR1-D3",0.1825,0.061
+"BR1_agnostic_recent_bounds","BR1-A1 BR1-D4",0.3895,0.1505
+"BR1_agnostic_recent_bounds","BR1-A1 BR1-E2",0.0685,0.119
+"BR1_agnostic_recent_bounds","BR1-A2 BR1-C1",0.088,0.1175
+"BR1_agnostic_recent_bounds","BR1-A2 BR1-D1",0.1535,0.0545
+"BR1_agnostic_recent_bounds","BR1-A2 BR1-D2",0.0835,0.155
+"BR1_agnostic_recent_bounds","BR1-A2 BR1-D3",0.373,0.1305
+"BR1_agnostic_recent_bounds","BR1-C1 BR1-C2",0.1375,0.123
+"BR1_agnostic_recent_bounds","BR1-C2 BR1-D1",0.1085,0.042
+"BR1_agnostic_recent_bounds","BR1-C2 BR1-E3",0.0935,0.1595
+"BR1_agnostic_recent_bounds","BR1-C2 BR1-F1",0.101,0.105
+"BR1_agnostic_recent_bounds","BR1-D1 BR1-D2",0.1,0.061
+"BR1_agnostic_recent_bounds","BR1-D1 BR1-D3",0.0055,0.1205
+"BR1_agnostic_recent_bounds","BR1-D1 BR1-E1",0.199,0.067
+"BR1_agnostic_recent_bounds","BR1-D1 BR1-E1 BR1-E2",0.1015,0.0345
+"BR1_agnostic_recent_bounds","BR1-D1 BR1-E2",0.239,0.068
+"BR1_agnostic_recent_bounds","BR1-D1 BR1-E3",0.1475,0.0345
+"BR1_agnostic_recent_bounds","BR1-D3 BR1-E1",0.143,0.073
+"BR1_agnostic_recent_bounds","BR1-D4 BR1-E1",0.394,0.19
+"BR1_agnostic_recent_bounds","BR1-E1 BR1-E2",0.0655,0.109
+"BR1_agnostic_recent_bounds","BR1-E2 BR1-E3",0.1455,0.2375
+"BR1_agnostic_recent_bounds","BR1-E3 BR1-F1",0.109,0.1265
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D1",0.111,0.0415
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D1 BR1-D2 BR1-D3 BR1-D4 BR1-E1",0.1915,0.394
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D1 BR1-D2 BR1-D3 BR1-D4 BR1-E1 BR1-E3",0.6455,0.3855
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D1 BR1-D2 BR1-D3 BR1-E3",0.109,0.0275
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D1 BR1-D3",0.1095,0.078
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D3",0.412,0.176
+"BR1_optimal_recent_bounds","BR1-A1 BR1-D4",0.463,0.2295
+"BR1_optimal_recent_bounds","BR1-A1 BR1-E3",0.0315,0.176
+"BR1_optimal_recent_bounds","BR1-A2 BR1-C1 BR1-C2 BR1-E2 BR1-E3 BR1-F1",0.1815,0.468
+"BR1_optimal_recent_bounds","BR1-A2 BR1-C1 BR1-C2 BR1-E2 BR1-F1",0.7735,0.549
+"BR1_optimal_recent_bounds","BR1-A2 BR1-C1 BR1-E2 BR1-F1",0.178,0.1105
+"BR1_optimal_recent_bounds","BR1-A2 BR1-C2 BR1-E2 BR1-E3 BR1-F1",0.0455,0.175
+"BR1_optimal_recent_bounds","BR1-A2 BR1-C2 BR1-E2 BR1-F1",0.1685,0.2105
+"BR1_optimal_recent_bounds","BR1-A2 BR1-E2",0.5125,0.5005
+"BR1_optimal_recent_bounds","BR1-A2 BR1-E2 BR1-E3 BR1-F1",0.0605,0.16
+"BR1_optimal_recent_bounds","BR1-A2 BR1-E2 BR1-F1",0.9955,0.997
+"BR1_optimal_recent_bounds","BR1-A2 BR1-F1",0.1945,0.2105
+"BR1_optimal_recent_bounds","BR1-C1 BR1-C2",0.615,0.416
+"BR1_optimal_recent_bounds","BR1-C2 BR1-E3",0.0705,0.1815
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D2",0.157,0.1125
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D2 BR1-D3 BR1-D4 BR1-E1",0.0135,0.1205
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D2 BR1-D3 BR1-E1 BR1-E3",0.165,0.0325
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D2 BR1-E3",0.1925,0.0185
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D3",0.0295,0.283
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D3 BR1-E1",0.2035,0.1115
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D3 BR1-E1 BR1-E3",0.1,0.0135
+"BR1_optimal_recent_bounds","BR1-D1 BR1-D4 BR1-E1",0.104,0.0475
+"BR1_optimal_recent_bounds","BR1-D1 BR1-E1",0.1055,0.066
+"BR1_optimal_recent_bounds","BR1-D1 BR1-E3",0.6675,0.0715
+"BR1_optimal_recent_bounds","BR1-D3 BR1-E1",0.439,0.202
+"BR1_optimal_recent_bounds","BR1-D4 BR1-E1",0.4375,0.3065
+"BR1_optimal_recent_bounds","BR1-E1 BR1-E3",0.0245,0.16
+"BR1_optimal_recent_bounds","BR1-E2 BR1-F1",0.2925,0.2885
+"BR1_prank_recent_bounds","BR1-A1 BR1-A2 BR1-D2 BR1-D3 BR1-D4 BR1-E1 BR1-E2 BR1-E3 BR1-F1",0.0875,0.112
+"BR1_prank_recent_bounds","BR1-A1 BR1-C1 BR1-C2 BR1-D1 BR1-D2 BR1-D3 BR1-D4 BR1-E1",0.451,0.322
+"BR1_prank_recent_bounds","BR1-A1 BR1-C2 BR1-D1 BR1-D2 BR1-D3",0.108,0.0495
+"BR1_prank_recent_bounds","BR1-A1 BR1-C2 BR1-D1 BR1-D2 BR1-D3 BR1-D4 BR1-E1",0.1465,0.1
+"BR1_prank_recent_bounds","BR1-A1 BR1-D2",0.109,0.091
+"BR1_prank_recent_bounds","BR1-A1 BR1-D2 BR1-D3",0.3065,0.1445
+"BR1_prank_recent_bounds","BR1-A1 BR1-D2 BR1-D3 BR1-D4 BR1-E1",0.171,0.122
+"BR1_prank_recent_bounds","BR1-A1 BR1-D3",0.528,0.1675
+"BR1_prank_recent_bounds","BR1-A1 BR1-D4",0.4485,0.2465
+"BR1_prank_recent_bounds","BR1-A2 BR1-E2",0.1355,0.1285
+"BR1_prank_recent_bounds","BR1-A2 BR1-E2 BR1-E3",0.235,0.234
+"BR1_prank_recent_bounds","BR1-A2 BR1-E2 BR1-E3 BR1-F1",0.956,0.9625
+"BR1_prank_recent_bounds","BR1-A2 BR1-E3",0.1825,0.1475
+"BR1_prank_recent_bounds","BR1-A2 BR1-E3 BR1-F1",0.209,0.183
+"BR1_prank_recent_bounds","BR1-A2 BR1-F1",0.302,0.324
+"BR1_prank_recent_bounds","BR1-C1 BR1-C2 BR1-D1",0.373,0.386
+"BR1_prank_recent_bounds","BR1-C1 BR1-C2 BR1-D1 BR1-D2 BR1-D3 BR1-E1",0.101,0.0575
+"BR1_prank_recent_bounds","BR1-C2 BR1-D1",0.998,0.8645
+"BR1_prank_recent_bounds","BR1-C2 BR1-D1 BR1-D2 BR1-D3 BR1-E1",0.1235,0.0575
+"BR1_prank_recent_bounds","BR1-D2 BR1-D3",0.01,0.252
+"BR1_prank_recent_bounds","BR1-D2 BR1-D3 BR1-D4 BR1-E1",0.007,0.1355
+"BR1_prank_recent_bounds","BR1-D2 BR1-D3 BR1-E1",0.287,0.1755
+"BR1_prank_recent_bounds","BR1-D2 BR1-E1",0.0685,0.1155
+"BR1_prank_recent_bounds","BR1-D3 BR1-E1",0.4495,0.189
+"BR1_prank_recent_bounds","BR1-D4 BR1-E1",0.5385,0.3345
+"BR1_prank_recent_bounds","BR1-E2 BR1-E3",0.4605,0.511
+"BR1_prank_recent_bounds","BR1-E2 BR1-E3 BR1-F1",0.1565,0.172
+"BR1_prank_recent_bounds","BR1-E3 BR1-F1",0.1885,0.184
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-C3 CCE-E1 CCE-F1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.1625,0.156
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-C3 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2",0.142,0.1575
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-E1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-I4 CCE-J1 CCE-J2",0.0895,0.1
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-E1 CCE-F2 CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.0985,0.1035
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-I4 CCE-J1 CCE-J2",0.199,0.2085
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-F2 CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.522,0.484
+"CCE_agnostic_full_bounds","CCE-A1 CCE-C2 CCE-F2 CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.237,0.1915
+"CCE_agnostic_full_bounds","CCE-A1 CCE-F2 CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.147,0.137
+"CCE_agnostic_full_bounds","CCE-A1 CCE-F2 CCE-F5",0.183,0.1365
+"CCE_agnostic_full_bounds","CCE-A1 CCE-F4 CCE-G1 CCE-I4",0.324,0.209
+"CCE_agnostic_full_bounds","CCE-C2 CCE-F2 CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.089,0.1275
+"CCE_agnostic_full_bounds","CCE-C2 CCE-F2 CCE-F5",0.235,0.165
+"CCE_agnostic_full_bounds","CCE-C2 CCE-F4 CCE-G1 CCE-I4",0.137,0.126
+"CCE_agnostic_full_bounds","CCE-C3 CCE-F1 CCE-F3 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.119,0.1085
+"CCE_agnostic_full_bounds","CCE-C3 CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.17,0.182
+"CCE_agnostic_full_bounds","CCE-C3 CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-K1",0.135,0.1405
+"CCE_agnostic_full_bounds","CCE-C3 CCE-I3 CCE-I5",0.229,0.213
+"CCE_agnostic_full_bounds","CCE-D1 CCE-E1 CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-K1",0.1155,0.138
+"CCE_agnostic_full_bounds","CCE-D1 CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-K1",0.145,0.1715
+"CCE_agnostic_full_bounds","CCE-E1 CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-K1",0.095,0.1125
+"CCE_agnostic_full_bounds","CCE-E1 CCE-F3 CCE-J1 CCE-J2",0.104,0.105
+"CCE_agnostic_full_bounds","CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.1625,0.1765
+"CCE_agnostic_full_bounds","CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-K1",0.539,0.616
+"CCE_agnostic_full_bounds","CCE-F1 CCE-H1 CCE-I2 CCE-K1",0.1575,0.1275
+"CCE_agnostic_full_bounds","CCE-F1 CCE-I1",0.2995,0.207
+"CCE_agnostic_full_bounds","CCE-F1 CCE-I1 CCE-I2 CCE-K1",0.2965,0.1925
+"CCE_agnostic_full_bounds","CCE-F2 CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.188,0.2745
+"CCE_agnostic_full_bounds","CCE-F2 CCE-F5",0.8525,0.853
+"CCE_agnostic_full_bounds","CCE-F3 CCE-H1 CCE-J1 CCE-J2",0.244,0.153
+"CCE_agnostic_full_bounds","CCE-F3 CCE-I3 CCE-I5 CCE-J1 CCE-J2",0.085,0.1015
+"CCE_agnostic_full_bounds","CCE-F3 CCE-J1 CCE-J2",0.6805,0.767
+"CCE_agnostic_full_bounds","CCE-F4 CCE-G1",0.0895,0.133
+"CCE_agnostic_full_bounds","CCE-F4 CCE-G1 CCE-I4",0.917,0.8895
+"CCE_agnostic_full_bounds","CCE-F4 CCE-I4",0.4185,0.385
+"CCE_agnostic_full_bounds","CCE-G1 CCE-I4",0.4655,0.434
+"CCE_agnostic_full_bounds","CCE-H1 CCE-I1 CCE-I2 CCE-K1",0.2545,0.3525
+"CCE_agnostic_full_bounds","CCE-H1 CCE-I2",0.152,0.1095
+"CCE_agnostic_full_bounds","CCE-H1 CCE-I2 CCE-K1",0.5495,0.603
+"CCE_agnostic_full_bounds","CCE-H1 CCE-I3 CCE-I5",0.129,0.0925
+"CCE_agnostic_full_bounds","CCE-H1 CCE-J1",0.104,0.0215
+"CCE_agnostic_full_bounds","CCE-H1 CCE-J1 CCE-J2",0.238,0.14
+"CCE_agnostic_full_bounds","CCE-H1 CCE-K1",0.133,0.1665
+"CCE_agnostic_full_bounds","CCE-I1 CCE-I2 CCE-K1",0.189,0.1625
+"CCE_agnostic_full_bounds","CCE-I2 CCE-K1",0.836,0.693
+"CCE_agnostic_full_bounds","CCE-I3 CCE-I5",0.953,0.9285
+"CCE_agnostic_full_bounds","CCE-J1 CCE-J2",0.854,0.953
+"CCE_agnostic_recent_bounds","CCE-H1 CCE-I2",0.1895,0.148
+"CCE_agnostic_recent_bounds","CCE-H1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.155,0.1125
+"CCE_agnostic_recent_bounds","CCE-H1 CCE-I2 CCE-I5 CCE-K1",0.1465,0.0625
+"CCE_agnostic_recent_bounds","CCE-H1 CCE-I5 CCE-K1",0.1515,0.0505
+"CCE_agnostic_recent_bounds","CCE-H1 CCE-J1 CCE-J2",0.173,0.1475
+"CCE_agnostic_recent_bounds","CCE-I1 CCE-I3 CCE-I4",0.125,0.069
+"CCE_agnostic_recent_bounds","CCE-I2 CCE-I4",0.3045,0.1665
+"CCE_agnostic_recent_bounds","CCE-I2 CCE-I5",0.2555,0.1565
+"CCE_agnostic_recent_bounds","CCE-I2 CCE-I5 CCE-K1",0.1005,0.055
+"CCE_agnostic_recent_bounds","CCE-I3 CCE-I4",0.3115,0.22
+"CCE_agnostic_recent_bounds","CCE-I3 CCE-I4 CCE-I5 CCE-K1",0.0485,0.121
+"CCE_agnostic_recent_bounds","CCE-I4 CCE-I5",0.0865,0.264
+"CCE_agnostic_recent_bounds","CCE-I4 CCE-I5 CCE-K1",0.033,0.1145
+"CCE_agnostic_recent_bounds","CCE-I4 CCE-J1",0.1025,0.061
+"CCE_agnostic_recent_bounds","CCE-I5 CCE-K1",0.442,0.3415
+"CCE_agnostic_recent_bounds","CCE-J1 CCE-J2",0.546,0.631
+"CCE_optimal_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-F2 CCE-F3 CCE-F5 CCE-J1 CCE-J2",0.1235,0.0705
+"CCE_optimal_full_bounds","CCE-A1 CCE-C3",0.128,0.1395
+"CCE_optimal_full_bounds","CCE-A1 CCE-F2",0.103,0.0695
+"CCE_optimal_full_bounds","CCE-C1 CCE-C2 CCE-C3 CCE-D1 CCE-E1 CCE-F1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.1355,0.167
+"CCE_optimal_full_bounds","CCE-C1 CCE-C2 CCE-D1 CCE-E1 CCE-F1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.1235,0.155
+"CCE_optimal_full_bounds","CCE-C1 CCE-F3 CCE-F5 CCE-J1 CCE-J2",0.135,0.1165
+"CCE_optimal_full_bounds","CCE-C3 CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.193,0.1845
+"CCE_optimal_full_bounds","CCE-F1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.0655,0.103
+"CCE_optimal_full_bounds","CCE-F1 CCE-F4 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-K1",0.178,0.1475
+"CCE_optimal_full_bounds","CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-K1",0.0875,0.1015
+"CCE_optimal_full_bounds","CCE-F1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.559,0.5925
+"CCE_optimal_full_bounds","CCE-F1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.317,0.2715
+"CCE_optimal_full_bounds","CCE-F2 CCE-F3 CCE-F5 CCE-J1 CCE-J2",0.2865,0.276
+"CCE_optimal_full_bounds","CCE-F2 CCE-F3 CCE-J1 CCE-J2",0.1555,0.162
+"CCE_optimal_full_bounds","CCE-F2 CCE-F5",0.102,0.0675
+"CCE_optimal_full_bounds","CCE-F3 CCE-F5 CCE-J1 CCE-J2",0.49,0.505
+"CCE_optimal_full_bounds","CCE-F3 CCE-J1 CCE-J2",0.67,0.679
+"CCE_optimal_full_bounds","CCE-F4 CCE-F5 CCE-G1 CCE-I4",0.114,0.1425
+"CCE_optimal_full_bounds","CCE-F4 CCE-G1",0.162,0.18
+"CCE_optimal_full_bounds","CCE-F4 CCE-G1 CCE-H1 CCE-I4",0.247,0.2
+"CCE_optimal_full_bounds","CCE-F4 CCE-G1 CCE-I4",0.457,0.453
+"CCE_optimal_full_bounds","CCE-F4 CCE-H1 CCE-I4",0.111,0.0925
+"CCE_optimal_full_bounds","CCE-F4 CCE-I4",0.2365,0.241
+"CCE_optimal_full_bounds","CCE-F5 CCE-J1 CCE-J2",0.182,0.1875
+"CCE_optimal_full_bounds","CCE-G1 CCE-H1 CCE-I4",0.1385,0.1105
+"CCE_optimal_full_bounds","CCE-G1 CCE-I4",0.2835,0.2755
+"CCE_optimal_full_bounds","CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.374,0.4715
+"CCE_optimal_full_bounds","CCE-H1 CCE-I1 CCE-I3 CCE-I5 CCE-K1",0.1315,0.113
+"CCE_optimal_full_bounds","CCE-H1 CCE-I1 CCE-K1",0.107,0.1625
+"CCE_optimal_full_bounds","CCE-H1 CCE-I2",0.1345,0.167
+"CCE_optimal_full_bounds","CCE-H1 CCE-I2 CCE-I3 CCE-I5",0.149,0.1405
+"CCE_optimal_full_bounds","CCE-H1 CCE-I3",0.161,0.0985
+"CCE_optimal_full_bounds","CCE-H1 CCE-I3 CCE-I5",0.2535,0.163
+"CCE_optimal_full_bounds","CCE-H1 CCE-I4",0.2945,0.251
+"CCE_optimal_full_bounds","CCE-H1 CCE-I5",0.1445,0.139
+"CCE_optimal_full_bounds","CCE-I1 CCE-I2 CCE-I3 CCE-I5 CCE-K1",0.2255,0.2285
+"CCE_optimal_full_bounds","CCE-I1 CCE-I2 CCE-K1",0.1375,0.12
+"CCE_optimal_full_bounds","CCE-I1 CCE-I3 CCE-I5 CCE-K1",0.1595,0.118
+"CCE_optimal_full_bounds","CCE-I1 CCE-K1",0.9165,0.9125
+"CCE_optimal_full_bounds","CCE-I2 CCE-I3 CCE-I5",0.1415,0.1605
+"CCE_optimal_full_bounds","CCE-I3 CCE-I5",0.5525,0.437
+"CCE_optimal_full_bounds","CCE-J1 CCE-J2",0.9065,0.9435
+"CCE_optimal_recent_bounds","CCE-H1 CCE-I1",0.0555,0.1295
+"CCE_optimal_recent_bounds","CCE-H1 CCE-I1 CCE-I3 CCE-I4 CCE-I5 CCE-K1",0.0885,0.107
+"CCE_optimal_recent_bounds","CCE-H1 CCE-I1 CCE-K1",0.988,0.995
+"CCE_optimal_recent_bounds","CCE-H1 CCE-K1",0.869,0.6315
+"CCE_optimal_recent_bounds","CCE-I1 CCE-K1",0.105,0.238
+"CCE_optimal_recent_bounds","CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2",0.743,0.7935
+"CCE_optimal_recent_bounds","CCE-I2 CCE-I4",0.172,0.03
+"CCE_optimal_recent_bounds","CCE-I2 CCE-I4 CCE-J1 CCE-J2",0.141,0.034
+"CCE_optimal_recent_bounds","CCE-I2 CCE-I4 CCE-J2",0.123,0.0315
+"CCE_optimal_recent_bounds","CCE-I2 CCE-J1 CCE-J2",0.4925,0.5825
+"CCE_optimal_recent_bounds","CCE-I2 CCE-J2",0.5765,0.659
+"CCE_optimal_recent_bounds","CCE-I3 CCE-I4",0.164,0.1525
+"CCE_optimal_recent_bounds","CCE-I3 CCE-I4 CCE-I5",0.77,0.912
+"CCE_optimal_recent_bounds","CCE-I3 CCE-I4 CCE-I5 CCE-J1",0.2365,0.2745
+"CCE_optimal_recent_bounds","CCE-I3 CCE-I5",0.3815,0.2515
+"CCE_optimal_recent_bounds","CCE-I4 CCE-I5",0.452,0.592
+"CCE_optimal_recent_bounds","CCE-J1 CCE-J2",0.3155,0.3125
+"CCE_prank_full_bounds","CCE-A1 CCE-C1 CCE-C2 CCE-C3 CCE-E1 CCE-F1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.125,0.129
+"CCE_prank_full_bounds","CCE-A1 CCE-C3",0.456,0.4495
+"CCE_prank_full_bounds","CCE-A1 CCE-F2",0.175,0.1295
+"CCE_prank_full_bounds","CCE-C1 CCE-C2 CCE-D1 CCE-E1 CCE-F1 CCE-F2 CCE-F3 CCE-F4 CCE-F5 CCE-G1 CCE-H1 CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.129,0.133
+"CCE_prank_full_bounds","CCE-C1 CCE-D1",0.1065,0.1035
+"CCE_prank_full_bounds","CCE-C2 CCE-E1",0.1455,0.0405
+"CCE_prank_full_bounds","CCE-F1 CCE-F3",0.1005,0.084
+"CCE_prank_full_bounds","CCE-F1 CCE-F4 CCE-G1 CCE-I3 CCE-I5",0.228,0.2195
+"CCE_prank_full_bounds","CCE-F1 CCE-G1",0.248,0.188
+"CCE_prank_full_bounds","CCE-F4 CCE-G1",0.2095,0.2415
+"CCE_prank_full_bounds","CCE-F4 CCE-G1 CCE-I3 CCE-I5",0.1215,0.1915
+"CCE_prank_full_bounds","CCE-F4 CCE-I3 CCE-I5",0.237,0.26
+"CCE_prank_full_bounds","CCE-F4 CCE-I3 CCE-I5 CCE-J1",0.094,0.1025
+"CCE_prank_full_bounds","CCE-F5 CCE-H1 CCE-I1 CCE-I2 CCE-I4 CCE-J1 CCE-J2 CCE-K1",0.1145,0.147
+"CCE_prank_full_bounds","CCE-H1 CCE-I1 CCE-I2 CCE-I4 CCE-J1 CCE-J2 CCE-K1",0.09,0.127
+"CCE_prank_full_bounds","CCE-H1 CCE-J1",0.1755,0.1045
+"CCE_prank_full_bounds","CCE-I1 CCE-I4",0.1445,0.074
+"CCE_prank_full_bounds","CCE-I1 CCE-I4 CCE-J1 CCE-K1",0.145,0.109
+"CCE_prank_full_bounds","CCE-I1 CCE-I4 CCE-K1",0.105,0.098
+"CCE_prank_full_bounds","CCE-I1 CCE-J1",0.214,0.079
+"CCE_prank_full_bounds","CCE-I1 CCE-J1 CCE-K1",0.262,0.1905
+"CCE_prank_full_bounds","CCE-I1 CCE-J2 CCE-K1",0.072,0.109
+"CCE_prank_full_bounds","CCE-I1 CCE-K1",0.4915,0.561
+"CCE_prank_full_bounds","CCE-I2 CCE-I4",0.4665,0.2915
+"CCE_prank_full_bounds","CCE-I2 CCE-I4 CCE-J2",0.199,0.1605
+"CCE_prank_full_bounds","CCE-I2 CCE-J2",0.2115,0.231
+"CCE_prank_full_bounds","CCE-I3 CCE-I5",0.4685,0.6125
+"CCE_prank_full_bounds","CCE-I3 CCE-I5 CCE-J1",0.184,0.227
+"CCE_prank_full_bounds","CCE-I3 CCE-I5 CCE-J2",0.374,0.2375
+"CCE_prank_full_bounds","CCE-I4 CCE-J1",0.151,0.1835
+"CCE_prank_full_bounds","CCE-I5 CCE-J1",0.148,0.1185
+"CCE_prank_full_bounds","CCE-I5 CCE-J2",0.3205,0.1485
+"CCE_prank_full_bounds","CCE-J1 CCE-K1",0.1395,0.144
+"CCE_prank_recent_bounds","CCE-H1 CCE-I1",0.233,0.281
+"CCE_prank_recent_bounds","CCE-H1 CCE-I1 CCE-K1",0.6875,0.717
+"CCE_prank_recent_bounds","CCE-H1 CCE-K1",0.093,0.1095
+"CCE_prank_recent_bounds","CCE-I1 CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2 CCE-K1",0.1685,0.13
+"CCE_prank_recent_bounds","CCE-I1 CCE-K1",0.625,0.565
+"CCE_prank_recent_bounds","CCE-I2 CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2",0.9945,0.9945
+"CCE_prank_recent_bounds","CCE-I2 CCE-I5",0.707,0.4145
+"CCE_prank_recent_bounds","CCE-I3 CCE-I4",0.295,0.1865
+"CCE_prank_recent_bounds","CCE-I3 CCE-I4 CCE-I5",0.148,0.279
+"CCE_prank_recent_bounds","CCE-I3 CCE-I4 CCE-I5 CCE-J1 CCE-J2",0.2405,0.4955
+"CCE_prank_recent_bounds","CCE-I3 CCE-I4 CCE-J1 CCE-J2",0.6195,0.397
+"CCE_prank_recent_bounds","CCE-I3 CCE-J1 CCE-J2",0.161,0.183
+"CCE_prank_recent_bounds","CCE-I4 CCE-I5",0.2575,0.519
+"CCE_prank_recent_bounds","CCE-I4 CCE-I5 CCE-J1 CCE-J2",0.058,0.1035
+"CCE_prank_recent_bounds","CCE-I4 CCE-J1 CCE-J2",0.1995,0.1165
+"CCE_prank_recent_bounds","CCE-I4 CCE-J2",0.145,0.0675
+"CCE_prank_recent_bounds","CCE-J1 CCE-J2",0.6675,0.7345
+"HC1_agnostic_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-D1 HC1-E1 HC1-G1 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.113,0.114
+"HC1_agnostic_full_bounds","HC1-A1 HC1-C1 HC1-C2 HC1-D1 HC1-H1 HC1-K1 HC1-M1",0.1035,0.123
+"HC1_agnostic_full_bounds","HC1-A1 HC1-C1 HC1-C2 HC1-H1 HC1-K1 HC1-M1",0.257,0.218
+"HC1_agnostic_full_bounds","HC1-A1 HC1-K1",0.2055,0.164
+"HC1_agnostic_full_bounds","HC1-A2 HC1-C3 HC1-C4",0.372,0.3455
+"HC1_agnostic_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-G1 HC1-I1 HC1-K1 HC1-K2 HC1-K3",0.088,0.106
+"HC1_agnostic_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-G1 HC1-I1 HC1-K2",0.1275,0.12
+"HC1_agnostic_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-G1 HC1-I1 HC1-K2 HC1-K3",0.1765,0.1585
+"HC1_agnostic_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-K3",0.134,0.11
+"HC1_agnostic_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-L1",0.105,0.111
+"HC1_agnostic_full_bounds","HC1-A2 HC1-K3",0.148,0.101
+"HC1_agnostic_full_bounds","HC1-C1 HC1-C2",0.0515,0.1155
+"HC1_agnostic_full_bounds","HC1-C1 HC1-C2 HC1-H1 HC1-K1 HC1-M1",0.2195,0.1855
+"HC1_agnostic_full_bounds","HC1-C1 HC1-C2 HC1-H1 HC1-M1",0.249,0.2375
+"HC1_agnostic_full_bounds","HC1-C1 HC1-C2 HC1-M1",0.1065,0.1685
+"HC1_agnostic_full_bounds","HC1-C1 HC1-H1",0.305,0.216
+"HC1_agnostic_full_bounds","HC1-C1 HC1-H1 HC1-K1",0.134,0.0545
+"HC1_agnostic_full_bounds","HC1-C2 HC1-M1",0.5545,0.4515
+"HC1_agnostic_full_bounds","HC1-C3 HC1-C4",0.679,0.575
+"HC1_agnostic_full_bounds","HC1-C3 HC1-C4 HC1-L1",0.127,0.1545
+"HC1_agnostic_full_bounds","HC1-C4 HC1-L1",0.117,0.17
+"HC1_agnostic_full_bounds","HC1-E1 HC1-K3",0.112,0.097
+"HC1_agnostic_full_bounds","HC1-F1 HC1-F2",0.2705,0.3425
+"HC1_agnostic_full_bounds","HC1-F1 HC1-F2 HC1-F3",0.171,0.1815
+"HC1_agnostic_full_bounds","HC1-F1 HC1-F2 HC1-F3 HC1-J1 HC1-L1",0.2255,0.23
+"HC1_agnostic_full_bounds","HC1-F1 HC1-F3",0.151,0.1185
+"HC1_agnostic_full_bounds","HC1-F1 HC1-F3 HC1-J1 HC1-L1",0.121,0.0975
+"HC1_agnostic_full_bounds","HC1-F1 HC1-J1 HC1-L1",0.162,0.1055
+"HC1_agnostic_full_bounds","HC1-F2 HC1-F3",0.1285,0.1125
+"HC1_agnostic_full_bounds","HC1-F3 HC1-J1",0.139,0.207
+"HC1_agnostic_full_bounds","HC1-G1 HC1-I1",0.177,0.3005
+"HC1_agnostic_full_bounds","HC1-G1 HC1-I1 HC1-K2",0.8925,0.892
+"HC1_agnostic_full_bounds","HC1-G1 HC1-K2",0.452,0.3715
+"HC1_agnostic_full_bounds","HC1-H1 HC1-K1",0.195,0.117
+"HC1_agnostic_full_bounds","HC1-H1 HC1-K1 HC1-M1",0.1365,0.172
+"HC1_agnostic_full_bounds","HC1-I1 HC1-K2",0.3465,0.2965
+"HC1_agnostic_full_bounds","HC1-J1 HC1-K3",0.307,0.2655
+"HC1_agnostic_full_bounds","HC1-J1 HC1-L1",0.364,0.279
+"HC1_agnostic_full_bounds","HC1-K1 HC1-K3",0.105,0.14
+"HC1_agnostic_full_bounds","HC1-K1 HC1-M1",0.235,0.302
+"HC1_agnostic_recent_bounds","HC1-C4 HC1-K1",0.144,0.1335
+"HC1_agnostic_recent_bounds","HC1-C4 HC1-K1 HC1-L1 HC1-M1",0.2395,0.237
+"HC1_agnostic_recent_bounds","HC1-C4 HC1-K2 HC1-K3",0.356,0.3605
+"HC1_agnostic_recent_bounds","HC1-C4 HC1-K2 HC1-K3 HC1-L1",0.0935,0.108
+"HC1_agnostic_recent_bounds","HC1-C4 HC1-K3",0.1105,0.097
+"HC1_agnostic_recent_bounds","HC1-C4 HC1-L1",0.158,0.158
+"HC1_agnostic_recent_bounds","HC1-K1 HC1-L1",0.1395,0.137
+"HC1_agnostic_recent_bounds","HC1-K1 HC1-L1 HC1-M1",0.4405,0.4545
+"HC1_agnostic_recent_bounds","HC1-K1 HC1-M1",0.2625,0.2655
+"HC1_agnostic_recent_bounds","HC1-K2 HC1-K3",0.607,0.604
+"HC1_agnostic_recent_bounds","HC1-L1 HC1-M1",0.452,0.445
+"HC1_optimal_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.3515,0.343
+"HC1_optimal_full_bounds","HC1-A1 HC1-A2 HC1-C2 HC1-C3 HC1-C4 HC1-D1 HC1-E1 HC1-F1 HC1-F2 HC1-F3 HC1-G1 HC1-H1 HC1-I1 HC1-J1 HC1-K1 HC1-K2 HC1-K3 HC1-L1 HC1-M1",0.1005,0.071
+"HC1_optimal_full_bounds","HC1-A1 HC1-A2 HC1-C2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.8685,0.8985
+"HC1_optimal_full_bounds","HC1-A1 HC1-A2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.119,0.1595
+"HC1_optimal_full_bounds","HC1-A1 HC1-A2 HC1-C3 HC1-C4 HC1-I1 HC1-K1 HC1-K2 HC1-K3",0.4305,0.386
+"HC1_optimal_full_bounds","HC1-A1 HC1-C2 HC1-H1 HC1-M1",0.2185,0.226
+"HC1_optimal_full_bounds","HC1-A2 HC1-C2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.181,0.183
+"HC1_optimal_full_bounds","HC1-A2 HC1-C3",0.764,0.886
+"HC1_optimal_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.11,0.1295
+"HC1_optimal_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-I1 HC1-K1 HC1-K2 HC1-K3",0.9025,0.9065
+"HC1_optimal_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-K1",0.4145,0.3715
+"HC1_optimal_full_bounds","HC1-A2 HC1-C3 HC1-I1 HC1-K2 HC1-K3",0.1825,0.2075
+"HC1_optimal_full_bounds","HC1-C1 HC1-D1 HC1-E1 HC1-F1 HC1-F2 HC1-F3 HC1-G1 HC1-J1 HC1-L1",0.2485,0.2705
+"HC1_optimal_full_bounds","HC1-C1 HC1-E1",0.164,0.1795
+"HC1_optimal_full_bounds","HC1-C2 HC1-H1 HC1-M1",0.566,0.501
+"HC1_optimal_full_bounds","HC1-C2 HC1-M1",0.091,0.1085
+"HC1_optimal_full_bounds","HC1-C3 HC1-C4 HC1-K1",0.1945,0.0835
+"HC1_optimal_full_bounds","HC1-C4 HC1-I1 HC1-K1 HC1-K2 HC1-K3",0.2615,0.282
+"HC1_optimal_full_bounds","HC1-C4 HC1-K1",0.8995,0.8935
+"HC1_optimal_full_bounds","HC1-D1 HC1-E1 HC1-F1 HC1-F2 HC1-F3 HC1-G1 HC1-J1 HC1-L1",0.378,0.3655
+"HC1_optimal_full_bounds","HC1-D1 HC1-F1 HC1-F2 HC1-F3 HC1-G1 HC1-J1 HC1-L1",0.2795,0.244
+"HC1_optimal_full_bounds","HC1-D1 HC1-F1 HC1-F2 HC1-G1 HC1-L1",0.1115,0.0885
+"HC1_optimal_full_bounds","HC1-D1 HC1-F2",0.694,0.5965
+"HC1_optimal_full_bounds","HC1-E1 HC1-F1 HC1-F3 HC1-G1 HC1-J1 HC1-L1",0.125,0.136
+"HC1_optimal_full_bounds","HC1-E1 HC1-F3",0.137,0.0985
+"HC1_optimal_full_bounds","HC1-F1 HC1-F3 HC1-G1 HC1-J1 HC1-L1",0.2255,0.248
+"HC1_optimal_full_bounds","HC1-F1 HC1-G1",0.478,0.3965
+"HC1_optimal_full_bounds","HC1-F1 HC1-G1 HC1-L1",0.2215,0.169
+"HC1_optimal_full_bounds","HC1-F3 HC1-G1",0.089,0.1085
+"HC1_optimal_full_bounds","HC1-F3 HC1-G1 HC1-J1 HC1-L1",0.086,0.134
+"HC1_optimal_full_bounds","HC1-F3 HC1-J1",0.258,0.2985
+"HC1_optimal_full_bounds","HC1-F3 HC1-J1 HC1-L1",0.306,0.2855
+"HC1_optimal_full_bounds","HC1-F3 HC1-L1",0.2015,0.2065
+"HC1_optimal_full_bounds","HC1-G1 HC1-L1",0.238,0.2085
+"HC1_optimal_full_bounds","HC1-H1 HC1-M1",0.794,0.757
+"HC1_optimal_full_bounds","HC1-I1 HC1-K2 HC1-K3",0.938,0.897
+"HC1_optimal_full_bounds","HC1-J1 HC1-L1",0.3185,0.268
+"HC1_optimal_full_bounds","HC1-K2 HC1-K3",0.976,0.9695
+"HC1_optimal_recent_bounds","HC1-C4 HC1-K1",0.442,0.467
+"HC1_optimal_recent_bounds","HC1-C4 HC1-K1 HC1-K2 HC1-L1 HC1-M1",0.1405,0.1285
+"HC1_optimal_recent_bounds","HC1-C4 HC1-K1 HC1-L1",0.126,0.123
+"HC1_optimal_recent_bounds","HC1-C4 HC1-K1 HC1-L1 HC1-M1",0.342,0.346
+"HC1_optimal_recent_bounds","HC1-C4 HC1-K1 HC1-M1",0.6435,0.672
+"HC1_optimal_recent_bounds","HC1-C4 HC1-L1",0.101,0.0915
+"HC1_optimal_recent_bounds","HC1-C4 HC1-M1",0.218,0.2065
+"HC1_optimal_recent_bounds","HC1-K1 HC1-M1",0.1935,0.191
+"HC1_optimal_recent_bounds","HC1-K2 HC1-K3",0.437,0.4435
+"HC1_optimal_recent_bounds","HC1-K2 HC1-K3 HC1-L1",0.4115,0.414
+"HC1_optimal_recent_bounds","HC1-K2 HC1-L1",0.3325,0.3375
+"HC1_optimal_recent_bounds","HC1-K3 HC1-L1",0.107,0.1015
+"HC1_prank_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-E1 HC1-F1 HC1-F2 HC1-F3 HC1-H1 HC1-I1 HC1-J1 HC1-K1 HC1-K2 HC1-K3 HC1-L1 HC1-M1",0.23,0.2555
+"HC1_prank_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-E1 HC1-F2 HC1-F3 HC1-H1 HC1-I1 HC1-J1 HC1-K1 HC1-K2 HC1-K3 HC1-L1 HC1-M1",0.1345,0.136
+"HC1_prank_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-E1 HC1-F2 HC1-F3 HC1-H1 HC1-I1 HC1-J1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.5275,0.566
+"HC1_prank_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-F3 HC1-H1 HC1-I1 HC1-J1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.991,0.988
+"HC1_prank_full_bounds","HC1-A1 HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.133,0.154
+"HC1_prank_full_bounds","HC1-A1 HC1-F3 HC1-J1",0.2055,0.128
+"HC1_prank_full_bounds","HC1-A1 HC1-K1 HC1-M1",0.1005,0.136
+"HC1_prank_full_bounds","HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-F3 HC1-H1 HC1-I1 HC1-J1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.1,0.114
+"HC1_prank_full_bounds","HC1-A2 HC1-C1 HC1-C2 HC1-C3 HC1-C4 HC1-H1 HC1-I1 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.118,0.093
+"HC1_prank_full_bounds","HC1-A2 HC1-C3",0.167,0.258
+"HC1_prank_full_bounds","HC1-A2 HC1-C3 HC1-C4",0.23,0.2525
+"HC1_prank_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-I1 HC1-K1 HC1-K2 HC1-K3",0.379,0.358
+"HC1_prank_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-I1 HC1-K2 HC1-K3",0.5365,0.5415
+"HC1_prank_full_bounds","HC1-A2 HC1-C3 HC1-C4 HC1-K1",0.124,0.1345
+"HC1_prank_full_bounds","HC1-A2 HC1-C3 HC1-I1 HC1-K2 HC1-K3",0.1055,0.1305
+"HC1_prank_full_bounds","HC1-A2 HC1-I1 HC1-K2 HC1-K3",0.1345,0.106
+"HC1_prank_full_bounds","HC1-A2 HC1-K3",0.132,0.068
+"HC1_prank_full_bounds","HC1-C1 HC1-C2",0.0665,0.1015
+"HC1_prank_full_bounds","HC1-C1 HC1-H1",0.19,0.1515
+"HC1_prank_full_bounds","HC1-C2 HC1-M1",0.3205,0.2625
+"HC1_prank_full_bounds","HC1-C3 HC1-C4",0.358,0.2935
+"HC1_prank_full_bounds","HC1-C3 HC1-C4 HC1-K1",0.142,0.119
+"HC1_prank_full_bounds","HC1-C4 HC1-K1",0.2305,0.226
+"HC1_prank_full_bounds","HC1-D1 HC1-E1 HC1-F1 HC1-F2 HC1-G1 HC1-L1",0.11,0.1115
+"HC1_prank_full_bounds","HC1-D1 HC1-F1 HC1-G1",0.194,0.1875
+"HC1_prank_full_bounds","HC1-D1 HC1-F1 HC1-G1 HC1-L1",0.3875,0.37
+"HC1_prank_full_bounds","HC1-D1 HC1-G1",0.6765,0.7045
+"HC1_prank_full_bounds","HC1-E1 HC1-F2",0.7195,0.746
+"HC1_prank_full_bounds","HC1-F1 HC1-G1",0.224,0.1815
+"HC1_prank_full_bounds","HC1-F1 HC1-G1 HC1-L1",0.154,0.129
+"HC1_prank_full_bounds","HC1-F1 HC1-L1",0.438,0.447
+"HC1_prank_full_bounds","HC1-F3 HC1-J1",0.7465,0.769
+"HC1_prank_full_bounds","HC1-H1 HC1-K1 HC1-M1",0.138,0.1705
+"HC1_prank_full_bounds","HC1-H1 HC1-M1",0.189,0.143
+"HC1_prank_full_bounds","HC1-I1 HC1-K2",0.299,0.2265
+"HC1_prank_full_bounds","HC1-I1 HC1-K2 HC1-K3",0.703,0.7655
+"HC1_prank_full_bounds","HC1-K1 HC1-M1",0.33,0.413
+"HC1_prank_full_bounds","HC1-K2 HC1-K3",0.6895,0.76
+"HC1_prank_recent_bounds","HC1-C4 HC1-K1 HC1-K2 HC1-K3 HC1-M1",0.254,0.2595
+"HC1_prank_recent_bounds","HC1-C4 HC1-K2",0.148,0.138
+"HC1_prank_recent_bounds","HC1-C4 HC1-K2 HC1-K3",0.486,0.4985
+"HC1_prank_recent_bounds","HC1-C4 HC1-K2 HC1-K3 HC1-L1",0.3165,0.2935
+"HC1_prank_recent_bounds","HC1-C4 HC1-K3",0.4605,0.4625
+"HC1_prank_recent_bounds","HC1-C4 HC1-K3 HC1-L1",0.1175,0.108
+"HC1_prank_recent_bounds","HC1-K1 HC1-K2 HC1-M1",0.108,0.1055
+"HC1_prank_recent_bounds","HC1-K1 HC1-L1 HC1-M1",0.2175,0.2355
+"HC1_prank_recent_bounds","HC1-K1 HC1-M1",0.974,0.9735
+"HC1_prank_recent_bounds","HC1-K2 HC1-K3",0.211,0.234
+"SUR_agnostic_full_bounds","SUR-A1 SUR-A3",0.076,0.1395
+"SUR_agnostic_full_bounds","SUR-A1 SUR-B1",0.199,0.0955
+"SUR_agnostic_full_bounds","SUR-A2 SUR-E2 SUR-E4 SUR-E5 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.12,0.0665
+"SUR_agnostic_full_bounds","SUR-A3 SUR-B1",0.295,0.1065
+"SUR_agnostic_full_bounds","SUR-A5 SUR-B1",0.3235,0.139
+"SUR_agnostic_full_bounds","SUR-B1 SUR-D2",0.1515,0.043
+"SUR_agnostic_full_bounds","SUR-B3 SUR-E1 SUR-E3",0.17,0.134
+"SUR_agnostic_full_bounds","SUR-B3 SUR-E1 SUR-E3 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.1245,0.0845
+"SUR_agnostic_full_bounds","SUR-B3 SUR-E3",0.1725,0.2655
+"SUR_agnostic_full_bounds","SUR-D1 SUR-D2",0.3915,0.4375
+"SUR_agnostic_full_bounds","SUR-E1 SUR-E3",0.34,0.2045
+"SUR_agnostic_full_bounds","SUR-E1 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.167,0.106
+"SUR_agnostic_full_bounds","SUR-E2 SUR-E4 SUR-E5 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1725,0.107
+"SUR_agnostic_full_bounds","SUR-E4 SUR-E5 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.2135,0.131
+"SUR_agnostic_full_bounds","SUR-E4 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.217,0.134
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2",0.1,0.138
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1985,0.129
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.17,0.088
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.111,0.145
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.321,0.1195
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-J1 SUR-J2 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.221,0.151
+"SUR_agnostic_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.2075,0.4335
+"SUR_agnostic_full_bounds","SUR-F1 SUR-J2",0.603,0.3435
+"SUR_agnostic_full_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-J1 SUR-J3 SUR-J4 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1655,0.0575
+"SUR_agnostic_full_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-J1 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.166,0.086
+"SUR_agnostic_full_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.33,0.417
+"SUR_agnostic_full_bounds","SUR-F2 SUR-J1",0.432,0.111
+"SUR_agnostic_full_bounds","SUR-F2 SUR-J1 SUR-J3 SUR-J4",0.214,0.049
+"SUR_agnostic_full_bounds","SUR-F3 SUR-G1 SUR-J3 SUR-J4 SUR-J6 SUR-J7",0.088,0.1265
+"SUR_agnostic_full_bounds","SUR-F3 SUR-G1 SUR-J6 SUR-J7",0.1775,0.1595
+"SUR_agnostic_full_bounds","SUR-F3 SUR-J3 SUR-J4 SUR-J6 SUR-J7",0.2745,0.329
+"SUR_agnostic_full_bounds","SUR-F3 SUR-J3 SUR-J6 SUR-J7",0.0895,0.1105
+"SUR_agnostic_full_bounds","SUR-F3 SUR-J6 SUR-J7",0.6925,0.6525
+"SUR_agnostic_full_bounds","SUR-F4 SUR-F5",0.0995,0.1525
+"SUR_agnostic_full_bounds","SUR-F4 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.801,0.822
+"SUR_agnostic_full_bounds","SUR-F4 SUR-K1",0.156,0.0825
+"SUR_agnostic_full_bounds","SUR-F4 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.22,0.1825
+"SUR_agnostic_full_bounds","SUR-F4 SUR-K1 SUR-K3",0.107,0.0535
+"SUR_agnostic_full_bounds","SUR-F4 SUR-K3",0.2195,0.1535
+"SUR_agnostic_full_bounds","SUR-F5 SUR-K1",0.2025,0.0745
+"SUR_agnostic_full_bounds","SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.2395,0.199
+"SUR_agnostic_full_bounds","SUR-F5 SUR-K1 SUR-K2 SUR-K6",0.1035,0.0535
+"SUR_agnostic_full_bounds","SUR-F5 SUR-K1 SUR-K3",0.1165,0.0475
+"SUR_agnostic_full_bounds","SUR-F5 SUR-K3",0.1095,0.1335
+"SUR_agnostic_full_bounds","SUR-G1 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.1125,0.0555
+"SUR_agnostic_full_bounds","SUR-G1 SUR-H1 SUR-K4",0.126,0.0805
+"SUR_agnostic_full_bounds","SUR-G1 SUR-K4",0.3125,0.2355
+"SUR_agnostic_full_bounds","SUR-H1 SUR-H2",0.126,0.146
+"SUR_agnostic_full_bounds","SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.082,0.1395
+"SUR_agnostic_full_bounds","SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J1 SUR-J2 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.035,0.11
+"SUR_agnostic_full_bounds","SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.2955,0.177
+"SUR_agnostic_full_bounds","SUR-H1 SUR-I1",0.289,0.3185
+"SUR_agnostic_full_bounds","SUR-H1 SUR-K4",0.1225,0.0585
+"SUR_agnostic_full_bounds","SUR-H2 SUR-H3 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.1175,0.082
+"SUR_agnostic_full_bounds","SUR-H2 SUR-H3 SUR-J5 SUR-K5 SUR-L1",0.1265,0.0505
+"SUR_agnostic_full_bounds","SUR-H3 SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.1875,0.1705
+"SUR_agnostic_full_bounds","SUR-H3 SUR-J5 SUR-K5",0.1005,0.1015
+"SUR_agnostic_full_bounds","SUR-H3 SUR-J5 SUR-K5 SUR-L1",0.255,0.159
+"SUR_agnostic_full_bounds","SUR-H3 SUR-K4",0.187,0.1525
+"SUR_agnostic_full_bounds","SUR-J1 SUR-J3 SUR-J4",0.187,0.182
+"SUR_agnostic_full_bounds","SUR-J1 SUR-L1",0.1275,0.087
+"SUR_agnostic_full_bounds","SUR-J3 SUR-J4",0.886,0.7475
+"SUR_agnostic_full_bounds","SUR-J3 SUR-J4 SUR-J6 SUR-J7",0.159,0.1665
+"SUR_agnostic_full_bounds","SUR-J3 SUR-J6 SUR-J7",0.1355,0.126
+"SUR_agnostic_full_bounds","SUR-J5 SUR-K4 SUR-K5",0.07,0.1205
+"SUR_agnostic_full_bounds","SUR-J5 SUR-K4 SUR-K5 SUR-L1",0.1235,0.142
+"SUR_agnostic_full_bounds","SUR-J5 SUR-K5",0.571,0.5905
+"SUR_agnostic_full_bounds","SUR-J5 SUR-K5 SUR-L1",0.4405,0.3525
+"SUR_agnostic_full_bounds","SUR-J5 SUR-L1",0.173,0.133
+"SUR_agnostic_full_bounds","SUR-J6 SUR-J7",0.9255,0.9015
+"SUR_agnostic_full_bounds","SUR-K1 SUR-K2",0.131,0.0305
+"SUR_agnostic_full_bounds","SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.3105,0.2855
+"SUR_agnostic_full_bounds","SUR-K1 SUR-K2 SUR-K6",0.695,0.216
+"SUR_agnostic_full_bounds","SUR-K1 SUR-K3",0.24,0.1415
+"SUR_agnostic_full_bounds","SUR-K1 SUR-K3 SUR-K6",0.0285,0.119
+"SUR_agnostic_full_bounds","SUR-K1 SUR-K6",0.4295,0.4005
+"SUR_agnostic_full_bounds","SUR-K2 SUR-K3",0.161,0.136
+"SUR_agnostic_full_bounds","SUR-K2 SUR-K3 SUR-K6",0.046,0.139
+"SUR_agnostic_full_bounds","SUR-K2 SUR-K6",0.518,0.4575
+"SUR_agnostic_full_bounds","SUR-K5 SUR-L1",0.105,0.091
+"SUR_agnostic_recent_bounds","SUR-F1 SUR-F2 SUR-F3 SUR-F5 SUR-G1 SUR-I1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K4 SUR-K5 SUR-K6",0.1975,0.1355
+"SUR_agnostic_recent_bounds","SUR-F1 SUR-F2 SUR-F3 SUR-G1 SUR-I1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K4 SUR-K5 SUR-K6",0.2125,0.201
+"SUR_agnostic_recent_bounds","SUR-F1 SUR-I1 SUR-J5 SUR-K4 SUR-K5",0.23,0.209
+"SUR_agnostic_recent_bounds","SUR-F1 SUR-J5",0.1535,0.1165
+"SUR_agnostic_recent_bounds","SUR-F1 SUR-J5 SUR-K4 SUR-K5",0.2075,0.2135
+"SUR_agnostic_recent_bounds","SUR-F1 SUR-K4 SUR-K5",0.1325,0.073
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-F3 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.15,0.0505
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1125,0.0685
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-F3 SUR-G1 SUR-J2",0.12,0.021
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-F3 SUR-J2",0.114,0.0225
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-G1",0.1185,0.027
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-G1 SUR-J2",0.132,0.0205
+"SUR_agnostic_recent_bounds","SUR-F2 SUR-J2",0.272,0.062
+"SUR_agnostic_recent_bounds","SUR-F3 SUR-G1 SUR-J2 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.016,0.124
+"SUR_agnostic_recent_bounds","SUR-F3 SUR-J2",0.1085,0.117
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3",0.1415,0.138
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-L1",0.3215,0.342
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-H1",0.3145,0.091
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-H1 SUR-H2 SUR-H3",0.274,0.163
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-H1 SUR-H2 SUR-H3 SUR-L1",0.347,0.2605
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-H1 SUR-H3",0.2835,0.128
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-H3",0.4295,0.3015
+"SUR_agnostic_recent_bounds","SUR-F4 SUR-L1",0.1135,0.121
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-H1",0.2855,0.0965
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-H1 SUR-H2 SUR-H3",0.1155,0.115
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-L1",0.1565,0.1905
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-H1 SUR-H3",0.1245,0.091
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-H3",0.069,0.2315
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-J1 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1195,0.04
+"SUR_agnostic_recent_bounds","SUR-F5 SUR-L1",0.117,0.118
+"SUR_agnostic_recent_bounds","SUR-G1 SUR-J2",0.1405,0.1005
+"SUR_agnostic_recent_bounds","SUR-H1 SUR-H2",0.164,0.142
+"SUR_agnostic_recent_bounds","SUR-H1 SUR-H2 SUR-H3",0.071,0.1015
+"SUR_agnostic_recent_bounds","SUR-H1 SUR-H3",0.129,0.14
+"SUR_agnostic_recent_bounds","SUR-I1 SUR-J5 SUR-K4 SUR-K5",0.2815,0.249
+"SUR_agnostic_recent_bounds","SUR-J1 SUR-J3 SUR-J4",0.065,0.242
+"SUR_agnostic_recent_bounds","SUR-J1 SUR-J3 SUR-J4 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.2,0.0715
+"SUR_agnostic_recent_bounds","SUR-J1 SUR-J6 SUR-J7",0.1595,0.038
+"SUR_agnostic_recent_bounds","SUR-J1 SUR-K3",0.126,0.0415
+"SUR_agnostic_recent_bounds","SUR-J2 SUR-J6 SUR-J7",0.1295,0.062
+"SUR_agnostic_recent_bounds","SUR-J2 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.019,0.1585
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-J4",0.4125,0.671
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-J4 SUR-K1",0.108,0.0175
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-J4 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1065,0.026
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-J4 SUR-K1 SUR-K2 SUR-K6",0.2135,0.0095
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-J4 SUR-K2",0.104,0.018
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-J4 SUR-K3",0.0485,0.1175
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-K1",0.2145,0.006
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-K1 SUR-K2 SUR-K6",0.175,0.0015
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-K2",0.199,0.0035
+"SUR_agnostic_recent_bounds","SUR-J3 SUR-K6",0.131,0.0705
+"SUR_agnostic_recent_bounds","SUR-J5 SUR-K4 SUR-K5",0.42,0.506
+"SUR_agnostic_recent_bounds","SUR-J5 SUR-K5",0.149,0.217
+"SUR_agnostic_recent_bounds","SUR-J6 SUR-J7",0.7015,0.3285
+"SUR_agnostic_recent_bounds","SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.0365,0.1405
+"SUR_agnostic_recent_bounds","SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K6",0.0885,0.1195
+"SUR_agnostic_recent_bounds","SUR-J6 SUR-J7 SUR-K1 SUR-K6",0.058,0.156
+"SUR_agnostic_recent_bounds","SUR-J6 SUR-J7 SUR-K2 SUR-K6",0.0525,0.1495
+"SUR_agnostic_recent_bounds","SUR-J6 SUR-J7 SUR-K6",0.0495,0.1545
+"SUR_agnostic_recent_bounds","SUR-J7 SUR-K1 SUR-K6",0.021,0.1105
+"SUR_agnostic_recent_bounds","SUR-J7 SUR-K2 SUR-K6",0.0275,0.1205
+"SUR_agnostic_recent_bounds","SUR-J7 SUR-K6",0.0635,0.3525
+"SUR_agnostic_recent_bounds","SUR-K1 SUR-K2 SUR-K6",0.1365,0.029
+"SUR_agnostic_recent_bounds","SUR-K1 SUR-K3",0.1,0.0655
+"SUR_agnostic_recent_bounds","SUR-K1 SUR-K6",0.292,0.1795
+"SUR_agnostic_recent_bounds","SUR-K2 SUR-K3",0.1055,0.0545
+"SUR_agnostic_recent_bounds","SUR-K2 SUR-K6",0.312,0.1655
+"SUR_agnostic_recent_bounds","SUR-K4 SUR-K5",0.706,0.6095
+"SUR_optimal_full_bounds","SUR-A1 SUR-A3 SUR-A4 SUR-B1 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.961,0.9695
+"SUR_optimal_full_bounds","SUR-A1 SUR-A3 SUR-A4 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.3835,0.3685
+"SUR_optimal_full_bounds","SUR-A1 SUR-A3 SUR-A4 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.2845,0.223
+"SUR_optimal_full_bounds","SUR-A1 SUR-A4",0.141,0.079
+"SUR_optimal_full_bounds","SUR-A1 SUR-A4 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.301,0.257
+"SUR_optimal_full_bounds","SUR-A1 SUR-A4 SUR-E4 SUR-E5",0.101,0.077
+"SUR_optimal_full_bounds","SUR-A1 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.2585,0.2105
+"SUR_optimal_full_bounds","SUR-A1 SUR-E4 SUR-E5",0.19,0.201
+"SUR_optimal_full_bounds","SUR-A2 SUR-A5",0.736,0.714
+"SUR_optimal_full_bounds","SUR-A2 SUR-A5 SUR-D1 SUR-D2 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.9695,0.9755
+"SUR_optimal_full_bounds","SUR-A2 SUR-D1 SUR-D2 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.124,0.125
+"SUR_optimal_full_bounds","SUR-A3 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.2185,0.208
+"SUR_optimal_full_bounds","SUR-A3 SUR-E4 SUR-E5",0.173,0.1655
+"SUR_optimal_full_bounds","SUR-A4 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.247,0.2955
+"SUR_optimal_full_bounds","SUR-A4 SUR-E4 SUR-E5",0.0915,0.105
+"SUR_optimal_full_bounds","SUR-A5 SUR-D1 SUR-D2 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.1005,0.1025
+"SUR_optimal_full_bounds","SUR-B1 SUR-E4 SUR-E5",0.3045,0.2595
+"SUR_optimal_full_bounds","SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.765,0.8
+"SUR_optimal_full_bounds","SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-F3 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.092,0.123
+"SUR_optimal_full_bounds","SUR-B3 SUR-E1 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.129,0.13
+"SUR_optimal_full_bounds","SUR-B3 SUR-E2 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1035,0.099
+"SUR_optimal_full_bounds","SUR-B3 SUR-E3",0.325,0.3395
+"SUR_optimal_full_bounds","SUR-B3 SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.303,0.2845
+"SUR_optimal_full_bounds","SUR-B3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.228,0.2255
+"SUR_optimal_full_bounds","SUR-D1 SUR-D2 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.8135,0.7985
+"SUR_optimal_full_bounds","SUR-D1 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.7215,0.751
+"SUR_optimal_full_bounds","SUR-D2 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.2205,0.1965
+"SUR_optimal_full_bounds","SUR-E1 SUR-E2",0.2265,0.212
+"SUR_optimal_full_bounds","SUR-E1 SUR-E2 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.217,0.2155
+"SUR_optimal_full_bounds","SUR-E1 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.312,0.2775
+"SUR_optimal_full_bounds","SUR-E2 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.0915,0.1245
+"SUR_optimal_full_bounds","SUR-E3 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1765,0.173
+"SUR_optimal_full_bounds","SUR-E4 SUR-E5",0.8885,0.8665
+"SUR_optimal_full_bounds","SUR-E4 SUR-E5 SUR-G1",0.1095,0.138
+"SUR_optimal_full_bounds","SUR-E4 SUR-G1",0.102,0.1265
+"SUR_optimal_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.981,0.99
+"SUR_optimal_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.325,0.302
+"SUR_optimal_full_bounds","SUR-F1 SUR-I1",0.131,0.109
+"SUR_optimal_full_bounds","SUR-F1 SUR-I1 SUR-L1",0.0915,0.102
+"SUR_optimal_full_bounds","SUR-F1 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.136,0.1895
+"SUR_optimal_full_bounds","SUR-F1 SUR-K1 SUR-K3 SUR-K6",0.111,0.0945
+"SUR_optimal_full_bounds","SUR-F1 SUR-L1",0.14,0.152
+"SUR_optimal_full_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.106,0.11
+"SUR_optimal_full_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.1355,0.1
+"SUR_optimal_full_bounds","SUR-F2 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.235,0.196
+"SUR_optimal_full_bounds","SUR-F2 SUR-K2",0.253,0.107
+"SUR_optimal_full_bounds","SUR-F2 SUR-L1",0.1825,0.0935
+"SUR_optimal_full_bounds","SUR-F3 SUR-G1",0.1635,0.139
+"SUR_optimal_full_bounds","SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.833,0.83
+"SUR_optimal_full_bounds","SUR-F3 SUR-G1 SUR-J2 SUR-J6 SUR-J7",0.2485,0.1265
+"SUR_optimal_full_bounds","SUR-F3 SUR-G1 SUR-J6 SUR-J7",0.353,0.365
+"SUR_optimal_full_bounds","SUR-F3 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1095,0.15
+"SUR_optimal_full_bounds","SUR-F3 SUR-J6 SUR-J7",0.3735,0.3455
+"SUR_optimal_full_bounds","SUR-F3 SUR-J7",0.0295,0.111
+"SUR_optimal_full_bounds","SUR-F4 SUR-F5",0.063,0.135
+"SUR_optimal_full_bounds","SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3",0.3,0.2365
+"SUR_optimal_full_bounds","SUR-F4 SUR-F5 SUR-H1 SUR-H3",0.162,0.098
+"SUR_optimal_full_bounds","SUR-F4 SUR-F5 SUR-H3",0.133,0.315
+"SUR_optimal_full_bounds","SUR-F4 SUR-H1",0.1725,0.0975
+"SUR_optimal_full_bounds","SUR-F4 SUR-H3",0.4785,0.3755
+"SUR_optimal_full_bounds","SUR-F5 SUR-H1",0.408,0.093
+"SUR_optimal_full_bounds","SUR-F5 SUR-H1 SUR-H2",0.125,0.05
+"SUR_optimal_full_bounds","SUR-F5 SUR-H3",0.166,0.321
+"SUR_optimal_full_bounds","SUR-G1 SUR-J6 SUR-J7",0.141,0.1345
+"SUR_optimal_full_bounds","SUR-H1 SUR-H2",0.335,0.468
+"SUR_optimal_full_bounds","SUR-I1 SUR-L1",0.2295,0.269
+"SUR_optimal_full_bounds","SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-K4 SUR-K5",0.3485,0.3295
+"SUR_optimal_full_bounds","SUR-J1 SUR-J2 SUR-J5 SUR-K4 SUR-K5",0.176,0.164
+"SUR_optimal_full_bounds","SUR-J1 SUR-J3 SUR-J4 SUR-J5 SUR-K4 SUR-K5",0.295,0.1585
+"SUR_optimal_full_bounds","SUR-J1 SUR-J5",0.4885,0.208
+"SUR_optimal_full_bounds","SUR-J1 SUR-J5 SUR-K4 SUR-K5",0.5205,0.422
+"SUR_optimal_full_bounds","SUR-J1 SUR-K4 SUR-K5",0.111,0.047
+"SUR_optimal_full_bounds","SUR-J2 SUR-J3 SUR-J4",0.1325,0.133
+"SUR_optimal_full_bounds","SUR-J2 SUR-J5 SUR-K4 SUR-K5",0.0705,0.123
+"SUR_optimal_full_bounds","SUR-J2 SUR-J6 SUR-J7",0.198,0.1195
+"SUR_optimal_full_bounds","SUR-J2 SUR-K4 SUR-K5",0.1125,0.0615
+"SUR_optimal_full_bounds","SUR-J3 SUR-J4",0.9035,0.7095
+"SUR_optimal_full_bounds","SUR-J3 SUR-J6 SUR-J7",0.1305,0.0645
+"SUR_optimal_full_bounds","SUR-J5 SUR-K4 SUR-K5",0.415,0.615
+"SUR_optimal_full_bounds","SUR-J6 SUR-J7",0.854,0.7225
+"SUR_optimal_full_bounds","SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.542,0.6695
+"SUR_optimal_full_bounds","SUR-K1 SUR-K3",0.2475,0.062
+"SUR_optimal_full_bounds","SUR-K1 SUR-K3 SUR-K6",0.9575,0.949
+"SUR_optimal_full_bounds","SUR-K1 SUR-K6",0.977,0.848
+"SUR_optimal_full_bounds","SUR-K4 SUR-K5",0.9775,0.938
+"SUR_optimal_recent_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.9075,0.9525
+"SUR_optimal_recent_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.223,0.183
+"SUR_optimal_recent_bounds","SUR-F1 SUR-I1",0.3405,0.3285
+"SUR_optimal_recent_bounds","SUR-F1 SUR-I1 SUR-L1",0.274,0.3865
+"SUR_optimal_recent_bounds","SUR-F1 SUR-L1",0.271,0.313
+"SUR_optimal_recent_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.377,0.434
+"SUR_optimal_recent_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.2485,0.1655
+"SUR_optimal_recent_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.0895,0.198
+"SUR_optimal_recent_bounds","SUR-F2 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.295,0.269
+"SUR_optimal_recent_bounds","SUR-F2 SUR-K2",0.239,0.0885
+"SUR_optimal_recent_bounds","SUR-F2 SUR-L1",0.2265,0.0955
+"SUR_optimal_recent_bounds","SUR-F3 SUR-G1",0.2275,0.259
+"SUR_optimal_recent_bounds","SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.9985,1
+"SUR_optimal_recent_bounds","SUR-F3 SUR-G1 SUR-J2 SUR-J6 SUR-J7",0.119,0.0625
+"SUR_optimal_recent_bounds","SUR-F3 SUR-G1 SUR-J6 SUR-J7",0.264,0.273
+"SUR_optimal_recent_bounds","SUR-F3 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.0545,0.1045
+"SUR_optimal_recent_bounds","SUR-F3 SUR-J6 SUR-J7",0.2735,0.26
+"SUR_optimal_recent_bounds","SUR-F4 SUR-F5",0.0555,0.1425
+"SUR_optimal_recent_bounds","SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3",0.276,0.2415
+"SUR_optimal_recent_bounds","SUR-F4 SUR-F5 SUR-H1 SUR-H3",0.1145,0.0575
+"SUR_optimal_recent_bounds","SUR-F4 SUR-F5 SUR-H3",0.2095,0.5155
+"SUR_optimal_recent_bounds","SUR-F4 SUR-F5 SUR-H3 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.027,0.1205
+"SUR_optimal_recent_bounds","SUR-F4 SUR-H1",0.1505,0.069
+"SUR_optimal_recent_bounds","SUR-F4 SUR-H3",0.52,0.406
+"SUR_optimal_recent_bounds","SUR-F5 SUR-H1",0.425,0.071
+"SUR_optimal_recent_bounds","SUR-F5 SUR-H1 SUR-H2",0.185,0.0515
+"SUR_optimal_recent_bounds","SUR-F5 SUR-H3",0.191,0.3515
+"SUR_optimal_recent_bounds","SUR-G1 SUR-J6 SUR-J7",0.1235,0.1165
+"SUR_optimal_recent_bounds","SUR-H1 SUR-H2",0.4425,0.642
+"SUR_optimal_recent_bounds","SUR-I1 SUR-L1",0.1015,0.129
+"SUR_optimal_recent_bounds","SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1465,0.272
+"SUR_optimal_recent_bounds","SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-K4 SUR-K5",0.331,0.316
+"SUR_optimal_recent_bounds","SUR-J1 SUR-J2 SUR-J5 SUR-K4 SUR-K5",0.1315,0.1245
+"SUR_optimal_recent_bounds","SUR-J1 SUR-J3 SUR-J4 SUR-J5 SUR-K4 SUR-K5",0.283,0.2045
+"SUR_optimal_recent_bounds","SUR-J1 SUR-J5",0.5315,0.234
+"SUR_optimal_recent_bounds","SUR-J1 SUR-J5 SUR-K4 SUR-K5",0.5305,0.454
+"SUR_optimal_recent_bounds","SUR-J2 SUR-J3 SUR-J4",0.1355,0.1345
+"SUR_optimal_recent_bounds","SUR-J2 SUR-J5 SUR-K4 SUR-K5",0.0845,0.114
+"SUR_optimal_recent_bounds","SUR-J2 SUR-J6 SUR-J7",0.204,0.1365
+"SUR_optimal_recent_bounds","SUR-J2 SUR-K4 SUR-K5",0.113,0.069
+"SUR_optimal_recent_bounds","SUR-J3 SUR-J4",0.879,0.7115
+"SUR_optimal_recent_bounds","SUR-J3 SUR-J6 SUR-J7",0.1755,0.0845
+"SUR_optimal_recent_bounds","SUR-J5 SUR-K4 SUR-K5",0.397,0.641
+"SUR_optimal_recent_bounds","SUR-J6 SUR-J7",0.8425,0.8055
+"SUR_optimal_recent_bounds","SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.5785,0.785
+"SUR_optimal_recent_bounds","SUR-K1 SUR-K3",0.2035,0.027
+"SUR_optimal_recent_bounds","SUR-K1 SUR-K3 SUR-K6",0.964,0.97
+"SUR_optimal_recent_bounds","SUR-K1 SUR-K6",0.9865,0.9145
+"SUR_optimal_recent_bounds","SUR-K4 SUR-K5",0.977,0.9345
+"SUR_prank_full_bounds","SUR-A1 SUR-A3",0.108,0.18
+"SUR_prank_full_bounds","SUR-A1 SUR-A3 SUR-A4 SUR-B1 SUR-B3 SUR-D1 SUR-D2 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K4 SUR-K5 SUR-K6 SUR-L1",0.3945,0.351
+"SUR_prank_full_bounds","SUR-A1 SUR-A3 SUR-A4 SUR-B1 SUR-B3 SUR-D1 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K4 SUR-K5 SUR-K6 SUR-L1",0.123,0.111
+"SUR_prank_full_bounds","SUR-A1 SUR-A3 SUR-A4 SUR-B1 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.2025,0.159
+"SUR_prank_full_bounds","SUR-A1 SUR-A3 SUR-B1",0.132,0.077
+"SUR_prank_full_bounds","SUR-A1 SUR-A4 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.0815,0.1085
+"SUR_prank_full_bounds","SUR-A1 SUR-B1",0.2375,0.1235
+"SUR_prank_full_bounds","SUR-A2 SUR-A5",0.631,0.7525
+"SUR_prank_full_bounds","SUR-A2 SUR-A5 SUR-B1",0.25,0.145
+"SUR_prank_full_bounds","SUR-A3 SUR-B1",0.3595,0.1155
+"SUR_prank_full_bounds","SUR-A4 SUR-B3 SUR-D1 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K4 SUR-K5 SUR-K6 SUR-L1",0.0885,0.116
+"SUR_prank_full_bounds","SUR-A4 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.4295,0.455
+"SUR_prank_full_bounds","SUR-A5 SUR-B1",0.249,0.1085
+"SUR_prank_full_bounds","SUR-B1 SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1035,0.106
+"SUR_prank_full_bounds","SUR-B1 SUR-D2",0.2715,0.101
+"SUR_prank_full_bounds","SUR-B3 SUR-E1 SUR-E2 SUR-E3 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.932,0.95
+"SUR_prank_full_bounds","SUR-B3 SUR-E1 SUR-E2 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1275,0.1265
+"SUR_prank_full_bounds","SUR-B3 SUR-E3",0.78,0.789
+"SUR_prank_full_bounds","SUR-D1 SUR-D2 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.1555,0.2
+"SUR_prank_full_bounds","SUR-D1 SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.71,0.7345
+"SUR_prank_full_bounds","SUR-E1 SUR-E2 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.904,0.9005
+"SUR_prank_full_bounds","SUR-E2 SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.994,0.993
+"SUR_prank_full_bounds","SUR-E4 SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.9935,0.992
+"SUR_prank_full_bounds","SUR-E4 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.519,0.494
+"SUR_prank_full_bounds","SUR-E5 SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.3275,0.352
+"SUR_prank_full_bounds","SUR-F1 SUR-F2",0.403,0.4305
+"SUR_prank_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K1 SUR-K2 SUR-K3 SUR-K6 SUR-L1",0.824,0.867
+"SUR_prank_full_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",1,1
+"SUR_prank_full_bounds","SUR-F1 SUR-F2 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.271,0.262
+"SUR_prank_full_bounds","SUR-F1 SUR-F2 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.2015,0.1895
+"SUR_prank_full_bounds","SUR-F2 SUR-F4 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1725,0.167
+"SUR_prank_full_bounds","SUR-F2 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.163,0.1455
+"SUR_prank_full_bounds","SUR-F3 SUR-G1",0.1165,0.132
+"SUR_prank_full_bounds","SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.843,0.8535
+"SUR_prank_full_bounds","SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7",0.1,0.0955
+"SUR_prank_full_bounds","SUR-F3 SUR-G1 SUR-J5 SUR-K4 SUR-K5",0.1535,0.103
+"SUR_prank_full_bounds","SUR-F3 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K4 SUR-K5",0.1925,0.1985
+"SUR_prank_full_bounds","SUR-F3 SUR-J5 SUR-J6 SUR-K4 SUR-K5",0.1195,0.1315
+"SUR_prank_full_bounds","SUR-F3 SUR-J5 SUR-K4 SUR-K5",0.3505,0.242
+"SUR_prank_full_bounds","SUR-F3 SUR-J6",0.138,0.176
+"SUR_prank_full_bounds","SUR-F4 SUR-F5",0.5185,0.5075
+"SUR_prank_full_bounds","SUR-F4 SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.276,0.3055
+"SUR_prank_full_bounds","SUR-F5 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1855,0.1895
+"SUR_prank_full_bounds","SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-L1",0.822,0.8265
+"SUR_prank_full_bounds","SUR-H1 SUR-H2 SUR-I1 SUR-L1",0.187,0.234
+"SUR_prank_full_bounds","SUR-H1 SUR-H2 SUR-L1",0.092,0.128
+"SUR_prank_full_bounds","SUR-H1 SUR-H3",0.7595,0.6895
+"SUR_prank_full_bounds","SUR-H2 SUR-I1 SUR-L1",0.795,0.748
+"SUR_prank_full_bounds","SUR-H2 SUR-L1",0.962,0.9585
+"SUR_prank_full_bounds","SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J6 SUR-J7",0.404,0.291
+"SUR_prank_full_bounds","SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J7",0.156,0.1815
+"SUR_prank_full_bounds","SUR-J1 SUR-J3 SUR-J4",0.198,0.1735
+"SUR_prank_full_bounds","SUR-J1 SUR-J3 SUR-J4 SUR-J7",0.529,0.426
+"SUR_prank_full_bounds","SUR-J2 SUR-J6",0.458,0.4155
+"SUR_prank_full_bounds","SUR-J3 SUR-J4",0.4415,0.3525
+"SUR_prank_full_bounds","SUR-J3 SUR-J4 SUR-J5 SUR-J7 SUR-K4 SUR-K5",0.094,0.1485
+"SUR_prank_full_bounds","SUR-J3 SUR-J4 SUR-J7",0.6695,0.615
+"SUR_prank_full_bounds","SUR-J3 SUR-J7",0.511,0.4225
+"SUR_prank_full_bounds","SUR-J4 SUR-J7",0.11,0.188
+"SUR_prank_full_bounds","SUR-J5 SUR-J6 SUR-K4 SUR-K5",0.082,0.1065
+"SUR_prank_full_bounds","SUR-J5 SUR-K4",0.12,0.1215
+"SUR_prank_full_bounds","SUR-J5 SUR-K4 SUR-K5",0.852,0.798
+"SUR_prank_full_bounds","SUR-J5 SUR-K5",0.6575,0.597
+"SUR_prank_full_bounds","SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.995,0.996
+"SUR_prank_full_bounds","SUR-K1 SUR-K3",0.2215,0.055
+"SUR_prank_full_bounds","SUR-K1 SUR-K3 SUR-K6",0.98,0.975
+"SUR_prank_full_bounds","SUR-K1 SUR-K6",0.9745,0.8505
+"SUR_prank_full_bounds","SUR-K4 SUR-K5",0.219,0.241
+"SUR_prank_recent_bounds","SUR-F1 SUR-F2",0.279,0.3635
+"SUR_prank_recent_bounds","SUR-F1 SUR-F2 SUR-F3 SUR-F4 SUR-F5 SUR-G1 SUR-J1 SUR-J2 SUR-J3 SUR-J4 SUR-J5 SUR-J6 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.219,0.28
+"SUR_prank_recent_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-J3 SUR-J4 SUR-J5 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.5135,0.3525
+"SUR_prank_recent_bounds","SUR-F1 SUR-F2 SUR-F4 SUR-F5 SUR-J3 SUR-J4 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.1125,0.1145
+"SUR_prank_recent_bounds","SUR-F1 SUR-F2 SUR-J5",0.1335,0.0675
+"SUR_prank_recent_bounds","SUR-F1 SUR-J5",0.1545,0.0745
+"SUR_prank_recent_bounds","SUR-F3 SUR-G1",0.183,0.2185
+"SUR_prank_recent_bounds","SUR-F3 SUR-G1 SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-J1 SUR-J2 SUR-J6 SUR-K4 SUR-K5 SUR-L1",0.349,0.2095
+"SUR_prank_recent_bounds","SUR-F3 SUR-G1 SUR-H1 SUR-H2 SUR-H3 SUR-J1 SUR-J2 SUR-J6",0.2085,0.1005
+"SUR_prank_recent_bounds","SUR-F3 SUR-G1 SUR-H1 SUR-H2 SUR-J1 SUR-J2 SUR-J6",0.1925,0.182
+"SUR_prank_recent_bounds","SUR-F3 SUR-G1 SUR-J1 SUR-J2 SUR-J6",0.106,0.1335
+"SUR_prank_recent_bounds","SUR-F3 SUR-H3",0.183,0.079
+"SUR_prank_recent_bounds","SUR-F3 SUR-J6",0.1065,0.137
+"SUR_prank_recent_bounds","SUR-F4 SUR-F5 SUR-J3 SUR-J4 SUR-J5 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.2965,0.26
+"SUR_prank_recent_bounds","SUR-F4 SUR-F5 SUR-J3 SUR-J4 SUR-J7 SUR-K1 SUR-K2 SUR-K3 SUR-K6",0.284,0.186
+"SUR_prank_recent_bounds","SUR-F4 SUR-K1 SUR-K3 SUR-K6",0.0855,0.1225
+"SUR_prank_recent_bounds","SUR-F5 SUR-J3",0.125,0.0325
+"SUR_prank_recent_bounds","SUR-F5 SUR-K2",0.0965,0.209
+"SUR_prank_recent_bounds","SUR-H1 SUR-H2",0.173,0.254
+"SUR_prank_recent_bounds","SUR-H1 SUR-H2 SUR-H3 SUR-I1 SUR-K4 SUR-K5 SUR-L1",0.293,0.363
+"SUR_prank_recent_bounds","SUR-H1 SUR-H2 SUR-J1",0.1125,0.039
+"SUR_prank_recent_bounds","SUR-H1 SUR-H2 SUR-J1 SUR-J2 SUR-J6",0.2365,0.1235
+"SUR_prank_recent_bounds","SUR-H1 SUR-H2 SUR-K4 SUR-K5",0.1595,0.1095
+"SUR_prank_recent_bounds","SUR-H1 SUR-J1",0.2355,0.044
+"SUR_prank_recent_bounds","SUR-H1 SUR-J2 SUR-J6",0.1035,0.084
+"SUR_prank_recent_bounds","SUR-H1 SUR-K4 SUR-K5",0.126,0.0775
+"SUR_prank_recent_bounds","SUR-H2 SUR-J1",0.2385,0.1575
+"SUR_prank_recent_bounds","SUR-H2 SUR-J2 SUR-J6",0.1025,0.065
+"SUR_prank_recent_bounds","SUR-H3 SUR-I1 SUR-K4 SUR-K5 SUR-L1",0.177,0.216
+"SUR_prank_recent_bounds","SUR-I1 SUR-K4 SUR-K5 SUR-L1",0.4865,0.3895
+"SUR_prank_recent_bounds","SUR-I1 SUR-L1",0.2425,0.165
+"SUR_prank_recent_bounds","SUR-J1 SUR-J2",0.0875,0.14
+"SUR_prank_recent_bounds","SUR-J1 SUR-J2 SUR-J6",0.089,0.1355
+"SUR_prank_recent_bounds","SUR-J1 SUR-J6",0.138,0.0795
+"SUR_prank_recent_bounds","SUR-J2 SUR-J6",0.3135,0.3275
+"SUR_prank_recent_bounds","SUR-J3 SUR-J4",0.244,0.238
+"SUR_prank_recent_bounds","SUR-J3 SUR-J4 SUR-K2",0.14,0.0335
+"SUR_prank_recent_bounds","SUR-J3 SUR-J7",0.119,0.2205
+"SUR_prank_recent_bounds","SUR-J3 SUR-J7 SUR-K2",0.101,0.018
+"SUR_prank_recent_bounds","SUR-J3 SUR-K1 SUR-K3 SUR-K6",0.1105,0.035
+"SUR_prank_recent_bounds","SUR-J3 SUR-K1 SUR-K6",0.1905,0.01
+"SUR_prank_recent_bounds","SUR-J3 SUR-K2",0.353,0.0415
+"SUR_prank_recent_bounds","SUR-J3 SUR-K6",0.1255,0.054
+"SUR_prank_recent_bounds","SUR-J5 SUR-K1 SUR-K3 SUR-K6",0.118,0.1275
+"SUR_prank_recent_bounds","SUR-J5 SUR-K3",0.14,0.0805
+"SUR_prank_recent_bounds","SUR-J7 SUR-K1 SUR-K3 SUR-K6",0.1235,0.178
+"SUR_prank_recent_bounds","SUR-J7 SUR-K1 SUR-K6",0.165,0.234
+"SUR_prank_recent_bounds","SUR-J7 SUR-K2",0.273,0.1315
+"SUR_prank_recent_bounds","SUR-J7 SUR-K6",0.107,0.212
+"SUR_prank_recent_bounds","SUR-K1 SUR-K3",0.1535,0.0445
+"SUR_prank_recent_bounds","SUR-K1 SUR-K3 SUR-K6",0.1765,0.265
+"SUR_prank_recent_bounds","SUR-K1 SUR-K6",0.619,0.509
+"SUR_prank_recent_bounds","SUR-K4 SUR-K5",0.6275,0.5
+"SUR_prank_recent_bounds","SUR-K4 SUR-K5 SUR-L1",0.408,0.393
+"SUR_prank_recent_bounds","SUR-K4 SUR-L1",0.1125,0.1255
+"SUR_prank_recent_bounds","SUR-K5 SUR-L1",0.157,0.214
+"TR1_agnostic_recent_bounds","TR1-A1 TR1-C1 TR1-E2 TR1-E4",0.03,0.134
+"TR1_agnostic_recent_bounds","TR1-A1 TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.034,0.109
+"TR1_agnostic_recent_bounds","TR1-A1 TR1-E1",0.3915,0.15
+"TR1_agnostic_recent_bounds","TR1-A1 TR1-E1 TR1-E3 TR1-F1",0.398,0.2405
+"TR1_agnostic_recent_bounds","TR1-A1 TR1-E1 TR1-F1",0.1505,0.0705
+"TR1_agnostic_recent_bounds","TR1-A1 TR1-E2 TR1-E4",0.061,0.1355
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3",0.1955,0.0555
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4",0.2235,0.0365
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1 TR1-F2",0.05,0.124
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E2 TR1-E4 TR1-F2",0.4115,0.1835
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-F2",0.058,0.184
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D3",0.166,0.077
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D1 TR1-D3 TR1-D4",0.1545,0.037
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D2",0.213,0.066
+"TR1_agnostic_recent_bounds","TR1-C1 TR1-D3",0.175,0.0805
+"TR1_agnostic_recent_bounds","TR1-D1 TR1-D2",0.2145,0.1155
+"TR1_agnostic_recent_bounds","TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E1 TR1-E3 TR1-F1 TR1-F2",0.035,0.133
+"TR1_agnostic_recent_bounds","TR1-D1 TR1-D3",0.434,0.222
+"TR1_agnostic_recent_bounds","TR1-D1 TR1-D3 TR1-D4",0.202,0.065
+"TR1_agnostic_recent_bounds","TR1-D1 TR1-D4",0.3105,0.105
+"TR1_agnostic_recent_bounds","TR1-D3 TR1-D4",0.182,0.1065
+"TR1_agnostic_recent_bounds","TR1-D3 TR1-D4 TR1-F2",0.0255,0.105
+"TR1_agnostic_recent_bounds","TR1-D3 TR1-F2",0.0345,0.1455
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-D5",0.3085,0.0805
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-D5 TR1-E2 TR1-E4",0.114,0.023
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-D5 TR1-E2 TR1-E4 TR1-F2",0.4015,0.092
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-D5 TR1-E4",0.1525,0.016
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-D5 TR1-E4 TR1-F2",0.1655,0.039
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-D5 TR1-F2",0.119,0.1015
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-E4",0.2055,0.0325
+"TR1_agnostic_recent_bounds","TR1-D4 TR1-F2",0.1505,0.2355
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-E2",0.0555,0.1165
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-E2 TR1-E4",0.1715,0.221
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-E2 TR1-E4 TR1-F2",0.175,0.089
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-E3",0.143,0.0845
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-E4",0.42,0.1965
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-E4 TR1-F2",0.1855,0.069
+"TR1_agnostic_recent_bounds","TR1-D5 TR1-F2",0.2835,0.211
+"TR1_agnostic_recent_bounds","TR1-E1 TR1-E3 TR1-F1",0.078,0.163
+"TR1_agnostic_recent_bounds","TR1-E1 TR1-F1",0.1135,0.1535
+"TR1_agnostic_recent_bounds","TR1-E2 TR1-E4",0.1215,0.3735
+"TR1_agnostic_recent_bounds","TR1-E3 TR1-F1",0.2865,0.2575
+"TR1_agnostic_recent_bounds","TR1-E4 TR1-F2",0.3345,0.067
+"TR1_optimal_recent_bounds","TR1-A1 TR1-C1 TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.129,0.049
+"TR1_optimal_recent_bounds","TR1-A1 TR1-C1 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.1525,0.166
+"TR1_optimal_recent_bounds","TR1-A1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E2 TR1-F2",0.176,0.221
+"TR1_optimal_recent_bounds","TR1-A1 TR1-D5 TR1-E2",0.215,0.099
+"TR1_optimal_recent_bounds","TR1-A1 TR1-E2",0.337,0.3825
+"TR1_optimal_recent_bounds","TR1-A1 TR1-E2 TR1-F1",0.1545,0.1025
+"TR1_optimal_recent_bounds","TR1-A1 TR1-F1",0.221,0.1065
+"TR1_optimal_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E1 TR1-E3 TR1-E4 TR1-F1 TR1-F2",0.112,0.144
+"TR1_optimal_recent_bounds","TR1-C1 TR1-E1",0.2745,0.153
+"TR1_optimal_recent_bounds","TR1-C1 TR1-E1 TR1-E3 TR1-E4",0.6045,0.4295
+"TR1_optimal_recent_bounds","TR1-C1 TR1-E1 TR1-E3 TR1-E4 TR1-F1",0.5875,0.7635
+"TR1_optimal_recent_bounds","TR1-C1 TR1-E3 TR1-E4",0.11,0.069
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D2",0.1605,0.1115
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E2 TR1-F2",0.0675,0.1235
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-F2",0.4605,0.525
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-F2",0.4305,0.265
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D2 TR1-D4",0.1275,0.0185
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D2 TR1-D4 TR1-F2",0.4115,0.468
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D4",0.5695,0.117
+"TR1_optimal_recent_bounds","TR1-D1 TR1-D4 TR1-F2",0.4555,0.3575
+"TR1_optimal_recent_bounds","TR1-D1 TR1-F2",0.0905,0.106
+"TR1_optimal_recent_bounds","TR1-D2 TR1-D3",0.2235,0.1315
+"TR1_optimal_recent_bounds","TR1-D2 TR1-D3 TR1-D5",0.118,0.1145
+"TR1_optimal_recent_bounds","TR1-D2 TR1-D4 TR1-F2",0.146,0.197
+"TR1_optimal_recent_bounds","TR1-D2 TR1-F2",0.125,0.1005
+"TR1_optimal_recent_bounds","TR1-D3 TR1-D5",0.364,0.5155
+"TR1_optimal_recent_bounds","TR1-D3 TR1-D5 TR1-E2",0.0765,0.1755
+"TR1_optimal_recent_bounds","TR1-D4 TR1-F2",0.5765,0.688
+"TR1_optimal_recent_bounds","TR1-D5 TR1-E2",0.375,0.2235
+"TR1_optimal_recent_bounds","TR1-E1 TR1-E3",0.093,0.163
+"TR1_optimal_recent_bounds","TR1-E1 TR1-E3 TR1-E4",0.414,0.4595
+"TR1_optimal_recent_bounds","TR1-E1 TR1-E3 TR1-E4 TR1-F1",0.197,0.3365
+"TR1_optimal_recent_bounds","TR1-E1 TR1-E4",0.1245,0.1825
+"TR1_optimal_recent_bounds","TR1-E3 TR1-E4",0.68,0.5195
+"TR1_optimal_recent_bounds","TR1-E3 TR1-E4 TR1-F1",0.1605,0.1735
+"TR1_prank_recent_bounds","TR1-A1 TR1-C1 TR1-D3 TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.111,0.1155
+"TR1_prank_recent_bounds","TR1-A1 TR1-D3",0.0875,0.1025
+"TR1_prank_recent_bounds","TR1-A1 TR1-E1 TR1-F1",0.237,0.13
+"TR1_prank_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1 TR1-F2",0.1945,0.2405
+"TR1_prank_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-D5 TR1-E2 TR1-E3 TR1-E4 TR1-F2",0.1405,0.0985
+"TR1_prank_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-F2",0.1505,0.1515
+"TR1_prank_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D4 TR1-D5 TR1-E2 TR1-E3 TR1-E4 TR1-F2",0.116,0.0675
+"TR1_prank_recent_bounds","TR1-C1 TR1-D1 TR1-D2 TR1-D4 TR1-F2",0.324,0.3445
+"TR1_prank_recent_bounds","TR1-C1 TR1-D2",0.235,0.1145
+"TR1_prank_recent_bounds","TR1-C1 TR1-D3",0.2365,0.1885
+"TR1_prank_recent_bounds","TR1-C1 TR1-D5 TR1-E2 TR1-E3 TR1-E4",0.173,0.1455
+"TR1_prank_recent_bounds","TR1-D1 TR1-D2",0.131,0.097
+"TR1_prank_recent_bounds","TR1-D1 TR1-D2 TR1-D3 TR1-D4 TR1-F2",0.096,0.124
+"TR1_prank_recent_bounds","TR1-D1 TR1-D2 TR1-D4 TR1-F2",0.7225,0.819
+"TR1_prank_recent_bounds","TR1-D1 TR1-D4",0.55,0.082
+"TR1_prank_recent_bounds","TR1-D1 TR1-D4 TR1-F2",0.805,0.673
+"TR1_prank_recent_bounds","TR1-D1 TR1-F2",0.13,0.1965
+"TR1_prank_recent_bounds","TR1-D2 TR1-D4 TR1-F2",0.056,0.125
+"TR1_prank_recent_bounds","TR1-D3 TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.0895,0.1265
+"TR1_prank_recent_bounds","TR1-D3 TR1-E1",0.1465,0.0625
+"TR1_prank_recent_bounds","TR1-D3 TR1-E1 TR1-F1",0.211,0.181
+"TR1_prank_recent_bounds","TR1-D4 TR1-F2",0.632,0.694
+"TR1_prank_recent_bounds","TR1-D5 TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.183,0.27
+"TR1_prank_recent_bounds","TR1-D5 TR1-E2",0.218,0.1595
+"TR1_prank_recent_bounds","TR1-D5 TR1-E2 TR1-E3 TR1-E4",0.404,0.435
+"TR1_prank_recent_bounds","TR1-D5 TR1-E2 TR1-E4",0.127,0.1085
+"TR1_prank_recent_bounds","TR1-D5 TR1-E3",0.0995,0.102
+"TR1_prank_recent_bounds","TR1-D5 TR1-E3 TR1-E4",0.102,0.1035
+"TR1_prank_recent_bounds","TR1-D5 TR1-E4",0.14,0.1405
+"TR1_prank_recent_bounds","TR1-E1 TR1-E2 TR1-E3 TR1-E4 TR1-F1",0.0805,0.141
+"TR1_prank_recent_bounds","TR1-E1 TR1-F1",0.704,0.826
+"TR1_prank_recent_bounds","TR1-E2 TR1-E3",0.104,0.135
+"TR1_prank_recent_bounds","TR1-E2 TR1-E3 TR1-E4",0.3275,0.3765
+"TR1_prank_recent_bounds","TR1-E2 TR1-E4",0.2555,0.262
+"TR1_prank_recent_bounds","TR1-E3 TR1-E4",0.367,0.3265

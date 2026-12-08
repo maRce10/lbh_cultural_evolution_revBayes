@@ -55,6 +55,11 @@ conv$min_ess <- pmin(conv$ess_run1, conv$ess_run2)
 cmp <- read.csv(file.path(sr_dir, "sranges_vs_sa.csv"))
 cmp$rel <- 100 * (cmp$median_sr / cmp$median_sa - 1)
 cmp$parameter <- factor(cmp$parameter, levels = rev(names(param_labels)))
+topo <- read.csv(file.path(sr_dir, "sranges_topology.csv"))
+csup <- read.csv(file.path(sr_dir, "sranges_clade_support.csv"))
+mp <- read.csv("./output/revbayes/topology_similarity/model_pairs.csv")
+ref_scaled <- tapply(mp$scaled_song_type, mp$contrast, median)
+shift <- csup[abs(csup$sr - csup$sa) >= 0.2, ]
 times <- read.delim(file.path(sr_dir, "run_times.tsv"), header = FALSE, col.names = c("id", "seed", "exit", "seconds"))
 
 pm <- function(p, col = "ks", h = NULL) {
@@ -74,7 +79,8 @@ ext_rng <- function(col) range(tapply(cmp[cmp$parameter == "extinction_rate", co
 - **Diversification does not change**: the posteriors of sRanges and SA are as similar as two runs of the same model (Kolmogorov-Smirnov distance `r pm("diversification")`, the same as between runs). The same holds for the clock rate and the gamma shape, and for turnover except in BR1, where it rises with extinction. Ages change by a few percent
 - **Speciation and extinction move together**: where SA estimates a very low extinction rate (BR1, and TR1 with the MAFFT-agnostic alignment), sRanges raises both rates without changing their difference. With sRanges, extinction rates are more similar across leks (median `r sprintf("%.2f", ext_rng("median_sr")[1])` to `r sprintf("%.2f", ext_rng("median_sr")[2])`, vs `r sprintf("%.2f", ext_rng("median_sa")[1])` to `r sprintf("%.2f", ext_rng("median_sa")[2])` with SA)
 - **The sampling rate is higher with sRanges**, but it is not the same parameter: sampled years per lineage and year in SA, sampled range ends in sRanges
-- **Implication**: the conclusions that rest on net diversification, ages and rates of song change do not depend on the tree prior. Statements about song loss (extinction) or origination on their own should be reported with both models, as sRanges, which fits better, gives higher rates in some leks
+- **Trees change little**: sRanges and SA give similar song type topologies (median scaled index `r sprintf("%.2f", median(topo$scaled))`, where 0 is the difference between two runs of the same model and 1 that between unrelated topologies), much less than changing the alignment or the historical records (`r sprintf("%.2f", ref_scaled[["alignment"]])`). All `r sum(topo$supported_clades) / 2` well-supported clades of one model (at least 0.9) are recovered by the other. Where they differ, sRanges usually gives less support to moderately supported clades
+- **Implication**: the conclusions that rest on net diversification, ages, rates of song change and well-supported clades do not depend on the tree prior. Statements about song loss (extinction) or origination on their own should be reported with both models, as sRanges, which fits better, gives higher rates in some leks
 
 </div>
 
@@ -86,6 +92,7 @@ ext_rng <- function(col) range(tapply(cmp[cmp$parameter == "extinction_rate", co
 - **Model**: same as the RevBayes runs except the tree prior: relaxed clock with exponential branch rates, 5-state GTR + gamma, the same priors, all extant song types sampled, conditioned on the origin time. Tree prior and operators as in the [RevBayes vs BEAST2 comparison](revbayes_beast2_comparison.qmd), including the two tree moves added for the marginal likelihoods
 - **Runs**: BEAST2 2.7.7 with SRanges 0.1.3, two independent runs per dataset, 50, 100 or 200 million states depending on the number of taxa, 5,000 samples logged, first 10% discarded. Scripts: `scripts/sranges/make_xml.R`, `run_sranges.sh` and `sranges_comparison.R`
 - **Comparison**: for each dataset and parameter, the Kolmogorov-Smirnov distance between the pooled posteriors of sRanges and SA (0 = the same distribution, 1 = no overlap), with the distance between the two runs of each model as the reference for "no difference", and the difference between medians. The root age of the RevBayes runs is computed from 500 trees per run
+- **Trees**: the measures of the [topology similarity report](tree_topology_similarity.qmd) on song type clades, with 1000 trees per run: the ASDSF between the clade frequencies of the two models, the scaled index (0 = as different as two runs of the same model, 1 = as different as unrelated topologies with the same uncertainty, simulated by shuffling song type names) and the retention of well-supported clades (frequency of at least 0.9 in one model found at 0.5 or more in the other). Both models have the same taxa, so no pruning is needed. Script: `scripts/sranges/sranges_topology.R`
 
 # Convergence
 
@@ -181,6 +188,55 @@ Median across the datasets of each lek of the posterior medians, and of the Kolm
 - **TR1**: the same pattern only with the MAFFT-agnostic alignment, where SA gives the lowest extinction of the lek
 - **CCE, HC1 and SUR**: small changes; in SUR, sRanges gives slightly lower and narrower rates
 - **Why**: in SA, the two samples of a song type can be explained as an ancestor and its descendant or as two close tips, which affects how many lineages are inferred to arise and be lost. sRanges fixes each song type as one lineage between its first and last year, which constrains the number of origination and loss events
+
+# Trees
+
+```{r scaled plot, fig.width = 8, fig.height = 4}
+
+topo$lek <- factor(topo$lek, levels = rev(names(lek_cols)))
+refs <- data.frame(x = ref_scaled[c("dataset", "alignment")], label = c("all vs bounds", "alignment"))
+
+ggplot(topo, aes(x = scaled, y = lek, color = lek, shape = alignment)) +
+  geom_vline(xintercept = 0, color = "gray80") +
+  geom_vline(data = refs, aes(xintercept = x), linetype = "dashed", color = "gray50") +
+  geom_point(size = 3, alpha = 0.85, position = position_jitter(height = 0.12, seed = 1)) +
+  scale_color_manual(values = lek_cols, guide = "none") +
+  scale_shape_manual(values = c(agnostic = 16, optimal = 17, prank = 15)) +
+  coord_cartesian(xlim = c(-0.05, 1)) +
+  labs(x = "Scaled index, sRanges vs SA (song type clades)", y = NULL, shape = "Alignment")
+
+```
+
+Each point is a dataset. Dashed lines: median scaled index between RevBayes models that differ in the dataset (`all` vs `bounds`, left) or the alignment (right), from the [topology similarity report](tree_topology_similarity.qmd).
+
+```{r topology table}
+
+tt <- aggregate(cbind(scaled, supported_clades, retained_clades) ~ lek, topo, function(x) x)
+tt <- tt[order(as.character(tt$lek)), ]
+data.frame(lek = tt$lek,
+           scaled_index = sapply(tt$scaled, function(x) sprintf("%.2f (%.2f to %.2f)", median(x), min(x), max(x))),
+           well_supported_clades = sapply(tt$supported_clades, function(x) sum(x) / 2),
+           retained = sapply(tt$retained_clades, function(x) sum(x) / 2), row.names = NULL)
+
+```
+
+Median (range) of the scaled index across the datasets of each lek, number of well-supported clades (at least 0.9 in one model, counted once per model and averaged) and how many of them the other model recovers at 0.5 or more.
+
+```{r support plot, fig.width = 5.5, fig.height = 5}
+
+ggplot(csup, aes(x = sa, y = sr)) +
+  geom_abline(color = "gray70") +
+  geom_point(alpha = 0.4, size = 1.5, color = "#2a6f97") +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  labs(x = "Clade support, SA", y = "Clade support, sRanges")
+
+```
+
+Support of each song type clade (frequency of at least 0.1 in one model) in the two models, all datasets.
+
+- **Similar topologies**: the median scaled index is `r sprintf("%.2f", median(topo$scaled))`, close to the difference between the `all` and `bounds` datasets (`r sprintf("%.2f", ref_scaled[["dataset"]])`) and far below the effect of the alignment (`r sprintf("%.2f", ref_scaled[["alignment"]])`). HC1 hardly changes (median `r sprintf("%.2f", median(topo$scaled[topo$lek == "HC1"]))`) and BR1 changes most (`r sprintf("%.2f", median(topo$scaled[topo$lek == "BR1"]))`)
+- **Well-supported clades are kept**: all `r sum(topo$supported_clades) / 2` clades with support of at least 0.9 in one model have at least 0.5 in the other
+- **Moderately supported clades lose support**: of the `r nrow(shift)` clades whose support differs by 0.2 or more, `r sum(shift$sr < shift$sa)` have less support with sRanges. The largest change is {D1 E3} in BR1 with the MAFFT-optimal alignment (`r sprintf("%.2f", csup$sa[csup$dataset == "BR1_optimal_recent_bounds" & csup$clade == "BR1-D1 BR1-E3"])` with SA, `r sprintf("%.2f", csup$sr[csup$dataset == "BR1_optimal_recent_bounds" & csup$clade == "BR1-D1 BR1-E3"])` with sRanges), the same clade that changed in the pilot comparison. Clades that SA supports only moderately should not be interpreted on their own
 
 ---
 
