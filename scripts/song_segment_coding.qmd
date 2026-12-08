@@ -627,6 +627,58 @@ data.frame(measure = c("5 ms sequences, similarity", "20 equal-length parts, pos
 ```
 
 
+## Agreement with the earlier manual coding
+
+The first version of the study coded each song by hand into 20 equal-length segments (`complete_segment_analysis_nov-2019.RDS`, 697 renditions, other recordings of the same song types). Here the manual broad sections of step 1 are also split into 20 equal-length parts (as above), and both codings are reduced to tone vs trill, the only distinction both share as manual annotations. Each recording is compared position by position with every 2019 rendition of the same song type. The baselines are recordings vs 2019 renditions of other song types from the same lek, and the agreement within each coding between copies of the same song type.
+
+```{r agreement with 2019 coding}
+
+old <- as.data.frame(readRDS("./archive/data/processed/complete_segment_analysis_nov-2019.RDS"))
+old <- old[order(old$sound.files, old$start), ]
+old$broad <- ifelse(grepl("t$", old$segment_type), "trill", "tone")   # ft, mt, st: trills; p: tones
+O20 <- split(old$broad, old$sound.files)
+old_type <- tapply(old$lek.song.type, old$sound.files, `[`, 1)[names(O20)]
+
+# all pairs of a recording (this coding) and a 2019 rendition, same song type or other song types of the same lek
+cross <- do.call(rbind, lapply(seq_len(nrow(rec)), function(i) {
+  r <- names(O20)[sub("-.*", "", old_type) == rec$lek[i]]
+  if (!length(r)) return(NULL)
+  data.frame(ID = rec$ID[i], rendition = r, same = old_type[r] == rec$lek.song.type[i])
+}))
+cross <- cross[cross$ID %in% names(B20), ]
+cross$agree <- mapply(function(a, b) mean(B20[[a]] == O20[[b]]), cross$ID, cross$rendition)
+xa <- function(k) unlist(lapply(which(k), function(i) B20[[cross$ID[i]]]))
+xb <- function(k) unlist(lapply(which(k), function(i) O20[[cross$rendition[i]]]))
+
+# within the 2019 coding: pairs of renditions of the same song type
+old_same <- do.call(rbind, lapply(split(names(O20), old_type), function(z) if (length(z) > 1) t(combn(z, 2)) else NULL))
+old_agree <- apply(old_same, 1, function(p) mean(O20[[p[1]]] == O20[[p[2]]]))
+oa <- unlist(lapply(old_same[, 1], function(z) O20[[z]])); ob <- unlist(lapply(old_same[, 2], function(z) O20[[z]]))
+
+agreement_2019 <- data.frame(
+  comparison = c("this coding vs 2019, same song type", "this coding vs 2019, different song types (same lek)",
+                 "within this coding, same song type", "within the 2019 coding, same song type"),
+  song_types = c(length(unique(old_type[cross$rendition[cross$same]])), NA, length(unique(rec$lek.song.type[rec$ID %in% same[, 1]])), length(unique(old_type))),
+  pairs = c(sum(cross$same), sum(!cross$same), nrow(same), nrow(old_same)),
+  agreement = round(c(mean(cross$agree[cross$same]), mean(cross$agree[!cross$same]), mean(a20 == b20), mean(old_agree)), 3),
+  kappa = round(c(kappa(xa(cross$same), xb(cross$same)), kappa(xa(!cross$same), xb(!cross$same)), kappa(a20, b20), kappa(oa, ob)), 3))
+agreement_2019
+
+```
+
+Agreement: proportion of the 20 positions with the same broad category. Kappa: Cohen's kappa over all positions of all pairs (agreement corrected for chance).
+
+```{r agreement 2019 text, echo = FALSE}
+
+k_cross <- agreement_2019$kappa[1]; k_diff <- agreement_2019$kappa[2]
+k_new <- agreement_2019$kappa[3]; k_old <- agreement_2019$kappa[4]
+
+```
+
+- **The two manual codings agree**: recordings and 2019 renditions of the same song type share the broad category at `r sprintf("%.0f%%", 100 * agreement_2019$agreement[1])` of the positions (kappa `r k_cross`), against `r sprintf("%.0f%%", 100 * agreement_2019$agreement[2])` (kappa `r k_diff`) for different song types of the same lek
+- **Somewhat below the repeatability within each coding**: copies of the same song type agree with kappa `r k_new` in this coding and `r k_old` in the 2019 coding. Part of the disagreement between codings is the variation between copies of a song type, and the rest comes from the two annotations (different observers and protocols). A kappa of `r k_cross` is usually read as substantial agreement
+- **Different recordings, observers and protocols**: the 2019 coding marked segment boundaries every twentieth of the song, while this coding marks the boundaries between sections, so the agreement measures how reproducible the tone and trill sections are, not the exact position of each boundary
+
 # Output files
 
 All files are saved in `data/processed`. The evaluation and the spectrograms in this report use the five leks.
@@ -670,6 +722,7 @@ cat("\n\n:::\n\n")
 - `r nrow(rec)` recordings of `r nrow(by_type)` song types were coded as sequences of `r segment_ms` ms segments (median length `r median(rec$length)`, range `r min(rec$length)` - `r max(rec$length)`) with 5 states: fast and slow trills (< `r trill_cut_ms` ms and ≥ `r trill_cut_ms` ms trill period, measured over each trill section) and descending, flat and ascending tones (slope thresholds of ±`r tone_cut` kHz/s, measured per segment in a `r 2 * tone_window_ms + segment_ms` ms window)
 - Copies of the same song type have a mean similarity of `r sprintf("%.3f", mean(same_sim))`, compared with `r sprintf("%.3f", mean(diff_sim))` for different song types from the same lek
 - For the broad categories alone, copies of the same song type have a mean similarity of `r sprintf("%.3f", mean(same_broad))` (`r sprintf("%.3f", mean(diff_broad))` for different song types from the same lek)
+- The manual broad sections agree with the independent manual coding of the first version of the study (20 segments per song, other recordings): kappa `r k_cross` for tone vs trill between copies of the same song type (substantial agreement), somewhat below the agreement between copies within each coding (`r k_new` and `r k_old`)
 - Sequences cover all `r length(rb_types)` song types used in the RevBayes analyses
 
 </div>

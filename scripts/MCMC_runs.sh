@@ -63,7 +63,7 @@ times=("all" "bounds" "extant")
 CLOCK="Uexp"
 
 # One seed per run, different from the PPS seed, so the runs are independent
-declare -A RUN_SEED=( ["run1"]=11011 ["run2"]=22022 )
+declare -A RUN_SEED=( ["run1"]=11011 ["run2"]=22022 ["run3"]=33033 ["run4"]=44044 )   # run3, run4: extra runs for models that did not converge
 
 BURNIN_GENS=100000
 RUN_GENS=300000
@@ -147,7 +147,7 @@ for lek in "${leks[@]}"; do
     # which runs still need doing?
     todo=()
     for run in $RUNS; do
-      [[ -n "${RUN_SEED[$run]+x}" ]] || { echo "ERROR: unknown run '$run' (use run1, run2)" >&2; exit 1; }
+      [[ -n "${RUN_SEED[$run]+x}" ]] || { echo "ERROR: unknown run '$run' (use run1 to run4)" >&2; exit 1; }
       if [[ -f "${ddir}/${dataset}_${run}.done" && "$FORCE" != "1" ]]; then
         echo "[skip] ${dataset} ${run}: already finished"; n_skip=$(( n_skip + 1 ))
       else
