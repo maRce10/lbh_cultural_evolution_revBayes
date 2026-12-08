@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+  <beast version="2.7" namespace="beast.base.core:beast.base.inference:beast.base.evolution.alignment:beast.base.evolution.tree:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood:beast.base.inference.operator:beast.base.evolution.operator">
+
+    <data id="song" spec="beast.base.evolution.alignment.Alignment" dataType="user defined">
+      <userDataType spec="beast.base.evolution.datatype.UserDataType" codelength="1" states="5" codeMap="D=0,F=1,P=2,S=3,U=4,-=0 1 2 3 4,?=0 1 2 3 4"/>
+      <sequence taxon="CCE-A1-1969" totalcount="5" value="----------------------------------ddffffffffff---------------ff---f-------------ff--------ffff------------fffffffffduuud"/>
+    <sequence taxon="CCE-A1-1971" totalcount="5" value="----------------------------------ddffffffffff---------------ff---f-------------ff--------ffff------------fffffffffduuud"/>
+    <sequence taxon="CCE-C1-1969" totalcount="5" value="--------------------uupuu------uuuuuffffffffff---------------ff---f-------------ff--------ff--------dduupd--------------"/>
+    <sequence taxon="CCE-C1-1971" totalcount="5" value="--------------------uupuu------uuuuuffffffffff---------------ff---f-------------ff--------ff--------dduupd--------------"/>
+    <sequence taxon="CCE-C2-1970" totalcount="5" value="---------------------------------uuuffffffffff---------------ff---f-------------ff--------ffff------dpuud---------------"/>
+    <sequence taxon="CCE-C3-1971" totalcount="5" value="--------------------uuppu------uuupddfffffffff---------------ff---ffdd-----------------------------duuuduu--------------"/>
+    <sequence taxon="CCE-D1-1969" totalcount="5" value="-------uuu--------------u------uuuuufffffpuu--------------------------------------------------uuddddpp--pd--------------"/>
+    <sequence taxon="CCE-D1-1971" totalcount="5" value="-------uuu--------------u------uuuuufffffpuu--------------------------------------------------uuddddpp--pd--------------"/>
+    <sequence taxon="CCE-E1-1970" totalcount="5" value="---up--pussssssssssssspuu------uuuuufffffff-----------------------------------------------------------------------------"/>
+    <sequence taxon="CCE-E1-1971" totalcount="5" value="---up--pussssssssssssspuu------uuuuufffffff-----------------------------------------------------------------------------"/>
+    <sequence taxon="CCE-F1-1982" totalcount="5" value="-------uuussssssssss-----------------------fff---------------ff---ffddd-------------------------dddduu--pd--------------"/>
+    <sequence taxon="CCE-F1-1989" totalcount="5" value="-------uuussssssssss-----------------------fff---------------ff---ffddd-------------------------dddduu--pd--------------"/>
+    <sequence taxon="CCE-F2-1982" totalcount="5" value="------------------------------------ffffffffff---------------ff---f-------------ff--------ffffuuddddduuddd--------------"/>
+    <sequence taxon="CCE-F3-1989" totalcount="5" value="---------------------------------uuuffffffffff---------------ff---f-------------ffddpdddddfffu--------------------------"/>
+    <sequence taxon="CCE-F4-1989" totalcount="5" value="----------------------------------uuffffffffff---------------ff---f-------------ff--------fp--------uuuddd--------------"/>
+    <sequence taxon="CCE-F5-1989" totalcount="5" value="-----------------------uu------uuuuuffffffffff---------------ff---f-------------ff--------ffff--------------------------"/>
+    <sequence taxon="CCE-G1-1989" totalcount="5" value="--------uussssssssss--------------ssffffffffff---------------ff---f-------------ff--------fp----------------------------"/>
+    <sequence taxon="CCE-H1-2008" totalcount="5" value="ppuu----ussssssssssssssss------ssssu------------------------------------------------------------------------------------"/>
+    <sequence taxon="CCE-H1-2009" totalcount="5" value="ppuu----ussssssssssssssss------ssssu------------------------------------------------------------------------------------"/>
+    <sequence taxon="CCE-I1-2008" totalcount="5" value="--uu----uusssssssssssdddduupddduuudu------------------------------------------------------------------------------------"/>
+    <sequence taxon="CCE-I1-2014" totalcount="5" value="--uu----uusssssssssssdddduupddduuudu------------------------------------------------------------------------------------"/>
+    <sequence taxon="CCE-I2-2008" totalcount="5" value="---------------------------------uuuffffffffffdddddpuuddddpffff---f-------------ff--------ffff--------------------------"/>
+    <sequence taxon="CCE-I2-2014" totalcount="5" value="---------------------------------uuuffffffffffdddddpuuddddpffff---f-------------ff--------ffff--------------------------"/>
+    <sequence taxon="CCE-I3-2011" totalcount="5" value="------------------------u------uu------fffffff---------------ff---ffddd----------------------puudddduuuddd--------------"/>
+    <sequence taxon="CCE-I4-2018" totalcount="5" value="---------------------------------uuuffffffffff---------------ffdddp-------------pd--------ffff------ppuudd--------------"/>
+    <sequence taxon="CCE-I5-2018" totalcount="5" value="--------------------uppp-----------------fffff---------------ff---ffpdd----------------------puudddpuu--dd--------------"/>
+    <sequence taxon="CCE-J1-2011" totalcount="5" value="------------------------------------ffffffffff---------------ff---ffdddddddddppuu---------------------------------------"/>
+    <sequence taxon="CCE-J1-2014" totalcount="5" value="------------------------------------ffffffffff---------------ff---ffdddddddddppuu---------------------------------------"/>
+    <sequence taxon="CCE-J2-2014" totalcount="5" value="----------------------------------puffffffffff---------------ff---ffddddddddpppfff--------ff----------------------------"/>
+    <sequence taxon="CCE-K1-2011" totalcount="5" value="--uupddpsssssssssssssdddd------puudd------------------------------------------------------------------------------------"/>
+    </data>
+
+    <taxonset id="taxonSet" spec="beast.base.evolution.alignment.TaxonSet">
+        <taxon id="CCE-A1-1969" spec="Taxon"/>
+      <taxon id="CCE-A1-1971" spec="Taxon"/>
+      <taxon id="CCE-C1-1969" spec="Taxon"/>
+      <taxon id="CCE-C1-1971" spec="Taxon"/>
+      <taxon id="CCE-C2-1970" spec="Taxon"/>
+      <taxon id="CCE-C3-1971" spec="Taxon"/>
+      <taxon id="CCE-D1-1969" spec="Taxon"/>
+      <taxon id="CCE-D1-1971" spec="Taxon"/>
+      <taxon id="CCE-E1-1970" spec="Taxon"/>
+      <taxon id="CCE-E1-1971" spec="Taxon"/>
+      <taxon id="CCE-F1-1982" spec="Taxon"/>
+      <taxon id="CCE-F1-1989" spec="Taxon"/>
+      <taxon id="CCE-F2-1982" spec="Taxon"/>
+      <taxon id="CCE-F3-1989" spec="Taxon"/>
+      <taxon id="CCE-F4-1989" spec="Taxon"/>
+      <taxon id="CCE-F5-1989" spec="Taxon"/>
+      <taxon id="CCE-G1-1989" spec="Taxon"/>
+      <taxon id="CCE-H1-2008" spec="Taxon"/>
+      <taxon id="CCE-H1-2009" spec="Taxon"/>
+      <taxon id="CCE-I1-2008" spec="Taxon"/>
+      <taxon id="CCE-I1-2014" spec="Taxon"/>
+      <taxon id="CCE-I2-2008" spec="Taxon"/>
+      <taxon id="CCE-I2-2014" spec="Taxon"/>
+      <taxon id="CCE-I3-2011" spec="Taxon"/>
+      <taxon id="CCE-I4-2018" spec="Taxon"/>
+      <taxon id="CCE-I5-2018" spec="Taxon"/>
+      <taxon id="CCE-J1-2011" spec="Taxon"/>
+      <taxon id="CCE-J1-2014" spec="Taxon"/>
+      <taxon id="CCE-J2-2014" spec="Taxon"/>
+      <taxon id="CCE-K1-2011" spec="Taxon"/>
+    </taxonset>
+
+    <run id="mcmc" spec="MCMC" chainLength="100000000">
+      <state id="state" storeEvery="20000">
+        <tree id="tree" spec="sr.evolution.tree.SRTree" nodetype="sr.evolution.tree.SRNode" name="stateNode">
+          <trait id="dates" spec="beast.base.evolution.tree.TraitSet" traitname="date-backward" value="CCE-A1-1969=49,CCE-A1-1971=47,CCE-C1-1969=49,CCE-C1-1971=47,CCE-C2-1970=48,CCE-C3-1971=47,CCE-D1-1969=49,CCE-D1-1971=47,CCE-E1-1970=48,CCE-E1-1971=47,CCE-F1-1982=36,CCE-F1-1989=29,CCE-F2-1982=36,CCE-F3-1989=29,CCE-F4-1989=29,CCE-F5-1989=29,CCE-G1-1989=29,CCE-H1-2008=10,CCE-H1-2009=9,CCE-I1-2008=10,CCE-I1-2014=4,CCE-I2-2008=10,CCE-I2-2014=4,CCE-I3-2011=7,CCE-I4-2018=0,CCE-I5-2018=0,CCE-J1-2011=7,CCE-J1-2014=4,CCE-J2-2014=4,CCE-K1-2011=7">
+            <taxa idref="taxonSet"/>
+          </trait>
+          <taxonset idref="taxonSet"/>
+            <stratigraphicRange id="range_CCE-A1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-A1-1969" lastOccurrence="@CCE-A1-1971"/>
+          <stratigraphicRange id="range_CCE-C1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-C1-1969" lastOccurrence="@CCE-C1-1971"/>
+          <stratigraphicRange id="range_CCE-C2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-C2-1970" lastOccurrence="@CCE-C2-1970"/>
+          <stratigraphicRange id="range_CCE-C3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-C3-1971" lastOccurrence="@CCE-C3-1971"/>
+          <stratigraphicRange id="range_CCE-D1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-D1-1969" lastOccurrence="@CCE-D1-1971"/>
+          <stratigraphicRange id="range_CCE-E1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-E1-1970" lastOccurrence="@CCE-E1-1971"/>
+          <stratigraphicRange id="range_CCE-F1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-F1-1982" lastOccurrence="@CCE-F1-1989"/>
+          <stratigraphicRange id="range_CCE-F2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-F2-1982" lastOccurrence="@CCE-F2-1982"/>
+          <stratigraphicRange id="range_CCE-F3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-F3-1989" lastOccurrence="@CCE-F3-1989"/>
+          <stratigraphicRange id="range_CCE-F4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-F4-1989" lastOccurrence="@CCE-F4-1989"/>
+          <stratigraphicRange id="range_CCE-F5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-F5-1989" lastOccurrence="@CCE-F5-1989"/>
+          <stratigraphicRange id="range_CCE-G1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-G1-1989" lastOccurrence="@CCE-G1-1989"/>
+          <stratigraphicRange id="range_CCE-H1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-H1-2008" lastOccurrence="@CCE-H1-2009"/>
+          <stratigraphicRange id="range_CCE-I1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-I1-2008" lastOccurrence="@CCE-I1-2014"/>
+          <stratigraphicRange id="range_CCE-I2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-I2-2008" lastOccurrence="@CCE-I2-2014"/>
+          <stratigraphicRange id="range_CCE-I3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-I3-2011" lastOccurrence="@CCE-I3-2011"/>
+          <stratigraphicRange id="range_CCE-I4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-I4-2018" lastOccurrence="@CCE-I4-2018"/>
+          <stratigraphicRange id="range_CCE-I5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-I5-2018" lastOccurrence="@CCE-I5-2018"/>
+          <stratigraphicRange id="range_CCE-J1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-J1-2011" lastOccurrence="@CCE-J1-2014"/>
+          <stratigraphicRange id="range_CCE-J2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-J2-2014" lastOccurrence="@CCE-J2-2014"/>
+          <stratigraphicRange id="range_CCE-K1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@CCE-K1-2011" lastOccurrence="@CCE-K1-2011"/>
+        </tree>
+        <parameter id="origin" name="stateNode" lower="0.0" upper="1000.0">98.0</parameter>
+        <parameter id="birth" name="stateNode" lower="0.0">0.1</parameter>
+        <parameter id="death" name="stateNode" lower="0.0">0.05</parameter>
+        <parameter id="psi" name="stateNode" lower="0.0">0.1</parameter>
+        <parameter id="clockMean" name="stateNode" lower="0.0">0.1</parameter>
+        <stateNode id="rateCategories" spec="parameter.IntegerParameter" dimension="58">1</stateNode>
+        <parameter id="alpha" name="stateNode" lower="0.0">1.0</parameter>
+        <parameter id="er" name="stateNode" lower="0.0" upper="1.0" dimension="10">0.1</parameter>
+        <parameter id="sf" name="stateNode" lower="0.0" upper="1.0" dimension="5">0.2</parameter>
+      </state>
+
+      <init estimate="false" id="startTree" initial="@tree" spec="sr.evolution.tree.RandomSRangeTree" nodetype="sr.evolution.tree.SRNode" taxonset="@taxonSet">
+        <populationModel spec="beast.base.evolution.tree.coalescent.ConstantPopulation"><parameter name="popSize">1.0</parameter></populationModel>
+        <stratigraphicRange idref="range_CCE-A1"/>
+      <stratigraphicRange idref="range_CCE-C1"/>
+      <stratigraphicRange idref="range_CCE-C2"/>
+      <stratigraphicRange idref="range_CCE-C3"/>
+      <stratigraphicRange idref="range_CCE-D1"/>
+      <stratigraphicRange idref="range_CCE-E1"/>
+      <stratigraphicRange idref="range_CCE-F1"/>
+      <stratigraphicRange idref="range_CCE-F2"/>
+      <stratigraphicRange idref="range_CCE-F3"/>
+      <stratigraphicRange idref="range_CCE-F4"/>
+      <stratigraphicRange idref="range_CCE-F5"/>
+      <stratigraphicRange idref="range_CCE-G1"/>
+      <stratigraphicRange idref="range_CCE-H1"/>
+      <stratigraphicRange idref="range_CCE-I1"/>
+      <stratigraphicRange idref="range_CCE-I2"/>
+      <stratigraphicRange idref="range_CCE-I3"/>
+      <stratigraphicRange idref="range_CCE-I4"/>
+      <stratigraphicRange idref="range_CCE-I5"/>
+      <stratigraphicRange idref="range_CCE-J1"/>
+      <stratigraphicRange idref="range_CCE-J2"/>
+      <stratigraphicRange idref="range_CCE-K1"/>
+      </init>
+
+      <distribution id="posterior" spec="CompoundDistribution">
+        <distribution id="prior" spec="CompoundDistribution">
+          <distribution id="treePrior" spec="sr.speciation.SRangesBirthDeathModel" tree="@tree" origin="@origin" birthRate="@birth" deathRate="@death" samplingRate="@psi" conditionOnSampling="false" conditionOnRhoSampling="false">
+            <parameter estimate="false" name="removalProbability" lower="0.0" upper="1.0">0.0</parameter>
+            <parameter estimate="false" name="rho" lower="0.0" upper="1.0">1.0</parameter>
+          </distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@origin"><distr spec="beast.base.inference.distribution.Uniform" lower="0.0" upper="1000.0"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@birth"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@death"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@psi"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@clockMean"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@alpha"><distr spec="beast.base.inference.distribution.Exponential" mean="1.0"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@er"><distr spec="beast.base.inference.distribution.Dirichlet" alpha="1 1 1 1 1 1 1 1 1 1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@sf"><distr spec="beast.base.inference.distribution.Dirichlet" alpha="1 1 1 1 1"/></distribution>
+        </distribution>
+        <distribution id="likelihood" spec="TreeLikelihood" data="@song" tree="@tree">
+          <siteModel id="siteModel" spec="SiteModel" gammaCategoryCount="4" shape="@alpha">
+            <substModel id="gtr" spec="beastclassic.evolution.substitutionmodel.SVSGeneralSubstitutionModel" symmetric="true" rates="@er">
+              <rateIndicator spec="parameter.BooleanParameter" estimate="false" dimension="10">true</rateIndicator>
+              <frequencies spec="Frequencies" frequencies="@sf"/>
+            </substModel>
+          </siteModel>
+          <branchRateModel id="clock" spec="beast.base.evolution.branchratemodel.UCRelaxedClockModel" clock.rate="@clockMean" rateCategories="@rateCategories" tree="@tree">
+            <distr spec="beast.base.inference.distribution.Exponential" mean="1.0"/>
+          </branchRateModel>
+        </distribution>
+      </distribution>
+
+      <operator spec="sr.evolution.operators.SRWilsonBalding" tree="@tree" weight="20"/>
+      <operator spec="sr.evolution.operators.LeftRightChildSwap" tree="@tree" weight="10"/>
+      <operator spec="sr.evolution.operators.SRLeafToSampledAncestorJump" tree="@tree" weight="10"/>
+      <operator spec="sa.evolution.operators.SAUniform" tree="@tree" weight="20"/>
+      <operator spec="sa.evolution.operators.SAScaleOperator" scaleFactor="0.95" tree="@tree" weight="10"/>
+      <operator spec="sa.evolution.operators.SAScaleOperator" scaleFactor="0.95" rootOnly="true" tree="@tree" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@origin" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@birth" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@death" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@psi" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@clockMean" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@alpha" scaleFactor="0.75" weight="5"/>
+      <operator spec="DeltaExchangeOperator" parameter="@er" delta="0.05" weight="20"/>
+      <operator spec="DeltaExchangeOperator" parameter="@sf" delta="0.05" weight="20"/>
+      <operator spec="IntRandomWalkOperator" parameter="@rateCategories" windowSize="1" weight="10"/>
+      <operator spec="SwapOperator" intparameter="@rateCategories" weight="10"/>
+      <operator spec="UniformOperator" parameter="@rateCategories" weight="10"/>
+
+      <logger id="tracelog" fileName="output/sranges/CCE_prank_full_bounds_SR.$(seed).log" logEvery="20000" model="@posterior" sanitiseHeaders="true" sort="smart">
+        <log idref="posterior"/>
+        <log idref="likelihood"/>
+        <log idref="prior"/>
+        <log idref="origin"/>
+        <log idref="birth"/>
+        <log idref="death"/>
+        <log idref="psi"/>
+        <log idref="clockMean"/>
+        <log idref="alpha"/>
+        <log idref="er"/>
+        <log idref="sf"/>
+        <log spec="beast.base.evolution.tree.TreeStatLogger" tree="@tree"/>
+  
+      </logger>
+      <logger id="treelog" fileName="output/sranges/CCE_prank_full_bounds_SR.$(seed).trees" logEvery="20000" mode="tree">
+        <log spec="beast.base.evolution.TreeWithMetaDataLogger" tree="@tree" branchratemodel="@clock"/>
+      </logger>
+      <logger id="screenlog" logEvery="5000000"><log idref="posterior"/><log idref="likelihood"/></logger>
+    </run>
+  </beast>
+  

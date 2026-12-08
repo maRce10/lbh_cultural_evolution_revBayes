@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+  <beast version="2.7" namespace="beast.base.core:beast.base.inference:beast.base.evolution.alignment:beast.base.evolution.tree:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood:beast.base.inference.operator:beast.base.evolution.operator">
+
+    <data id="song" spec="beast.base.evolution.alignment.Alignment" dataType="user defined">
+      <userDataType spec="beast.base.evolution.datatype.UserDataType" codelength="1" states="5" codeMap="D=0,F=1,P=2,S=3,U=4,-=0 1 2 3 4,?=0 1 2 3 4"/>
+      <sequence taxon="SUR-A1-1969" totalcount="5" value="---ddp---uuu----uusssssssssssssss-------------------------puuuudddp--p"/>
+    <sequence taxon="SUR-A1-1972" totalcount="5" value="---ddp---uuu----uusssssssssssssss-------------------------puuuudddp--p"/>
+    <sequence taxon="SUR-A2-1969" totalcount="5" value="---ddp---uuu----pu-------------------------uffffffffffff-ffuuuudd-----"/>
+    <sequence taxon="SUR-A2-1970" totalcount="5" value="---ddp---uuu----pu-------------------------uffffffffffff-ffuuuudd-----"/>
+    <sequence taxon="SUR-A3-1969" totalcount="5" value="dd-ddp---uuu----uusssssssssssssss--------------------------uuupdd-----"/>
+    <sequence taxon="SUR-A3-1970" totalcount="5" value="dd-ddp---uuu----uusssssssssssssss--------------------------uuupdd-----"/>
+    <sequence taxon="SUR-A4-1970" totalcount="5" value="-d-dpp---uuu----uusssssssssssssss-------------------------dpuuud------"/>
+    <sequence taxon="SUR-A5-1970" totalcount="5" value="---ddp---uuu----uu-------------------------uffffffffffff-ffppp--------"/>
+    <sequence taxon="SUR-B1-1969" totalcount="5" value="-d-ddp---uuu----uusssssssssssss-------------fffffff-------------------"/>
+    <sequence taxon="SUR-B1-1972" totalcount="5" value="-d-ddp---uuu----uusssssssssssss-------------fffffff-------------------"/>
+    <sequence taxon="SUR-B3-1981" totalcount="5" value="-p-ppp---puu----uusssssssssssssss-------------------------------------"/>
+    <sequence taxon="SUR-D1-1969" totalcount="5" value="-u-pppuuuuuu----uu-------------------------uffffffffffff-ddduuud------"/>
+    <sequence taxon="SUR-D1-1972" totalcount="5" value="-u-pppuuuuuu----uu-------------------------uffffffffffff-ddduuud------"/>
+    <sequence taxon="SUR-D2-1970" totalcount="5" value="----dp-uuuuu----uu-------------------------uffffffffffff--dduuud------"/>
+    <sequence taxon="SUR-D2-1972" totalcount="5" value="----dp-uuuuu----uu-------------------------uffffffffffff--dduuud------"/>
+    <sequence taxon="SUR-E1-1981" totalcount="5" value="---dpp----uu----uusssssssssssssssssss----------------------uuu--------"/>
+    <sequence taxon="SUR-E1-1989" totalcount="5" value="---dpp----uu----uusssssssssssssssssss----------------------uuu--------"/>
+    <sequence taxon="SUR-E2-1981" totalcount="5" value="dd-dpp----------puussssssssssssssssssss-------------------------------"/>
+    <sequence taxon="SUR-E3-1981" totalcount="5" value="---dpp---puu----uusssssssssssssssss----------------------------dd-----"/>
+    <sequence taxon="SUR-E4-1989" totalcount="5" value="pp-ppp----------ppssssssssssssss------------fffffffff----------------u"/>
+    <sequence taxon="SUR-E5-1989" totalcount="5" value="dd-dpp----------ppsssssssssssssss-----------fffffff-------------------"/>
+    <sequence taxon="SUR-F1-2008" totalcount="5" value="---ppp----------pp-------------------------uffffffffffff-fffffffff---f"/>
+    <sequence taxon="SUR-F1-2012" totalcount="5" value="---ppp----------pp-------------------------uffffffffffff-fffffffff---f"/>
+    <sequence taxon="SUR-F2-2008" totalcount="5" value="---------uuu----pu-------------------------uffffffffffff-ffffffff-----"/>
+    <sequence taxon="SUR-F2-2011" totalcount="5" value="---------uuu----pu-------------------------uffffffffffff-ffffffff-----"/>
+    <sequence taxon="SUR-F3-2009" totalcount="5" value="dp-ppp----------psssssssssssssssssssssdd------------------------------"/>
+    <sequence taxon="SUR-F4-2011" totalcount="5" value="---------uuu----uu-------------------------uffffffffffff-fffffd-------"/>
+    <sequence taxon="SUR-F4-2012" totalcount="5" value="---------uuu----uu-------------------------uffffffffffff-fffffd-------"/>
+    <sequence taxon="SUR-F5-2011" totalcount="5" value="----------uu----uu-------------------------uffffffffffff-ffffffu------"/>
+    <sequence taxon="SUR-G1-2008" totalcount="5" value="-p-ppp----------ppssssssssssssp--------------------------------ddd----"/>
+    <sequence taxon="SUR-G1-2009" totalcount="5" value="-p-ppp----------ppssssssssssssp--------------------------------ddd----"/>
+    <sequence taxon="SUR-H1-2008" totalcount="5" value="-p-pppuuuuuu----uu-------------------------u-----ddddddpppdpuudd------"/>
+    <sequence taxon="SUR-H1-2012" totalcount="5" value="-p-pppuuuuuu----uu-------------------------u-----ddddddpppdpuudd------"/>
+    <sequence taxon="SUR-H2-2010" totalcount="5" value="------uuuuuu----uu-------------------------upppfffffdddppddpuuuduu----"/>
+    <sequence taxon="SUR-H2-2012" totalcount="5" value="------uuuuuu----uu-------------------------upppfffffdddppddpuuuduu----"/>
+    <sequence taxon="SUR-H3-2011" totalcount="5" value="----dpuuuuuu----uu-------------------------ufffffffffddp-pppuu--------"/>
+    <sequence taxon="SUR-I1-2008" totalcount="5" value="---------uuuppppuu-------------------------ufffffffddddd-ddppussssssss"/>
+    <sequence taxon="SUR-J1-2010" totalcount="5" value="uu--up----------pussssssssssssssssss----------------------------------"/>
+    <sequence taxon="SUR-J1-2015" totalcount="5" value="uu--up----------pussssssssssssssssss----------------------------------"/>
+    <sequence taxon="SUR-J2-2012" totalcount="5" value="uu--pp----------ppsssssssssssssssss-----------------------------------"/>
+    <sequence taxon="SUR-J3-2012" totalcount="5" value="---uup----------psssssssssssssssssssss--------------------------------"/>
+    <sequence taxon="SUR-J3-2019" totalcount="5" value="---uup----------psssssssssssssssssssss--------------------------------"/>
+    <sequence taxon="SUR-J4-2014" totalcount="5" value="----up----------pssssssssssssssssssssss-------------------------------"/>
+    <sequence taxon="SUR-J5-2017" totalcount="5" value="----dp----------pussssssssssssssssssssss------------------------------"/>
+    <sequence taxon="SUR-J5-2019" totalcount="5" value="----dp----------pussssssssssssssssssssss------------------------------"/>
+    <sequence taxon="SUR-J6-2017" totalcount="5" value="----pp----------psssssssssssssssssssss--------------------------------"/>
+    <sequence taxon="SUR-J7-2019" totalcount="5" value="---upp----------psssssssssssssssssssssd-------------------------------"/>
+    <sequence taxon="SUR-K1-2012" totalcount="5" value="----------uu----uud----------------------dpuffffffffffff-fffff--------"/>
+    <sequence taxon="SUR-K1-2017" totalcount="5" value="----------uu----uud----------------------dpuffffffffffff-fffff--------"/>
+    <sequence taxon="SUR-K2-2012" totalcount="5" value="----------uu----uud----------------------d-uffffffffffff-fffffff------"/>
+    <sequence taxon="SUR-K2-2017" totalcount="5" value="----------uu----uud----------------------d-uffffffffffff-fffffff------"/>
+    <sequence taxon="SUR-K3-2014" totalcount="5" value="----------uu----uud----------------------dpuffffffffffff-fffu---------"/>
+    <sequence taxon="SUR-K4-2015" totalcount="5" value="-----p---uuud--ddussssssssssssp---------------------------ppuu--------"/>
+    <sequence taxon="SUR-K4-2016" totalcount="5" value="-----p---uuud--ddussssssssssssp---------------------------ppuu--------"/>
+    <sequence taxon="SUR-K5-2018" totalcount="5" value="uuuddd----------pssssssssssssssssssssssssss---------------ppuuu-------"/>
+    <sequence taxon="SUR-K5-2019" totalcount="5" value="uuuddd----------pssssssssssssssssssssssssss---------------ppuuu-------"/>
+    <sequence taxon="SUR-K6-2019" totalcount="5" value="-----------u----uud----------------------dpuffffffffffff-ffffff-------"/>
+    <sequence taxon="SUR-L1-2012" totalcount="5" value="----------uup--ppu-------------------------uffffffffdddp---puuu-------"/>
+    </data>
+
+    <taxonset id="taxonSet" spec="beast.base.evolution.alignment.TaxonSet">
+        <taxon id="SUR-A1-1969" spec="Taxon"/>
+      <taxon id="SUR-A1-1972" spec="Taxon"/>
+      <taxon id="SUR-A2-1969" spec="Taxon"/>
+      <taxon id="SUR-A2-1970" spec="Taxon"/>
+      <taxon id="SUR-A3-1969" spec="Taxon"/>
+      <taxon id="SUR-A3-1970" spec="Taxon"/>
+      <taxon id="SUR-A4-1970" spec="Taxon"/>
+      <taxon id="SUR-A5-1970" spec="Taxon"/>
+      <taxon id="SUR-B1-1969" spec="Taxon"/>
+      <taxon id="SUR-B1-1972" spec="Taxon"/>
+      <taxon id="SUR-B3-1981" spec="Taxon"/>
+      <taxon id="SUR-D1-1969" spec="Taxon"/>
+      <taxon id="SUR-D1-1972" spec="Taxon"/>
+      <taxon id="SUR-D2-1970" spec="Taxon"/>
+      <taxon id="SUR-D2-1972" spec="Taxon"/>
+      <taxon id="SUR-E1-1981" spec="Taxon"/>
+      <taxon id="SUR-E1-1989" spec="Taxon"/>
+      <taxon id="SUR-E2-1981" spec="Taxon"/>
+      <taxon id="SUR-E3-1981" spec="Taxon"/>
+      <taxon id="SUR-E4-1989" spec="Taxon"/>
+      <taxon id="SUR-E5-1989" spec="Taxon"/>
+      <taxon id="SUR-F1-2008" spec="Taxon"/>
+      <taxon id="SUR-F1-2012" spec="Taxon"/>
+      <taxon id="SUR-F2-2008" spec="Taxon"/>
+      <taxon id="SUR-F2-2011" spec="Taxon"/>
+      <taxon id="SUR-F3-2009" spec="Taxon"/>
+      <taxon id="SUR-F4-2011" spec="Taxon"/>
+      <taxon id="SUR-F4-2012" spec="Taxon"/>
+      <taxon id="SUR-F5-2011" spec="Taxon"/>
+      <taxon id="SUR-G1-2008" spec="Taxon"/>
+      <taxon id="SUR-G1-2009" spec="Taxon"/>
+      <taxon id="SUR-H1-2008" spec="Taxon"/>
+      <taxon id="SUR-H1-2012" spec="Taxon"/>
+      <taxon id="SUR-H2-2010" spec="Taxon"/>
+      <taxon id="SUR-H2-2012" spec="Taxon"/>
+      <taxon id="SUR-H3-2011" spec="Taxon"/>
+      <taxon id="SUR-I1-2008" spec="Taxon"/>
+      <taxon id="SUR-J1-2010" spec="Taxon"/>
+      <taxon id="SUR-J1-2015" spec="Taxon"/>
+      <taxon id="SUR-J2-2012" spec="Taxon"/>
+      <taxon id="SUR-J3-2012" spec="Taxon"/>
+      <taxon id="SUR-J3-2019" spec="Taxon"/>
+      <taxon id="SUR-J4-2014" spec="Taxon"/>
+      <taxon id="SUR-J5-2017" spec="Taxon"/>
+      <taxon id="SUR-J5-2019" spec="Taxon"/>
+      <taxon id="SUR-J6-2017" spec="Taxon"/>
+      <taxon id="SUR-J7-2019" spec="Taxon"/>
+      <taxon id="SUR-K1-2012" spec="Taxon"/>
+      <taxon id="SUR-K1-2017" spec="Taxon"/>
+      <taxon id="SUR-K2-2012" spec="Taxon"/>
+      <taxon id="SUR-K2-2017" spec="Taxon"/>
+      <taxon id="SUR-K3-2014" spec="Taxon"/>
+      <taxon id="SUR-K4-2015" spec="Taxon"/>
+      <taxon id="SUR-K4-2016" spec="Taxon"/>
+      <taxon id="SUR-K5-2018" spec="Taxon"/>
+      <taxon id="SUR-K5-2019" spec="Taxon"/>
+      <taxon id="SUR-K6-2019" spec="Taxon"/>
+      <taxon id="SUR-L1-2012" spec="Taxon"/>
+    </taxonset>
+
+    <run id="mcmc" spec="MCMC" chainLength="200000000">
+      <state id="state" storeEvery="40000">
+        <tree id="tree" spec="sr.evolution.tree.SRTree" nodetype="sr.evolution.tree.SRNode" name="stateNode">
+          <trait id="dates" spec="beast.base.evolution.tree.TraitSet" traitname="date-backward" value="SUR-A1-1969=50,SUR-A1-1972=47,SUR-A2-1969=50,SUR-A2-1970=49,SUR-A3-1969=50,SUR-A3-1970=49,SUR-A4-1970=49,SUR-A5-1970=49,SUR-B1-1969=50,SUR-B1-1972=47,SUR-B3-1981=38,SUR-D1-1969=50,SUR-D1-1972=47,SUR-D2-1970=49,SUR-D2-1972=47,SUR-E1-1981=38,SUR-E1-1989=30,SUR-E2-1981=38,SUR-E3-1981=38,SUR-E4-1989=30,SUR-E5-1989=30,SUR-F1-2008=11,SUR-F1-2012=7,SUR-F2-2008=11,SUR-F2-2011=8,SUR-F3-2009=10,SUR-F4-2011=8,SUR-F4-2012=7,SUR-F5-2011=8,SUR-G1-2008=11,SUR-G1-2009=10,SUR-H1-2008=11,SUR-H1-2012=7,SUR-H2-2010=9,SUR-H2-2012=7,SUR-H3-2011=8,SUR-I1-2008=11,SUR-J1-2010=9,SUR-J1-2015=4,SUR-J2-2012=7,SUR-J3-2012=7,SUR-J3-2019=0,SUR-J4-2014=5,SUR-J5-2017=2,SUR-J5-2019=0,SUR-J6-2017=2,SUR-J7-2019=0,SUR-K1-2012=7,SUR-K1-2017=2,SUR-K2-2012=7,SUR-K2-2017=2,SUR-K3-2014=5,SUR-K4-2015=4,SUR-K4-2016=3,SUR-K5-2018=1,SUR-K5-2019=0,SUR-K6-2019=0,SUR-L1-2012=7">
+            <taxa idref="taxonSet"/>
+          </trait>
+          <taxonset idref="taxonSet"/>
+            <stratigraphicRange id="range_SUR-A1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-A1-1969" lastOccurrence="@SUR-A1-1972"/>
+          <stratigraphicRange id="range_SUR-A2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-A2-1969" lastOccurrence="@SUR-A2-1970"/>
+          <stratigraphicRange id="range_SUR-A3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-A3-1969" lastOccurrence="@SUR-A3-1970"/>
+          <stratigraphicRange id="range_SUR-A4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-A4-1970" lastOccurrence="@SUR-A4-1970"/>
+          <stratigraphicRange id="range_SUR-A5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-A5-1970" lastOccurrence="@SUR-A5-1970"/>
+          <stratigraphicRange id="range_SUR-B1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-B1-1969" lastOccurrence="@SUR-B1-1972"/>
+          <stratigraphicRange id="range_SUR-B3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-B3-1981" lastOccurrence="@SUR-B3-1981"/>
+          <stratigraphicRange id="range_SUR-D1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-D1-1969" lastOccurrence="@SUR-D1-1972"/>
+          <stratigraphicRange id="range_SUR-D2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-D2-1970" lastOccurrence="@SUR-D2-1972"/>
+          <stratigraphicRange id="range_SUR-E1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-E1-1981" lastOccurrence="@SUR-E1-1989"/>
+          <stratigraphicRange id="range_SUR-E2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-E2-1981" lastOccurrence="@SUR-E2-1981"/>
+          <stratigraphicRange id="range_SUR-E3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-E3-1981" lastOccurrence="@SUR-E3-1981"/>
+          <stratigraphicRange id="range_SUR-E4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-E4-1989" lastOccurrence="@SUR-E4-1989"/>
+          <stratigraphicRange id="range_SUR-E5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-E5-1989" lastOccurrence="@SUR-E5-1989"/>
+          <stratigraphicRange id="range_SUR-F1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-F1-2008" lastOccurrence="@SUR-F1-2012"/>
+          <stratigraphicRange id="range_SUR-F2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-F2-2008" lastOccurrence="@SUR-F2-2011"/>
+          <stratigraphicRange id="range_SUR-F3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-F3-2009" lastOccurrence="@SUR-F3-2009"/>
+          <stratigraphicRange id="range_SUR-F4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-F4-2011" lastOccurrence="@SUR-F4-2012"/>
+          <stratigraphicRange id="range_SUR-F5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-F5-2011" lastOccurrence="@SUR-F5-2011"/>
+          <stratigraphicRange id="range_SUR-G1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-G1-2008" lastOccurrence="@SUR-G1-2009"/>
+          <stratigraphicRange id="range_SUR-H1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-H1-2008" lastOccurrence="@SUR-H1-2012"/>
+          <stratigraphicRange id="range_SUR-H2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-H2-2010" lastOccurrence="@SUR-H2-2012"/>
+          <stratigraphicRange id="range_SUR-H3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-H3-2011" lastOccurrence="@SUR-H3-2011"/>
+          <stratigraphicRange id="range_SUR-I1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-I1-2008" lastOccurrence="@SUR-I1-2008"/>
+          <stratigraphicRange id="range_SUR-J1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J1-2010" lastOccurrence="@SUR-J1-2015"/>
+          <stratigraphicRange id="range_SUR-J2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J2-2012" lastOccurrence="@SUR-J2-2012"/>
+          <stratigraphicRange id="range_SUR-J3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J3-2012" lastOccurrence="@SUR-J3-2019"/>
+          <stratigraphicRange id="range_SUR-J4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J4-2014" lastOccurrence="@SUR-J4-2014"/>
+          <stratigraphicRange id="range_SUR-J5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J5-2017" lastOccurrence="@SUR-J5-2019"/>
+          <stratigraphicRange id="range_SUR-J6" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J6-2017" lastOccurrence="@SUR-J6-2017"/>
+          <stratigraphicRange id="range_SUR-J7" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-J7-2019" lastOccurrence="@SUR-J7-2019"/>
+          <stratigraphicRange id="range_SUR-K1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-K1-2012" lastOccurrence="@SUR-K1-2017"/>
+          <stratigraphicRange id="range_SUR-K2" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-K2-2012" lastOccurrence="@SUR-K2-2017"/>
+          <stratigraphicRange id="range_SUR-K3" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-K3-2014" lastOccurrence="@SUR-K3-2014"/>
+          <stratigraphicRange id="range_SUR-K4" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-K4-2015" lastOccurrence="@SUR-K4-2016"/>
+          <stratigraphicRange id="range_SUR-K5" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-K5-2018" lastOccurrence="@SUR-K5-2019"/>
+          <stratigraphicRange id="range_SUR-K6" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-K6-2019" lastOccurrence="@SUR-K6-2019"/>
+          <stratigraphicRange id="range_SUR-L1" spec="sr.evolution.sranges.StratigraphicRange" firstOccurrence="@SUR-L1-2012" lastOccurrence="@SUR-L1-2012"/>
+        </tree>
+        <parameter id="origin" name="stateNode" lower="0.0" upper="1000.0">100.0</parameter>
+        <parameter id="birth" name="stateNode" lower="0.0">0.1</parameter>
+        <parameter id="death" name="stateNode" lower="0.0">0.05</parameter>
+        <parameter id="psi" name="stateNode" lower="0.0">0.1</parameter>
+        <parameter id="clockMean" name="stateNode" lower="0.0">0.1</parameter>
+        <stateNode id="rateCategories" spec="parameter.IntegerParameter" dimension="114">1</stateNode>
+        <parameter id="alpha" name="stateNode" lower="0.0">1.0</parameter>
+        <parameter id="er" name="stateNode" lower="0.0" upper="1.0" dimension="10">0.1</parameter>
+        <parameter id="sf" name="stateNode" lower="0.0" upper="1.0" dimension="5">0.2</parameter>
+      </state>
+
+      <init estimate="false" id="startTree" initial="@tree" spec="sr.evolution.tree.RandomSRangeTree" nodetype="sr.evolution.tree.SRNode" taxonset="@taxonSet">
+        <populationModel spec="beast.base.evolution.tree.coalescent.ConstantPopulation"><parameter name="popSize">1.0</parameter></populationModel>
+        <stratigraphicRange idref="range_SUR-A1"/>
+      <stratigraphicRange idref="range_SUR-A2"/>
+      <stratigraphicRange idref="range_SUR-A3"/>
+      <stratigraphicRange idref="range_SUR-A4"/>
+      <stratigraphicRange idref="range_SUR-A5"/>
+      <stratigraphicRange idref="range_SUR-B1"/>
+      <stratigraphicRange idref="range_SUR-B3"/>
+      <stratigraphicRange idref="range_SUR-D1"/>
+      <stratigraphicRange idref="range_SUR-D2"/>
+      <stratigraphicRange idref="range_SUR-E1"/>
+      <stratigraphicRange idref="range_SUR-E2"/>
+      <stratigraphicRange idref="range_SUR-E3"/>
+      <stratigraphicRange idref="range_SUR-E4"/>
+      <stratigraphicRange idref="range_SUR-E5"/>
+      <stratigraphicRange idref="range_SUR-F1"/>
+      <stratigraphicRange idref="range_SUR-F2"/>
+      <stratigraphicRange idref="range_SUR-F3"/>
+      <stratigraphicRange idref="range_SUR-F4"/>
+      <stratigraphicRange idref="range_SUR-F5"/>
+      <stratigraphicRange idref="range_SUR-G1"/>
+      <stratigraphicRange idref="range_SUR-H1"/>
+      <stratigraphicRange idref="range_SUR-H2"/>
+      <stratigraphicRange idref="range_SUR-H3"/>
+      <stratigraphicRange idref="range_SUR-I1"/>
+      <stratigraphicRange idref="range_SUR-J1"/>
+      <stratigraphicRange idref="range_SUR-J2"/>
+      <stratigraphicRange idref="range_SUR-J3"/>
+      <stratigraphicRange idref="range_SUR-J4"/>
+      <stratigraphicRange idref="range_SUR-J5"/>
+      <stratigraphicRange idref="range_SUR-J6"/>
+      <stratigraphicRange idref="range_SUR-J7"/>
+      <stratigraphicRange idref="range_SUR-K1"/>
+      <stratigraphicRange idref="range_SUR-K2"/>
+      <stratigraphicRange idref="range_SUR-K3"/>
+      <stratigraphicRange idref="range_SUR-K4"/>
+      <stratigraphicRange idref="range_SUR-K5"/>
+      <stratigraphicRange idref="range_SUR-K6"/>
+      <stratigraphicRange idref="range_SUR-L1"/>
+      </init>
+
+      <distribution id="posterior" spec="CompoundDistribution">
+        <distribution id="prior" spec="CompoundDistribution">
+          <distribution id="treePrior" spec="sr.speciation.SRangesBirthDeathModel" tree="@tree" origin="@origin" birthRate="@birth" deathRate="@death" samplingRate="@psi" conditionOnSampling="false" conditionOnRhoSampling="false">
+            <parameter estimate="false" name="removalProbability" lower="0.0" upper="1.0">0.0</parameter>
+            <parameter estimate="false" name="rho" lower="0.0" upper="1.0">1.0</parameter>
+          </distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@origin"><distr spec="beast.base.inference.distribution.Uniform" lower="0.0" upper="1000.0"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@birth"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@death"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@psi"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@clockMean"><distr spec="beast.base.inference.distribution.Exponential" mean="0.1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@alpha"><distr spec="beast.base.inference.distribution.Exponential" mean="1.0"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@er"><distr spec="beast.base.inference.distribution.Dirichlet" alpha="1 1 1 1 1 1 1 1 1 1"/></distribution>
+          <distribution spec="beast.base.inference.distribution.Prior" x="@sf"><distr spec="beast.base.inference.distribution.Dirichlet" alpha="1 1 1 1 1"/></distribution>
+        </distribution>
+        <distribution id="likelihood" spec="TreeLikelihood" data="@song" tree="@tree">
+          <siteModel id="siteModel" spec="SiteModel" gammaCategoryCount="4" shape="@alpha">
+            <substModel id="gtr" spec="beastclassic.evolution.substitutionmodel.SVSGeneralSubstitutionModel" symmetric="true" rates="@er">
+              <rateIndicator spec="parameter.BooleanParameter" estimate="false" dimension="10">true</rateIndicator>
+              <frequencies spec="Frequencies" frequencies="@sf"/>
+            </substModel>
+          </siteModel>
+          <branchRateModel id="clock" spec="beast.base.evolution.branchratemodel.UCRelaxedClockModel" clock.rate="@clockMean" rateCategories="@rateCategories" tree="@tree">
+            <distr spec="beast.base.inference.distribution.Exponential" mean="1.0"/>
+          </branchRateModel>
+        </distribution>
+      </distribution>
+
+      <operator spec="sr.evolution.operators.SRWilsonBalding" tree="@tree" weight="20"/>
+      <operator spec="sr.evolution.operators.LeftRightChildSwap" tree="@tree" weight="10"/>
+      <operator spec="sr.evolution.operators.SRLeafToSampledAncestorJump" tree="@tree" weight="10"/>
+      <operator spec="sa.evolution.operators.SAUniform" tree="@tree" weight="20"/>
+      <operator spec="sa.evolution.operators.SAScaleOperator" scaleFactor="0.95" tree="@tree" weight="10"/>
+      <operator spec="sa.evolution.operators.SAScaleOperator" scaleFactor="0.95" rootOnly="true" tree="@tree" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@origin" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@birth" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@death" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@psi" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@clockMean" scaleFactor="0.75" weight="5"/>
+      <operator spec="ScaleOperator" parameter="@alpha" scaleFactor="0.75" weight="5"/>
+      <operator spec="DeltaExchangeOperator" parameter="@er" delta="0.05" weight="20"/>
+      <operator spec="DeltaExchangeOperator" parameter="@sf" delta="0.05" weight="20"/>
+      <operator spec="IntRandomWalkOperator" parameter="@rateCategories" windowSize="1" weight="10"/>
+      <operator spec="SwapOperator" intparameter="@rateCategories" weight="10"/>
+      <operator spec="UniformOperator" parameter="@rateCategories" weight="10"/>
+
+      <logger id="tracelog" fileName="output/sranges/SUR_agnostic_full_bounds_SR.$(seed).log" logEvery="40000" model="@posterior" sanitiseHeaders="true" sort="smart">
+        <log idref="posterior"/>
+        <log idref="likelihood"/>
+        <log idref="prior"/>
+        <log idref="origin"/>
+        <log idref="birth"/>
+        <log idref="death"/>
+        <log idref="psi"/>
+        <log idref="clockMean"/>
+        <log idref="alpha"/>
+        <log idref="er"/>
+        <log idref="sf"/>
+        <log spec="beast.base.evolution.tree.TreeStatLogger" tree="@tree"/>
+  
+      </logger>
+      <logger id="treelog" fileName="output/sranges/SUR_agnostic_full_bounds_SR.$(seed).trees" logEvery="40000" mode="tree">
+        <log spec="beast.base.evolution.TreeWithMetaDataLogger" tree="@tree" branchratemodel="@clock"/>
+      </logger>
+      <logger id="screenlog" logEvery="10000000"><log idref="posterior"/><log idref="likelihood"/></logger>
+    </run>
+  </beast>
+  

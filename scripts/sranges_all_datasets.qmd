@@ -1,0 +1,195 @@
+---
+title: sRanges on all datasets
+subtitle: Does treating song types as ranges change the parameters of the main analyses?
+author: <a href="https://marce10.github.io/">Marcelo Araya-Salas</a>
+date: "`r Sys.Date()`"
+toc: true
+toc-depth: 2
+toc-location: left
+number-sections: true
+highlight-style: pygments
+execute:
+  freeze: auto
+format:
+  html:
+    df-print: kable
+    code-fold: true
+    code-tools: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r set root directory, echo = FALSE}
+
+# set working directory as project directory
+knitr::opts_knit$set(root.dir = "..")
+
+```
+
+<div class="alert alert-info">
+
+# Purpose {.unnumbered .unlisted}
+
+Run the sRanges tree prior (stratigraphic ranges, BEAST2) on the 24 `bounds` datasets of the main analyses and compare its parameters with the fossilized birth-death model with sampled ancestors (SA) run in RevBayes on the same data. The [RevBayes vs BEAST2 comparison](revbayes_beast2_comparison.qmd) showed on two leks that the data favor sRanges over SA (log Bayes factor of about 9 to 10); here we ask whether that choice changes the estimates.
+
+</div>
+
+```{r load packages, message = FALSE, warning = FALSE}
+
+sketchy::load_packages(packages = c("knitr", "ggplot2"))
+theme_set(theme_classic(base_size = 13))
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, dpi = 120, fig.retina = 1)
+
+sr_dir <- "./output/sranges"
+lek_cols <- c(BR1 = "#2a6f97", CCE = "#e07a5f", HC1 = "#81b29a", SUR = "#7b6d8d", TR1 = "#c9a227")
+param_labels <- c(diversification = "Diversification", turnover = "Turnover", speciation_rate = "Speciation",
+                  extinction_rate = "Extinction", psi = "Sampling (psi)", origin_time = "Origin time",
+                  root_age = "Root age", clock_rate = "Mean clock rate", alpha = "Gamma shape (alpha)")
+
+```
+
+```{r read results}
+
+conv <- read.csv(file.path(sr_dir, "sranges_convergence.csv"))
+conv$min_ess <- pmin(conv$ess_run1, conv$ess_run2)
+cmp <- read.csv(file.path(sr_dir, "sranges_vs_sa.csv"))
+cmp$rel <- 100 * (cmp$median_sr / cmp$median_sa - 1)
+cmp$parameter <- factor(cmp$parameter, levels = rev(names(param_labels)))
+times <- read.delim(file.path(sr_dir, "run_times.tsv"), header = FALSE, col.names = c("id", "seed", "exit", "seconds"))
+
+pm <- function(p, col = "ks", h = NULL) {
+  x <- cmp[cmp$parameter == p & (is.null(h) | cmp$historical %in% h), col]
+  sprintf(if (col == "rel") "%+.0f%%" else "%.2f", median(x))
+}
+ext <- function(l, col) median(cmp[cmp$parameter == "extinction_rate" & cmp$lek == l, col])
+ext_rng <- function(col) range(tapply(cmp[cmp$parameter == "extinction_rate", col], cmp$lek[cmp$parameter == "extinction_rate"], median))
+
+```
+
+<div class="alert alert-success">
+
+# Bottom line {.unnumbered .unlisted}
+
+- **All runs converged**: effective sample size of at least `r round(min(conv$min_ess))` in every parameter and run, potential scale reduction factor at most `r sprintf("%.3f", max(conv$psrf))`
+- **Diversification does not change**: the posteriors of sRanges and SA are as similar as two runs of the same model (Kolmogorov-Smirnov distance `r pm("diversification")`, the same as between runs). The same holds for the clock rate and the gamma shape, and for turnover except in BR1, where it rises with extinction. Ages change by a few percent
+- **Speciation and extinction move together**: where SA estimates a very low extinction rate (BR1, and TR1 with the MAFFT-agnostic alignment), sRanges raises both rates without changing their difference. With sRanges, extinction rates are more similar across leks (median `r sprintf("%.2f", ext_rng("median_sr")[1])` to `r sprintf("%.2f", ext_rng("median_sr")[2])`, vs `r sprintf("%.2f", ext_rng("median_sa")[1])` to `r sprintf("%.2f", ext_rng("median_sa")[2])` with SA)
+- **The sampling rate is higher with sRanges**, but it is not the same parameter: sampled years per lineage and year in SA, sampled range ends in sRanges
+- **Implication**: the conclusions that rest on net diversification, ages and rates of song change do not depend on the tree prior. Statements about song loss (extinction) or origination on their own should be reported with both models, as sRanges, which fits better, gives higher rates in some leks
+
+</div>
+
+&nbsp;
+
+# Methods
+
+- **Data**: the 24 `bounds` datasets (5 leks, 3 alignments, full and recent historical records; the `none` datasets have no historical song types, so every range would have a single sample). Each song type is one range from its first to its last year. The sequences and sample ages are the same as in the RevBayes runs
+- **Model**: same as the RevBayes runs except the tree prior: relaxed clock with exponential branch rates, 5-state GTR + gamma, the same priors, all extant song types sampled, conditioned on the origin time. Tree prior and operators as in the [RevBayes vs BEAST2 comparison](revbayes_beast2_comparison.qmd), including the two tree moves added for the marginal likelihoods
+- **Runs**: BEAST2 2.7.7 with SRanges 0.1.3, two independent runs per dataset, 50, 100 or 200 million states depending on the number of taxa, 5,000 samples logged, first 10% discarded. Scripts: `scripts/sranges/make_xml.R`, `run_sranges.sh` and `sranges_comparison.R`
+- **Comparison**: for each dataset and parameter, the Kolmogorov-Smirnov distance between the pooled posteriors of sRanges and SA (0 = the same distribution, 1 = no overlap), with the distance between the two runs of each model as the reference for "no difference", and the difference between medians. The root age of the RevBayes runs is computed from 500 trees per run
+
+# Convergence
+
+```{r convergence}
+
+agg <- merge(aggregate(cbind(min_ess) ~ parameter, conv, min),
+             aggregate(cbind(psrf, ks_runs) ~ parameter, conv, max))
+agg$parameter <- param_labels[agg$parameter]
+agg <- agg[match(param_labels, agg$parameter), ]
+data.frame(parameter = agg$parameter, minimum_ESS = round(agg$min_ess), maximum_PSRF = sprintf("%.3f", agg$psrf),
+           maximum_KS_between_runs = sprintf("%.3f", agg$ks_runs), row.names = NULL)
+
+```
+
+Lowest effective sample size of the two runs, largest potential scale reduction factor and largest Kolmogorov-Smirnov distance between runs, across the 24 datasets. Run times: `r round(min(times$seconds) / 60)` minutes to `r sprintf("%.1f", max(times$seconds) / 3600)` hours per run on one core.
+
+# sRanges vs SA
+
+```{r ks plot, fig.width = 8, fig.height = 5.5}
+
+ref <- aggregate(cbind(ks_runs_sa, ks_runs_sr) ~ parameter, cmp, median)
+ref$ks_runs <- (ref$ks_runs_sa + ref$ks_runs_sr) / 2
+
+ggplot(cmp, aes(x = ks, y = parameter)) +
+  geom_point(data = ref, aes(x = ks_runs), shape = 124, size = 7, color = "gray50") +
+  geom_point(aes(color = lek), size = 2.5, alpha = 0.8, position = position_jitter(height = 0.15, seed = 1)) +
+  scale_color_manual(values = lek_cols) +
+  scale_y_discrete(labels = param_labels) +
+  labs(x = "Kolmogorov-Smirnov distance, sRanges vs SA", y = NULL, color = "Lek")
+
+```
+
+Each point is a dataset. Gray bars: median distance between two runs of the same model, the level expected with no difference.
+
+```{r ks table}
+
+tab <- aggregate(cbind(ks, rel) ~ parameter, cmp, median)
+tab <- tab[match(names(param_labels), tab$parameter), ]
+data.frame(parameter = param_labels[as.character(tab$parameter)],
+           KS_sRanges_vs_SA = sprintf("%.2f", tab$ks),
+           KS_between_runs = sprintf("%.2f", ref$ks_runs[match(tab$parameter, ref$parameter)]),
+           difference_in_median = sprintf("%+.0f%%", tab$rel), row.names = NULL)
+
+```
+
+Medians across the 24 datasets. The difference in median is relative to SA.
+
+- **Unchanged**: diversification (`r pm("diversification")`), turnover (`r pm("turnover")`, except BR1), clock rate (`r pm("clock_rate")`) and gamma shape (`r pm("alpha")`) are at or near the between-run level
+- **Ages**: the origin and root are slightly younger with sRanges (`r pm("origin_time", "rel")` and `r pm("root_age", "rel")`), with widely overlapping posteriors
+- **Speciation and extinction**: the largest changes (`r pm("speciation_rate")` and `r pm("extinction_rate")`), concentrated in some leks (next section)
+- **Sampling rate**: higher with sRanges (`r pm("psi", "rel", "full")` with full and `r pm("psi", "rel", "recent")` with recent records), as expected from its different meaning
+
+## Speciation and extinction by lek
+
+```{r rates plot, fig.width = 9, fig.height = 7}
+
+rates <- cmp[cmp$parameter %in% c("speciation_rate", "extinction_rate", "diversification"), ]
+rl <- rbind(data.frame(rates[, c("dataset", "lek", "parameter")], model = "SA",
+                       median = rates$median_sa, lower = rates$lower_sa, upper = rates$upper_sa),
+            data.frame(rates[, c("dataset", "lek", "parameter")], model = "sRanges",
+                       median = rates$median_sr, lower = rates$lower_sr, upper = rates$upper_sr))
+rl$parameter <- factor(param_labels[as.character(rl$parameter)], levels = param_labels[c("speciation_rate", "extinction_rate", "diversification")])
+rl$dataset <- factor(sub("_bounds$", "", rl$dataset), levels = rev(sort(unique(sub("_bounds$", "", rl$dataset)))))
+
+ggplot(rl, aes(x = median, y = dataset, color = model)) +
+  geom_vline(data = data.frame(parameter = factor("Diversification", levels = levels(rl$parameter)), x = 0),
+             aes(xintercept = x), color = "gray80") +
+  geom_pointrange(aes(xmin = lower, xmax = upper), size = 0.2, position = position_dodge(width = 0.6)) +
+  facet_wrap(~ parameter, scales = "free_x") +
+  scale_color_manual(values = c(SA = "gray55", sRanges = "#2a6f97")) +
+  labs(x = "Rate (per year)", y = NULL, color = NULL) +
+  theme(legend.position = "top")
+
+```
+
+Posterior medians and 95% intervals for each dataset (lek, alignment, historical records).
+
+```{r extinction table}
+
+leks <- sort(unique(cmp$lek))
+data.frame(lek = leks,
+           extinction_SA = sprintf("%.2f", sapply(leks, ext, "median_sa")),
+           extinction_sRanges = sprintf("%.2f", sapply(leks, ext, "median_sr")),
+           speciation_SA = sprintf("%.2f", sapply(leks, function(l) median(cmp$median_sa[cmp$parameter == "speciation_rate" & cmp$lek == l]))),
+           speciation_sRanges = sprintf("%.2f", sapply(leks, function(l) median(cmp$median_sr[cmp$parameter == "speciation_rate" & cmp$lek == l]))),
+           KS_extinction = sprintf("%.2f", sapply(leks, ext, "ks")), row.names = NULL)
+
+```
+
+Median across the datasets of each lek of the posterior medians, and of the Kolmogorov-Smirnov distance for extinction.
+
+- **BR1**: SA estimates a low extinction rate, and sRanges raises it, together with speciation, so that diversification stays the same. Extinction extinction goes from `r sprintf("%.2f", ext("BR1", "median_sa"))` to `r sprintf("%.2f", ext("BR1", "median_sr"))`. This matches the [RevBayes vs BEAST2 comparison](revbayes_beast2_comparison.qmd), where the higher loss rate of sRanges in BR1 was closer to the estimate from the `all` dataset, which includes the intermediate years of each song type
+- **TR1**: the same pattern only with the MAFFT-agnostic alignment, where SA gives the lowest extinction of the lek
+- **CCE, HC1 and SUR**: small changes; in SUR, sRanges gives slightly lower and narrower rates
+- **Why**: in SA, the two samples of a song type can be explained as an ancestor and its descendant or as two close tips, which affects how many lineages are inferred to arise and be lost. sRanges fixes each song type as one lineage between its first and last year, which constrains the number of origination and loss events
+
+---
+
+&nbsp;
+
+<font size="4">Session information</font>
+
+```{r session info, echo = FALSE}
+
+sessionInfo()
+
+```

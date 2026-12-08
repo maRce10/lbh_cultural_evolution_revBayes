@@ -1,0 +1,33 @@
+<itsabeastystatewerein version='2.0' sample='50000000'>
+<statenode id='tree'>((10[&amp;orientation=ancestor]:4.440346989793372,((9[&amp;orientation=ancestor]:1.0,8[&amp;orientation=ancestor]:0.0)19[&amp;orientation=ancestor]:3.695473003757277,((2[&amp;orientation=ancestor]:1.1827293927018272,11[&amp;orientation=descendant]:0.1827293927018272)25[&amp;orientation=ancestor]:1.5969417969381583,(13[&amp;orientation=descendant]:2.0,12[&amp;orientation=descendant]:0.0)17[&amp;orientation=descendant]:0.7796711896399855)22[&amp;orientation=descendant]:1.9158018141172914)32[&amp;orientation=descendant]:0.7448739860360947)31[&amp;orientation=ancestor]:0.6035302661680868,(((((14[&amp;orientation=ancestor]:1.0,7[&amp;orientation=ancestor]:0.0)18[&amp;orientation=ancestor]:2.0,6[&amp;orientation=ancestor]:0.0)29[&amp;orientation=ancestor]:0.07902620308086039,(1[&amp;orientation=descendant]:3.0,0[&amp;orientation=descendant]:0.0)30[&amp;orientation=descendant]:0.07902620308086039)23[&amp;orientation=ancestor]:1.5399572996516016,(4[&amp;orientation=descendant]:3.0,3[&amp;orientation=descendant]:0.0)27[&amp;orientation=descendant]:1.618983502732462)28[&amp;orientation=ancestor]:0.2868280456646275,((16[&amp;orientation=ancestor]:0.9938514575322152,15[&amp;orientation=descendant]:0.9938514575322152)21[&amp;orientation=ancestor]:2.1730791674414913,5[&amp;orientation=descendant]:3.1669306249737064)24[&amp;orientation=descendant]:1.738880923423383)20[&amp;orientation=descendant]:1.138065707564369)26[&amp;orientation=ancestor]:0.0</statenode>
+<statenode id='origin'>origin[1 1] (0.0,1000.0): 22.572145437642597 </statenode>
+<statenode id='birth'>birth[1 1] (0.0,Infinity): 0.1821309155039667 </statenode>
+<statenode id='death'>death[1 1] (0.0,Infinity): 0.1621429738712513 </statenode>
+<statenode id='psi'>psi[1 1] (0.0,Infinity): 0.08904279026750285 </statenode>
+<statenode id='clockMean'>clockMean[1 1] (0.0,Infinity): 0.042366249161258786 </statenode>
+<statenode id='rateCategories'>rateCategories[32 1] (0,31): 21 3 2 0 2 18 18 10 17 4 12 20 6 6 17 27 28 6 4 10 21 13 3 7 9 18 25 25 6 28 26 21 </statenode>
+<statenode id='alpha'>alpha[1 1] (0.001,1000.0): 1.2346674886128768 </statenode>
+<statenode id='er'>er[10 1] (0.0,1.0): 0.16240628214306285 0.04832440602969222 0.011416786218407563 0.38457386112996206 0.05119770867387556 0.02154160900654245 0.014265744166550347 0.006028901235828332 0.2261468692182672 0.07409783217781252 </statenode>
+<statenode id='sf'>sf[5 1] (0.0,1.0): 0.16472239295776722 0.21858916435364303 0.22552659549626566 0.20129586935893753 0.18986597783336734 </statenode>
+</itsabeastystatewerein>
+<!--
+{"operators":[
+{"id":"unknown","p":"NaN","accept":1562612,"reject":4149734,"acceptFC":1561913,"rejectFC":4148062,"rejectIv":421545,"rejectOp":284797},
+{"id":"unknown","p":"NaN","accept":2856270,"reject":0,"acceptFC":2855085,"rejectFC":0,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":"NaN","accept":44044,"reject":2812354,"acceptFC":44016,"rejectFC":2811192,"rejectIv":2690000,"rejectOp":2690000},
+{"id":"unknown","p":"NaN","accept":4436546,"reject":1281472,"acceptFC":4434641,"rejectFC":1280947,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":0.26581367068204104,"accept":184016,"reject":2675199,"acceptFC":183121,"rejectFC":2674896,"rejectIv":2527268,"rejectOp":1925433},
+{"id":"unknown","p":0.4584661525860317,"accept":235235,"reject":1194395,"acceptFC":234728,"rejectFC":1194291,"rejectIv":1012285,"rejectOp":336184},
+{"id":"unknown","p":0.447919672454498,"accept":358082,"reject":1070325,"acceptFC":357692,"rejectFC":1070081,"rejectIv":266280,"rejectOp":0},
+{"id":"unknown","p":0.2689411279002711,"accept":369890,"reject":1056610,"acceptFC":369428,"rejectFC":1056494,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":0.17350158774428562,"accept":381684,"reject":1046281,"acceptFC":381191,"rejectFC":1046161,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":0.22644688142493366,"accept":371345,"reject":1054900,"acceptFC":370877,"rejectFC":1054779,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":0.32056397667029973,"accept":393349,"reject":1034491,"acceptFC":392920,"rejectFC":1034336,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":0.17609388943404403,"accept":373727,"reject":1055750,"acceptFC":373252,"rejectFC":1055656,"rejectIv":2,"rejectOp":2},
+{"id":"unknown","p":6.72307394537968,"accept":95254,"reject":5615417,"acceptFC":93490,"rejectFC":5614817,"rejectIv":5476994,"rejectOp":5476994},
+{"id":"unknown","p":0.6360529700699593,"accept":917193,"reject":4798283,"acceptFC":915327,"rejectFC":4797887,"rejectIv":1875469,"rejectOp":1875469},
+{"id":"unknown","p":"NaN","accept":1796927,"reject":1062060,"acceptFC":1796211,"rejectFC":1061631,"rejectIv":1013168,"rejectOp":1013168},
+{"id":"unknown","p":"NaN","accept":1893581,"reject":963534,"acceptFC":1892822,"rejectFC":963108,"rejectIv":0,"rejectOp":0},
+{"id":"unknown","p":"NaN","accept":2222479,"reject":636962,"acceptFC":2221575,"rejectFC":636680,"rejectIv":0,"rejectOp":0}
+]}
+-->
