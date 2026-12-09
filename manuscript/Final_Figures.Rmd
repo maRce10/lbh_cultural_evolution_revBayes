@@ -197,148 +197,71 @@ ggsave(
 
 # Figure 2: Spectrograms of segmented songs
 
+Four songs coded with the 5 ms procedure (`scripts/song_segment_coding.qmd`): manual tone and trill sections (top strip) and the 5 ms states measured from them (second strip). Replaces the figure of the 20-segment coding (`Fig2_V1.png`).
+
 ```{r spectrograms}
 
-# copied from /home/m/Dropbox/Projects/LBH cult-evo/data_for_beti/segments_by_song_type.csv
-sgm_final <- read.csv("./data/processed/segments_by_song_type.csv")
+segs5 <- read.csv("./data/processed/song_segments_by_recording.csv")
+wav_file <- "./data/raw/segment_classification/contour-degradation_325_songs.wav"
+fig2_songs <- c("58-CCE-I2-2012", "109-HC1-F2-1992", "209-SUR-B1-1972", "303-TR1-E3-2012")
 
-sgmt.est <- readRDS("./data/processed/complete_segment_analysis_nov-2019.RDS")
+states5 <- c("D", "P", "U", "F", "S")
+state_lab <- c(D = "D: descending tone", P = "P: flat tone", U = "U: ascending tone", F = "F: fast trill", S = "S: slow trill")
+state_col <- setNames(viridis::viridis(5, option = "H", begin = 0.05, end = 0.95), states5)   # as in song_segment_coding.qmd
+state_txt <- c(D = "white", P = "black", U = "black", F = "black", S = "white")
+broad_col <- c(tone = "#4C78A8", trill = "#B279A2")
 
+range_ms <- 190      # same time axis in all panels
+flim <- c(1, 11)
+strip_h <- 1.25
 
-sub.sgmt <- sgmt.est[sgmt.est$lek.song.type %in% sgm_final$song.type, ]
+plot_song <- function(id, left_axis = TRUE, bottom_axis = TRUE) {
+  z <- segs5[segs5$ID == id, ]; z <- z[order(z$segment), ]
+  t0 <- max(0, (min(z$start) + max(z$end)) / 2 - range_ms / 2000); t1 <- t0 + range_ms / 1000   # song centred
+  w <- tuneR::readWave(wav_file, from = t0, to = t1, units = "seconds")
+  sp <- seewave::spectro(w, f = w@samp.rate, wl = 256, ovlp = 90, plot = FALSE, flim = c(0, 12))
+  amp <- sp$amp; amp[amp < -45] <- -45
+  ms <- function(x) (x - t0) * 1000
+  top <- flim[2] + 2 * strip_h
+  plot(NA, xlim = c(0, range_ms), ylim = c(flim[1], top), xaxs = "i", yaxs = "i", axes = FALSE, xlab = "", ylab = "")
+  fsel <- sp$freq >= flim[1] & sp$freq <= flim[2]
+  image(sp$time * 1000, sp$freq[fsel], t(amp[fsel, ]), col = gray.colors(40, start = 1, end = 0), add = TRUE, useRaster = TRUE)
+  # broad sections: runs of the same class
+  r <- rle(z$class); e <- cumsum(r$lengths); s <- c(1, head(e, -1) + 1)
+  rect(ms(z$start[s]), flim[2] + strip_h, ms(z$end[e]), top, col = broad_col[r$values], border = "white", lwd = 0.5)
+  lab <- ifelse(r$values == "tone", "Tone", "Trill")
+  fits <- 1.1 * strwidth(lab, cex = 0.6, font = 2) < ms(z$end[e]) - ms(z$start[s])
+  text(ms((z$start[s] + z$end[e]) / 2), flim[2] + 1.5 * strip_h, ifelse(fits, lab, ""), col = "white", cex = 0.6, font = 2)
+  # 5 ms states
+  rect(ms(z$start), flim[2], ms(z$end), flim[2] + strip_h, col = state_col[z$state], border = "white", lwd = 0.3)
+  text(ms((z$start + z$end) / 2), flim[2] + strip_h / 2, z$state, col = state_txt[z$state], cex = 0.42, font = 2)
+  # segment boundaries on the spectrogram
+  segments(ms(c(z$start, tail(z$end, 1))), flim[1], y1 = flim[2], col = adjustcolor("gray40", 0.35), lwd = 0.4)
+  if (left_axis) axis(2, at = c(2, 6, 10), las = 1, cex.axis = 0.7, tcl = -0.25, mgp = c(2, 0.4, 0), lwd = 0, lwd.ticks = 0.6)
+  if (bottom_axis) axis(1, at = seq(0, range_ms, 50), cex.axis = 0.7, tcl = -0.25, mgp = c(2, 0.3, 0), lwd = 0, lwd.ticks = 0.6)
+  mtext(sub("^[0-9]+-", "", id), side = 3, line = 0.15, cex = 0.62, adj = 0)
+  box(lwd = 0.6)
+}
 
-# sub.sgmt <- resample_est_waves(sub.sgmt, samp.rate = 44.1)
-sub.sgmt$segment_type[sub.sgmt$sound.files == "CCL-G1-4"][15] <- "d"
-sub.sgmt$end[sub.sgmt$sound.files == "SUR-J2-1"][20] <- sub.sgmt$end[sub.sgmt$sound.files == "SUR-J2-1"][20] + 0.005
-
-
-wl <- 190
-ovlp <- 99
-collevels <- seq(-40, 0, 5)
-pal <- reverse.gray.colors.2
-
- #if a matrix, then each row describes a screen with values for the left, right, bottom, and top of the screen (in that order) in NDC units, that is 0 at the lower left corner of the device surface, and 1 at the upper right corner.
-sub.sgmt$segment_type[sub.sgmt$sound.files == "SUR-K1-1"][5:6] <- c("p", "u")
-
-song_type <- c("SUR-K1-1", "CCL-G1-4", "SUR-E2-4", "SUR-J2-1")
-
-# HC1-I1-4 HC1-C4-4 "SUR-D1-2"
-tag_cols <- viridis::mako(6, alpha = 0.8, begin = 0.3)
-
-# column breaks
-left_margin <- 0.08
-right_margin <- 0.1
-cbs <- c(left_margin, ((1 - (left_margin + right_margin)) / 2) + left_margin, 1 - right_margin, 1)
-
-m <- rbind(c(cbs[1], cbs[2], 0.5, 1), # top left
-           c(cbs[2], cbs[3], 0.5, 1), # top right
-           c(cbs[1], cbs[2], 0, 0.5), # bottom left
-           c(cbs[2], cbs[3], 0, 0.5), # bottom right
-           c(0, cbs[1], 0, 1), # freq label
-           c(cbs[3], 1, 0, 1) # legend
-           )
-
-out <- split.screen(figs = m)
-  #testing layout screens
-      # for(i in 1:nrow(m))
-      # {screen(i)
-      #   par( mar = rep(0, 4))
-      #   plot(0.5, xlim = c(0,1), ylim = c(0,1), type = "n", axes = FALSE, xlab = "", ylab = "", xaxt = "n", yaxt = "n")
-      #   box()
-      #   text(x = 0.5, y = 0.5, labels = i)
-      # }
-      # close.screen(all.screens = T)
-      # 
-# freq label
-screen(5)
-
-par(mar = c(0, 0, 0, 0), bg = adjustcolor("white", alpha.f = 0), new = T, xpd = NA)
-          plot(1, frame.plot = FALSE, xlim = c(0, 2), ylim = c(0, 2), type = "n", axes = FALSE, xlab = "", ylab = "", xaxt = "n", yaxt = "n")
-          text(x = 0.5, y = 1, "Frequency (kHz)", srt = 90, cex = 1)
-
-
-for (i in 1:length(song_type))
-{
-
-  screen(i)
-  
-  x_est <- sub.sgmt[which(sub.sgmt$sound.files == song_type[i]), ]
-
-  wv <- read_sound_file(x_est, index = 1, from = 0, to = Inf)
-
-  par(mar = c(if(i %in% c(1, 2)) 0 else 1, 
-            if(i %in% c(2, 4)) 0 else 0, 
-            if(i %in% c(1, 2)) 1 else 0, 
-            0))
-
-  warbleR:::spectro_wrblr_int2(wv, wl = wl, ovlp = ovlp, palette = pal, collevels = collevels, flim = c(0.2, 12.5), grid = FALSE, axisX = FALSE, flab = NULL, tlab = NULL, axisY =  FALSE)
-  
-  if(!i %in% c(2, 4)) {
-      
-     axis(2, at = seq(2, 10, 4), labels = seq(2, 10, 4), las = 1, cex.axis = 0.8)
+fig2 <- function() {
+  layout(rbind(c(1, 1), c(2, 3), c(4, 5)), heights = c(0.13, 1, 1))
+  par(oma = c(1.3, 2.6, 0, 0.3), cex = 1)
+  par(mar = c(0, 0, 0, 0)); plot.new()
+  legend("center", horiz = TRUE, bty = "n", fill = state_col, border = NA, legend = state_lab, cex = 0.62, x.intersp = 0.5, text.width = strwidth(state_lab, cex = 0.62) * 1.08)
+  for (i in seq_along(fig2_songs)) {
+    par(mar = c(if (i <= 2) 0.9 else 1.3, if (i %% 2 == 1) 0.4 else 0.8, 1, 0.2))
+    plot_song(fig2_songs[i], left_axis = i %% 2 == 1, bottom_axis = i > 2)
+    if (i == 1) {
+      mtext("sections", side = 2, at = flim[2] + 1.5 * strip_h, las = 1, line = 0.25, cex = 0.5)
+      mtext("5 ms", side = 2, at = flim[2] + 0.5 * strip_h, las = 1, line = 0.25, cex = 0.5)
+    }
   }
-  
-  polygon(x = rep(c(min(x_est$start), max(x_est$end)), each = 2), y = c(1.5, 11, 11, 1.5), lty = 3, border = "gray", col = NULL, lwd = 1.5)
-  
-  line_pos <- seq(min(x_est$start), max(x_est$end), length.out = 21)
-  
-  
-  # plot # 1
-    text(x = line_pos[1] + (line_pos[2] - line_pos[1]) / 2, y = 2, labels = 1, cex = 0.65)
-  
-  for (e in 2:20){
-    lines(x = rep(line_pos[e], 2), y = c(1.5, 11), lty = 3, lwd = 1.5, col = "gray")
-    if (e %in% seq(5, 20, 5))
-    text(x = line_pos[e] + (line_pos[2] - line_pos[1]) / 2, y = 2, labels = e, cex = 0.65)
-    }
-
-  # draw segment labels
-merge_sgmts <- as.data.frame(x_est[ , c("start", "end", "segment_type")])
-merge_sgmts$start <- line_pos[1:20]
-merge_sgmts$end <- line_pos[2:21]
-
-merge_sgmts <- merge_sgmts[merge_sgmts$segment_type != "delete", ]
-merge_sgmts$col <- tag_cols[as.numeric(factor(merge_sgmts$segment_type, levels = c("s", "m", "f", "d", "p", "u")))]
-
-
-for (e in 1:nrow(merge_sgmts)){
-    polygon(x = c(merge_sgmts$start[e], merge_sgmts$end[e], merge_sgmts$end[e], merge_sgmts$start[e]), y = c(11, 11, 12, 12), lty = 1, lwd = 1.5, col = merge_sgmts$col[e], border = "gray")
-
-  # add text label
-  text(x = mean(c(merge_sgmts$start[e], merge_sgmts$end[e])), y = 11.5, labels = toupper(merge_sgmts$segment_type[e]), cex = 0.8)
-  
-  # time bar
-  polygon(x = c(0.01, 0.03, 0.03, 0.01), y = c(0.5, 0.5, 1.2, 1.2), lty = 1, lwd = 1.5, col = "black")
-  
-  # add text label to time bar
-  text(x = 0.015, y = 0.85, labels = "20 ms", cex = 0.65, adj = 0.2, col = "white")
+  mtext("Frequency (kHz)", side = 2, outer = TRUE, line = 1.5, cex = 0.75, at = 0.47)
+  mtext("Time (ms)", side = 1, outer = TRUE, line = 0.35, cex = 0.75)
 }
 
-}
-
-screen(6)
-# legend
-par(mar = c(0, 0, 0, 0), oma = c(0, 0, 0, 0))
-          plot(0.5, xlim = c(0, 1), ylim = c(0, 1), type = "n", axes = FALSE, xlab = "", ylab = "", xaxt = "n", yaxt = "n", frame.plot = FALSE)  
-
-    leg_pos <- seq(0.9, 0.03, length.out = length(tag_cols) + 1)
-
-    for (y in 1:(length(tag_cols))){
-    polygon(x = c(0.1, 0.6, 0.6, 0.1), y = c(leg_pos[y] - 0.03, leg_pos[y] - 0.03, leg_pos[y] + 0.03, leg_pos[y] + 0.03), lty = 1, lwd = 1.5, col = tag_cols[y], border = "gray")
-          
-  # add text label 
-      text(x = 0.35, y = leg_pos[y], labels = toupper(new.code$new[y]), cex = 0.6, adj = 0.35, col = "black")
-      
-  # add description    
-      text(x = 0.35, y = leg_pos[y] - 0.07, labels = new.code$meaning[y], cex = 0.6, adj = 0.5, col = "black")
-    }
-    
-invisible(close.screen(all.screens = TRUE))
-
-# Then copy to PNG with your specifications
-dev.copy(png, filename = "./manuscript/Figures/Fig2_V1.png",
-         width = 200, height = 100, units = "mm", res = 300)
-
+png("./manuscript/Figures/Fig2_V2.png", width = 200, height = 115, units = "mm", res = 300)
+fig2()
 dev.off()
 
 ```
