@@ -60,7 +60,7 @@ flagged <- conv[conv$asdsf > 0.02 | conv$max_diff > 0.1, ]
 # Bottom line {.unnumbered .unlisted}
 
 - **`r sum(!(conv$asdsf > 0.02 | conv$max_diff > 0.1))` of `r nrow(conv)` models converged**: the two runs agree on the clades they sample (median ASDSF `r sprintf("%.3f", median(conv$asdsf))`, largest difference in clade frequency of `r sprintf("%.2f", max(conv$max_diff[!(conv$asdsf > 0.02 | conv$max_diff > 0.1)]))` or less) and every run has a topological effective sample size above `r floor(min(conv$min_ess) / 100) * 100`
-- **`r paste(flagged$model, collapse = ", ")` did not converge**: each run is stable on its own, but they disagree on the placement of one song type (see [Model that did not converge](#model-that-did-not-converge)). It needs a third, longer run before its trees are used. The tree space of the runs shows the same: only in this model does one run visit a region of tree space that the other does not
+- **`r paste(flagged$model, collapse = ", ")` did not converge**: each run is stable on its own, but they disagree on the placement of one song type (see [Model that did not converge](#model-that-did-not-converge)). Two extra runs agree with run 1, while run 2 also visits a second placement of that song type, so its parameters can be used but the placement of G1 should be reported as uncertain. The tree space of the runs shows the same: only in this model does one run visit a region of tree space that the other does not
 
 # Data and methods
 
@@ -263,10 +263,46 @@ bc <- bad_clades[[1]]
 
 Clades of song types with the largest difference in frequency between runs, and the mean posterior and likelihood of each run. In `r flagged$model[1]`, the runs disagree on where song type G1 goes: run 1 places it almost always in the clade with F3, J1 to J7, K4 and K5 (frequency `r bc$run1[bc$clade == "F3 G1 J1 J2 J3 J4 J5 J6 J7 K4 K5"]`), while run 2 splits between that position (`r bc$run2[bc$clade == "F3 G1 J1 J2 J3 J4 J5 J6 J7 K4 K5"]`) and next to E4 and E5 (`r bc$run2[bc$clade == "E4 E5 G1"]`). Run 2 also has a higher mean posterior. Each run is stationary (ASDSF between halves of `r round(flagged$asdsf_halves_run1[1], 3)` and `r round(flagged$asdsf_halves_run2[1], 3)`), so run 1 seems to have stayed in one of the two placements of G1 without visiting the other.
 
-All clades whose frequency differs by more than 0.1 between runs are the group of F3, J1 to J7, K4 and K5 or the group of E4 and E5, with or without G1, or larger clades that contain them. The rest of the tree agrees between runs. Before using this model:
+All clades whose frequency differs by more than 0.1 between runs are the group of F3, J1 to J7, K4 and K5 or the group of E4 and E5, with or without G1, or larger clades that contain them. The rest of the tree agrees between runs.
 
-- Run a third independent run, and longer runs if the disagreement persists, to check whether run 2 is representative
-- Alternatively, report the placement of G1 as uncertain, as run 2 suggests
+## Two extra runs
+
+Two more independent runs (run3 and run4, seeds 33033 and 44044, same settings; `RUNS="run3 run4" bash scripts/MCMC_runs.sh`) were added to check which of the first two is representative.
+
+```{r extra runs}
+
+extra_model <- "SUR_optimal_full_all_Uexp"
+extra_runs <- paste0("run", 1:4)
+g1_trace <- lapply(setNames(extra_runs, extra_runs), function(r) {
+  d <- read.delim(file.path(runs_dir, extra_model, paste0(extra_model, "_", r, ".trees")))
+  d <- d[round(seq(1, nrow(d), length.out = 1000)), ]
+  out <- t(vapply(d$fbd_tree, function(x) {
+    tr <- read.tree(text = x); st <- sub("-[0-9]{4}$", "", sub("^SUR-", "", tr$tip.label))
+    k <- vapply(prop.part(tr), function(p) paste(sort(unique(st[p])), collapse = " "), "")
+    c(e = "E4 E5 G1" %in% k, f = "F3 G1 J1 J2 J3 J4 J5 J6 J7 K4 K5" %in% k)
+  }, c(e = TRUE, f = TRUE), USE.NAMES = FALSE))
+  colnames(out) <- c("e", "f")
+  out
+})
+extra_logs <- lapply(setNames(extra_runs, extra_runs), function(r) read.delim(file.path(runs_dir, extra_model, paste0(extra_model, "_", r, ".log"))))
+extra <- data.frame(run = extra_runs,
+  G1_with_E4_E5 = sapply(g1_trace, function(x) round(mean(x[, "e"]), 2)),
+  G1_with_F3_J_K = sapply(g1_trace, function(x) round(mean(x[, "f"]), 2)),
+  switches = sapply(g1_trace, function(x) sum(diff(x[, "e"]) != 0)),
+  mean_posterior = sapply(extra_logs, function(l) round(mean(l$Posterior), 1)),
+  mean_likelihood = sapply(extra_logs, function(l) round(mean(l$Likelihood), 1)),
+  median_extinction = sapply(extra_logs, function(l) round(median(l$extinction_rate), 3)),
+  median_age_extant = sapply(extra_logs, function(l) round(median(l$age_extant), 1)), row.names = NULL)
+extra
+
+```
+
+Frequency of the two placements of G1 in 1000 trees per run, number of switches between them along the run, mean posterior and likelihood, and two parameters.
+
+- **Runs 3 and 4 behave like run 1**: they place G1 with F3, J1 to J7, K4 and K5 and never next to E4 and E5. Their song type clade frequencies agree with run 1 as closely as the runs of models that converged (ASDSF about 0.01), and all three differ from run 2 by about 0.056
+- **Run 2 is not stuck**: it moves between the two placements many times along the whole run, with a slightly higher likelihood (about 2 log units) and posterior. The other three runs never reach the placement next to E4 and E5, so a barrier between the two placements is crossed by run 2 but not by the others
+- **Parameters agree**: the diversification parameters, ages and clock rate are the same in all four runs (Kolmogorov-Smirnov distance between run 2 and the other runs at most 0.11), so the disagreement is limited to the position of G1
+- **Use**: the parameters of this model can be used as they are. Its trees should be used with the placement of G1 reported as uncertain: three of four runs place it with F3, J1 to J7, K4 and K5, and the run that also visits the other placement suggests that it may be next to E4 and E5 about half of the time
 
 # Notes
 

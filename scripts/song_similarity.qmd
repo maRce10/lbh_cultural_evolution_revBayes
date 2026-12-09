@@ -1,0 +1,188 @@
+---
+title: Song similarity within and between leks
+subtitle: Are song types of the same lek more similar, and do they diverge through time?
+author: <a href="https://marce10.github.io/">Marcelo Araya-Salas</a>
+date: "`r Sys.Date()`"
+toc: true
+toc-depth: 2
+toc-location: left
+number-sections: true
+highlight-style: pygments
+execute:
+  freeze: auto
+format:
+  html:
+    df-print: kable
+    code-fold: true
+    code-tools: true
+editor_options:
+  chunk_output_type: console
+---
+
+```{r set root directory, echo = FALSE}
+
+# set working directory as project directory
+knitr::opts_knit$set(root.dir = "..")
+
+```
+
+<div class="alert alert-info">
+
+# Purpose {.unnumbered .unlisted}
+
+Rerun the song similarity model of the first version of the study (`archive/source/regression_models.qmd`) on the new 5 ms song sequences ([Song segmenting](song_segment_coding.qmd)). The model tests whether song types of the same lek are more similar than song types of neighbouring leks, and whether dissimilarity grows with the time between song types.
+
+</div>
+
+```{r load packages, message = FALSE, warning = FALSE}
+
+sketchy::load_packages(packages = c("knitr", "ggplot2", "brms"))
+theme_set(theme_classic(base_size = 13))
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, dpi = 120, fig.retina = 1)
+
+out_dir <- "./output/song_similarity"
+fits <- list("First version (as published)" = readRDS("./archive/data/processed/song_similarity_model.rds"),
+             "First version, costs corrected" = readRDS(file.path(out_dir, "song_similarity_model_old_corrected.rds")),
+             "New 5 ms sequences" = readRDS(file.path(out_dir, "song_similarity_model_new.rds")))
+chk <- read.csv(file.path(out_dir, "om_check.csv"))
+
+```
+
+```{r estimates}
+
+terms <- c(same_lekTRUE = "Same lek", year.diff = "Time between song types (years)",
+           "same_lekTRUE:year.diff" = "Same lek × time")
+est <- do.call(rbind, lapply(names(fits), function(m) {
+  d <- as_draws_df(fits[[m]])
+  do.call(rbind, lapply(names(terms), function(p) {
+    x <- d[[paste0("b_", p)]]
+    data.frame(model = m, term = terms[[p]], median = median(x), lower = quantile(x, 0.025, names = FALSE),
+               upper = quantile(x, 0.975, names = FALSE), prob_positive = mean(x > 0))
+  }))
+}))
+within_slope <- sapply(fits, function(f) { d <- as_draws_df(f); x <- d$b_year.diff + d$`b_same_lekTRUE:year.diff`
+  c(median = median(x), lower = quantile(x, 0.025, names = FALSE), upper = quantile(x, 0.975, names = FALSE), p = mean(x > 0)) })
+conv <- sapply(fits, function(f) c(max_rhat = max(rhat(f), na.rm = TRUE), min_ess = min(neff_ratio(f), na.rm = TRUE) * ndraws(f),
+                                   pairs = nrow(f$data), song_types = length(unique(c(f$data$song1, f$data$song2)))))
+e <- function(m, t, col = "median", d = 3) sprintf(paste0("%.", d, "f"), est[est$model == m & est$term == terms[[t]], col])
+ci <- function(m, t, d = 3) sprintf(paste0("%.", d, "f (%.", d, "f to %.", d, "f)"), est$median[est$model == m & est$term == terms[[t]]],
+                                   est$lower[est$model == m & est$term == terms[[t]]], est$upper[est$model == m & est$term == terms[[t]]])
+sim <- function(m, t, d = 3) { k <- est$model == m & est$term == terms[[t]]
+  sprintf(paste0("%.", d, "f, UI %.", d, "f to %.", d, "f"), -est$median[k], -est$upper[k], -est$lower[k]) }
+nw <- "New 5 ms sequences"; v1 <- "First version (as published)"; v1c <- "First version, costs corrected"
+
+```
+
+<div class="alert alert-success">
+
+# Bottom line {.unnumbered .unlisted}
+
+- **Same lek, more similar**: with the new sequences, song types of the same lek are more similar than song types of neighbouring leks at the same time (difference in distance `r ci(nw, "same_lekTRUE")`; negative values mean more similar), as in the first version (`r ci(v1, "same_lekTRUE")`)
+- **Divergence through time**: `r if (est$lower[est$model == nw & est$term == terms[["year.diff"]]] > 0) "distance grows with the time between song types" else "the change in distance with the time between song types is uncertain"` (`r ci(nw, "year.diff", 4)` per year between leks), while within leks distance clearly grows with time (`r sprintf("%.4f (%.4f to %.4f)", within_slope["median", nw], within_slope["lower", nw], within_slope["upper", nw])` per year). The interaction is `r ci(nw, "same_lekTRUE:year.diff", 4)` (`r ci(v1, "same_lekTRUE:year.diff", 4)` in the first version): song types of the same lek start more similar and diverge faster than song types of neighbouring leks
+- **The first version used scrambled substitution costs**: TraMineR applied the substitution matrix in alphabetical order of the states, not in the order of its row names, so several tone-trill substitutions cost 1 instead of 2 and several substitutions within tones or within trills cost 2 instead of 1. Correcting the costs on the old coding gives `r ci(v1c, "same_lekTRUE")` for the same-lek effect
+- **For the manuscript**: the Results report the effects on similarity, i.e. with the sign of the distance effects reversed (same lek 0.031, UI 0.022 to 0.039; interaction −0.0006, UI −0.0010 to −0.0002). With the new sequences the same values are `r sim(nw, "same_lekTRUE")` and `r sim(nw, "same_lekTRUE:year.diff", 4)`
+
+</div>
+
+&nbsp;
+
+# Methods
+
+- **Sequences**: one 5 ms sequence per song type (`data/processed/song_sequences_by_song_type_all_leks.csv`), all leks with known study site and years. The first version used one 20-segment sequence per song type (`data/raw/segments_by_song_type.csv`)
+- **Distance**: optimal matching (weighted edit distance) with the costs of the first version: substitution 1 within tones (descending, flat, ascending) or within trills, 2 between a tone and a trill, insertion or deletion 3. Divided by the length of the longer sequence times the insertion cost, as returned by TraMineR's `seqdist(method = "OM", norm = "maxlength")` in the first version. The new sequences differ in length (`r paste(range(nchar(read.csv("./data/processed/song_sequences_by_song_type_all_leks.csv")$sequence)), collapse = " to ")` segments), so insertions and deletions are also used
+- **Pairs**: song types of the same study site (BR, HC, TR and Las Selvas), as in the first version
+- **Model**: Gaussian, `distance ~ same_lek * year.diff + (1 | mm(song1, song2))`, where `year.diff` is the shortest time between the years in which the two song types were recorded and the multi-membership intercept accounts for each song type appearing in many pairs. brms, 3 chains of 5000 iterations (half warm-up), `adapt_delta` = 0.99. Script: `scripts/song_similarity/song_similarity_model.R`
+- **Distance function**: TraMineR is not installed here, so the distance is computed with our own function, which reproduces the distances of the first version exactly (largest difference `r max(abs(chk$distance - chk$ours))` in `r nrow(chk)` random pairs) when given the costs that TraMineR actually used
+
+# Substitution costs of the first version
+
+The first version defined the substitution matrix with rows and columns in the order d, p, u, s, m, f (tones, then trills), but TraMineR applies a substitution matrix in the order of the alphabet of the sequences (d, f, m, p, s, u), ignoring the names. The costs actually used were therefore:
+
+```{r scrambled costs}
+
+states <- c("d", "p", "u", "s", "m", "f")
+sm <- matrix(2, 6, 6, dimnames = list(states, states))
+sm[c("d", "p", "u"), c("d", "p", "u")] <- 1; sm[c("s", "m", "f"), c("s", "m", "f")] <- 1; diag(sm) <- 0
+used <- sm; dimnames(used) <- list(sort(states), sort(states))
+ord <- c("d", "p", "u", "s", "m", "f")
+tab <- data.frame(pair = character(), intended = numeric(), used = numeric())
+for (i in 1:5) for (j in (i + 1):6) tab <- rbind(tab, data.frame(pair = paste(ord[i], ord[j], sep = "-"),
+  kind = if ((i <= 3) == (j <= 3)) "within category" else "tone-trill", intended = sm[ord[i], ord[j]], used = used[ord[i], ord[j]]))
+tab[tab$intended != tab$used, ]
+
+```
+
+Substitutions whose cost differed from the intended one (d, p, u: descending, flat and ascending tones; s, m, f: slow, medium and fast trills). Distances computed with the intended costs are what the methods describe. The model was refit on the old coding with the intended costs to separate the effect of the costs from that of the new coding.
+
+# Results
+
+```{r convergence}
+
+data.frame(model = names(fits), pairs = conv["pairs", ], song_types = conv["song_types", ],
+           max_Rhat = sprintf("%.3f", conv["max_rhat", ]), min_ESS = round(conv["min_ess", ]), row.names = NULL)
+
+```
+
+Number of pairs and song types, largest potential scale reduction factor and smallest effective sample size across parameters.
+
+```{r estimates plot, fig.width = 9, fig.height = 4}
+
+est$model <- factor(est$model, levels = rev(names(fits)))
+est$term <- factor(est$term, levels = terms)
+ggplot(est, aes(x = median, y = model, color = model)) +
+  geom_vline(xintercept = 0, color = "gray70") +
+  geom_pointrange(aes(xmin = lower, xmax = upper)) +
+  facet_wrap(~ term, scales = "free_x") +
+  scale_color_manual(values = c("gray60", "#e07a5f", "#2a6f97"), guide = "none") +
+  labs(x = "Effect on song distance (posterior median and 95% interval)", y = NULL)
+
+```
+
+```{r estimates table}
+
+data.frame(model = est$model, term = est$term, estimate = sprintf("%.4f (%.4f to %.4f)", est$median, est$lower, est$upper),
+           probability_positive = round(est$prob_positive, 3), row.names = NULL)
+
+data.frame(model = names(fits), slope_within_leks = sprintf("%.4f (%.4f to %.4f)", within_slope["median", ], within_slope["lower", ], within_slope["upper", ]),
+           probability_positive = round(within_slope["p", ], 3), row.names = NULL)
+
+```
+
+Posterior medians and 95% intervals. Second table: change in distance per year within leks (time effect plus interaction).
+
+```{r conditional effects, fig.width = 8, fig.height = 4.5}
+
+ce <- conditional_effects(fits[[nw]], effects = "year.diff:same_lek")[[1]]
+pairs_new <- read.csv(file.path(out_dir, "pairs_new.csv"))
+ggplot(ce, aes(x = year.diff, y = estimate__, color = same_lek, fill = same_lek)) +
+  geom_point(data = pairs_new, aes(x = year.diff, y = distance, color = same_lek), inherit.aes = FALSE, alpha = 0.08, size = 0.8,
+             position = position_jitter(width = 0.3, height = 0, seed = 1)) +
+  geom_ribbon(aes(ymin = lower__, ymax = upper__), alpha = 0.3, color = NA) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c(`TRUE` = "#2a6f97", `FALSE` = "#e07a5f"), labels = c(`TRUE` = "same lek", `FALSE` = "neighbouring leks")) +
+  scale_fill_manual(values = c(`TRUE` = "#2a6f97", `FALSE` = "#e07a5f"), labels = c(`TRUE` = "same lek", `FALSE` = "neighbouring leks")) +
+  labs(x = "Time between song types (years)", y = "Song distance", color = NULL, fill = NULL)
+
+```
+
+New 5 ms sequences: predicted distance (line and 95% interval) and observed pairs (points).
+
+```{r pp check, fig.width = 7, fig.height = 4}
+
+pp_check(fits[[nw]], ndraws = 50) + labs(x = "Song distance")
+
+```
+
+Posterior predictive check of the model with the new sequences: observed distribution of distances (dark line) and 50 simulated from the model.
+
+---
+
+&nbsp;
+
+<font size="4">Session information</font>
+
+```{r session info, echo = FALSE}
+
+sessionInfo()
+
+```

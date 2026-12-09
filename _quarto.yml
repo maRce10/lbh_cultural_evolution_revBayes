@@ -5,6 +5,7 @@ project:
     - index.qmd
     - scripts/song_segment_coding.qmd
     - scripts/song_alignment.qmd
+    - scripts/song_similarity.qmd
     - scripts/revbayes_beast2_comparison.qmd
     - scripts/sranges_all_datasets.qmd
     - scripts/tree_topology_convergence.qmd
@@ -28,6 +29,8 @@ website:
         text: Song segmenting
       - href: scripts/song_alignment.qmd
         text: Song alignment
+      - href: scripts/song_similarity.qmd
+        text: Song similarity
       - href: scripts/revbayes_beast2_comparison.qmd
         text: Compare RevBayes and BEAST2
       - href: scripts/sranges_all_datasets.qmd
