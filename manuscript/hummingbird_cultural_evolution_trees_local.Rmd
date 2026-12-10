@@ -145,7 +145,7 @@ Phylogenetic analyses were conducted with all three alignment strategies (MAFFT-
 
 We tested both global and relaxed clocks for modeling song cultural diversification. Branch rates under the global clock were drawn from an exponential prior with rate = 10. Branch rates under the relaxed clock were uncorrelated and drawn from an exponential prior, with their mean drawn from an exponential hyperprior with rate = 10. We compared clock models using marginal likelihood approximation via the stepping stone algorithm [@xie2010improving]. Marginal likelihoods were estimated with 100 power posteriors and three (five for datasets with the oldest records) independent replicates. Clock-model comparisons were conducted for each lek (BR1, CCE, HC1, SUR, TR1), alignment (MAFFT-agnostic, MAFFT-optimal, PRANK-TN93), historical dataset (oldest records included, recent records only, no historical records) and use of historical records per song type (all occurrences, bounds), 57 datasets in total. For diversification dynamics, tree comparisons and tests of model reliability (see below), we present results under the preferred clock model.
 
-We conducted two independent MCMC runs for each analysis, using the Metropolis-coupled MCMC sampler with four chains (one cold and three heated chains, with heating tuned during burn-in). Chains were run for 300,000 iterations following a burn-in of 100,000 iterations with parameter tuning every 400 iterations, and samples were saved every 100th iteration. We assessed MCMC performance using the package *coda* [@Plummer2006] in R [@RCT2021]. For parameters, we assumed convergence if the Gelman-Rubin potential scale-reduction factor (psrf) was < 1.05 and the effective sample size was > 200 in each run. For tree topologies, we compared the frequencies of the clades sampled by the two runs using the average standard deviation of split frequencies (ASDSF) for clades with a frequency of at least 0.1, and assumed convergence if the ASDSF was < 0.02 and no clade differed in frequency by more than 0.1 between runs. We plotted trees for visual inspection using the package *ggtree* [@Yu2017] and our summary using the package *ggplot2* [@Wickham2016] in R.
+We conducted two independent MCMC runs for each analysis, using the Metropolis-coupled MCMC sampler with four chains (one cold and three heated chains, with heating tuned during burn-in). Chains were run for 300,000 iterations following a burn-in of 100,000 iterations with parameter tuning every 400 iterations, and samples were saved every 100th iteration. We assessed MCMC performance using the package *coda* [@Plummer2006] in R [@RCT2021]. For parameters, we assumed convergence if the Gelman-Rubin potential scale-reduction factor (psrf) was < 1.05 and the effective sample size was > 200 in each run, after discarding the first 25% of the samples of each run. For tree topologies, we compared the frequencies of the clades sampled by the two runs using the average standard deviation of split frequencies (ASDSF) for clades with a frequency of at least 0.1, and assumed convergence if the ASDSF was < 0.02 and no clade differed in frequency by more than 0.1 between runs. We plotted trees for visual inspection using the package *ggtree* [@Yu2017] and our summary using the package *ggplot2* [@Wickham2016] in R.
 
 ### Model reliability
 
@@ -169,9 +169,9 @@ Finally, we assessed whether treating the first and last occurrence of a song ty
 
 ## Results
 
-We used the FBDP to model cultural change and diversification in five leks of the Long-billed Hermit. To do this we encoded song types as sequences of 5 ms segments in five sound categories (Fig. 2). The manual delimitation of tonal and trill sections was highly repeatable: recordings of the same song type made in consecutive years had the same broad sound type (tonal sound or trill) at 94% of song positions (Cohen's $\kappa$ = 0.88; 81 pairs of recordings of 35 song types), with similar agreement for recordings 2 to 5 years apart ($\kappa$ = 0.86; 99 pairs). The sections also agreed with the independent manual coding: both codings assigned the same broad sound type to 88% of song positions for copies of the same song type ($\kappa$ = 0.75), compared with 68% ($\kappa$ = 0.35) for song types from the same lek. Pairwise song sequence similarity supported the view that leks operate as cohesive cultural units. At zero temporal separation between recorded occurrences, song types from the same lek were more similar than song types from neighbouring leks of the same study site (effect size: 0.067, uncertainty interval (UI): 0.058 to 0.077). Within leks, similarity decreased steadily with temporal separation (-0.0014 per year, UI: -0.0018 to -0.0011), whereas between neighbouring leks it changed little over time (-0.0002 per year, UI: -0.0004 to 0.0000). Consequently, song types from the same lek were initially more similar but diverged faster than song types from different leks (interaction effect size: -0.0013, UI: -0.0017 to -0.0009), and after about five decades the similarity within leks approached that between leks.
+We used the FBDP to model cultural change and diversification in five leks of the Long-billed Hermit. To do this we encoded song types as sequences of 5 ms segments in five sound categories (Fig. 2). The manual delimitation of tonal and trill sections was highly repeatable: recordings of the same song type made in consecutive years had the same broad sound type (tonal sound or trill) at 94% of song positions (Cohen's $\kappa$ = 0.88; 81 pairs of recordings of 35 song types; Table S3), with similar agreement for recordings 2 to 5 years apart ($\kappa$ = 0.86; 99 pairs). The sections also agreed with the independent manual coding: both codings assigned the same broad sound type to 88% of song positions for copies of the same song type ($\kappa$ = 0.75), compared with 68% ($\kappa$ = 0.35) for song types from the same lek. Pairwise song sequence similarity supported the view that leks operate as cohesive cultural units. At zero temporal separation between recorded occurrences, song types from the same lek were more similar than song types from neighbouring leks of the same study site (effect size: 0.067, uncertainty interval (UI): 0.058 to 0.077). Within leks, similarity decreased steadily with temporal separation (-0.0014 per year, UI: -0.0018 to -0.0011), whereas between neighbouring leks it changed little over time (-0.0002 per year, UI: -0.0004 to 0.0000). Consequently, song types from the same lek were initially more similar but diverged faster than song types from different leks (interaction effect size: -0.0013, UI: -0.0017 to -0.0009), and after about five decades the similarity within leks approached that between leks.
 
-Leks differ markedly in size and in the length and completeness of their historical sampling records (Fig. 1d; 3). All 57 models met our convergence criteria for parameters (psrf $\leq$ 1.03 and effective sample size > 200 for all parameters, except the age of the extant song types in one model, with an effective sample size of 165). The two runs of 56 models also sampled the same tree topologies (median ASDSF = 0.006, at most 0.011). In the remaining model (SUR, MAFFT-optimal alignment, all occurrences of the oldest records), the runs disagreed on the placement of a single song type (G1). Two additional runs placed it as the first run did, while the second run alternated between this and a second placement, with nearly identical parameter estimates in all four runs. We therefore used this model for parameter estimates and report the placement of G1 as uncertain.
+Leks differ markedly in size and in the length and completeness of their historical sampling records (Fig. 1d; 3). All 57 models met our convergence criteria for the parameters of interest (likelihood, diversification and sampling rates, divergence times, mean clock rate and site-rate heterogeneity; psrf $\leq$ 1.04), with effective sample sizes above 200 except for the age of the extant song types in two CCE models with the full record (111 and 165; Table S1). Individual branch rates mixed less well: 628 of the 3,312 branch rates (19%) had psrf > 1.05 (up to 2.36), in 55 of the 57 models (Table S1). The two runs of 56 models also sampled the same tree topologies (median ASDSF = 0.006, at most 0.011). In the remaining model (SUR, MAFFT-optimal alignment, all occurrences of the oldest records), the runs disagreed on the placement of a single song type (G1). Two additional runs placed it as the first run did, while the second run alternated between this and a second placement, with nearly identical parameter estimates in all four runs. We therefore used this model for parameter estimates and report the placement of G1 as uncertain.
 
 
 <!--- Maybe this fig will need to be larger than this!--->
@@ -317,17 +317,61 @@ Our study demonstrates that phylogenetic models originally developed for biologi
 
 # Supporting Material
 
-## Supporting text 1
+```{r supplementary-tables, message=FALSE, echo=FALSE}
+library(knitr)
+s1 <- read.csv("./manuscript/supplementary/TableS1_mcmc_diagnostics.csv")
+s2 <- read.csv("./manuscript/supplementary/TableS2_posterior_predictive.csv")
+s3 <- read.csv("./manuscript/supplementary/TableS3_repeatability.csv")
+is_latex <- knitr::is_latex_output()
+```
 
-Repeatability of sound classification.
+**Table S1.** MCMC diagnostics of the 57 relaxed-clock models. Taxa: number of song type occurrences; sites: alignment length; psrf: maximum potential scale reduction factor and ESS: minimum effective sample size across the parameters of interest (likelihood, speciation, extinction and sampling rates, net diversification, turnover, origin time, age of the extant song types, mean clock rate and gamma shape); branch rates: number of branch rates with psrf > 1.05 out of all branch rates; ASDSF: average standard deviation of song type clade frequencies between runs, and max. diff.: largest difference in the frequency of a clade between runs. All occurrences: all; first and last occurrence: bounds. The SUR model with the MAFFT-optimal alignment, full record and all occurrences was run four times. The table is also provided as a separate file (TableS1_mcmc_diagnostics.csv).
 
-**Table S1.** MCMC diagnostics for all models (potential scale reduction factor, effective sample size and topology convergence between runs), with alignment length and number of sequences.
+```{r table-s1, echo=FALSE}
+x <- s1
+x$times[x$historical == "none"] <- "-"
+x$branch <- paste(x$branch_rates_psrf_above_1.05, "/", x$branch_rates)
+x <- x[, c("lek", "alignment", "historical", "times", "taxa", "sites", "runs", "max_psrf", "min_ess", "branch", "asdsf", "max_clade_difference")]
+x$max_psrf <- sprintf("%.3f", x$max_psrf); x$min_ess <- round(x$min_ess); x$asdsf <- sprintf("%.3f", x$asdsf); x$max_clade_difference <- sprintf("%.2f", x$max_clade_difference)
+kable(x, row.names = FALSE, booktabs = TRUE, longtable = TRUE, linesep = "",
+      col.names = c("Lek", "Alignment", "Record", "Occurrences", "Taxa", "Sites", "Runs", "psrf", "ESS", "Branch rates", "ASDSF", "Max. diff.")) |>
+  (\(k) if (is_latex) kableExtra::kable_styling(k, latex_options = c("repeat_header", "HOLD_position"), font_size = 7) else k)()
+```
 
-**Table S2.** Posterior predictive p-values and effect sizes for all models and test statistics.
+**Table S2.** Two-tailed posterior predictive p-values of the eight test statistics for the 57 relaxed-clock models, calculated excluding ambiguous characters (Watterson's $\theta$ and the number of segregating sites yield the same p-values as the number of invariant sites). Values < 0.05 are marked with an asterisk. Alignment: MAFFT-agnostic (agnostic), MAFFT-optimal (optimal) and PRANK-TN93 (PRANK); Occ.: occurrences per song type (all or bounds); min. and max. pair.: minimum and maximum pairwise difference; max. invar. and max. var.: maximum length of invariant and variable blocks. One-tailed p-values and posterior predictive effect sizes for all statistics are provided as a separate file (TableS2_posterior_predictive.csv).
 
-**Table S3.** Repeatability of the manual delimitation of tonal and trill sections between recordings of the same song type, by the number of years between recordings, and agreement with an independent manual coding.
+```{r table-s2, echo=FALSE}
+stats <- c("Number Invariant Sites", "Min Pairwise Difference", "Max Pairwise Difference", "Tajima-Pi", "Tajima-D",
+           "Number Invariable Block", "Max Invariant Block Length", "Max Variable Block Length")
+short <- c("Invar. sites", "Min. pair.", "Max. pair.", "$\\pi$", "Taj. D", "Invar. blocks", "Max. invar.", "Max. var.")
+if (!is_latex) short <- c("Invar. sites", "Min. pairwise", "Max. pairwise", "π", "Tajima's D", "Invar. blocks", "Max. invar. block", "Max. var. block")
+y <- reshape(s2[s2$statistic %in% stats, c("lek", "alignment", "historical", "occurrences", "statistic", "two_tailed")],
+             idvar = c("lek", "alignment", "historical", "occurrences"), timevar = "statistic", direction = "wide")
+y <- y[order(match(y$lek, c("BR1", "TR1", "HC1", "CCE", "SUR")), y$alignment, match(y$historical, c("full", "recent", "none")), y$occurrences), ]
+for (st in stats) { v <- y[[paste0("two_tailed.", st)]]; y[[paste0("two_tailed.", st)]] <- paste0(sprintf("%.2f", v), ifelse(v < 0.05, "*", "")) }
+y <- y[, c("lek", "alignment", "historical", "occurrences", paste0("two_tailed.", stats))]
+y$occurrences[y$historical == "none"] <- "-"
+y$alignment <- sub("MAFFT-", "", sub("PRANK-TN93", "PRANK", y$alignment))
+kable(y, row.names = FALSE, booktabs = TRUE, longtable = TRUE, linesep = "", escape = FALSE,
+      col.names = c("Lek", "Alignment", "Record", "Occ.", short)) |>
+  (\(k) if (is_latex) kableExtra::kable_styling(k, latex_options = c("repeat_header", "HOLD_position"), font_size = 7) else k)()
+```
+
+**Table S3.** Repeatability of the manual delimitation of tonal and trill sections, and agreement with an independent manual coding made for a previous analysis (different recordings, observer and protocol). Songs were split into 20 equal-length parts, each assigned the broad sound type (tonal sound or trill) of the section covering most of it. Agreement: proportion of the 20 positions with the same broad sound type; kappa: Cohen's unweighted kappa over all positions of all pairs. Song types for the comparison of different song types are not applicable.
+
+```{r table-s3, echo=FALSE}
+z <- s3; z$song_types[is.na(z$song_types)] <- "-"
+kable(z, row.names = FALSE, booktabs = TRUE, linesep = "", digits = 3,
+      col.names = c("Comparison", "Song types", "Pairs", "Agreement", "Kappa")) |>
+  (\(k) if (is_latex) kableExtra::kable_styling(k, latex_options = c("HOLD_position"), font_size = 9) else k)()
+```
 
 **Figure S1.** Absolute fit of the phylogenetic models with test statistics calculated including ambiguous characters (as in Fig. 5).
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{./Figures/FigS1_V2.png}
+\end{figure}
 
 
 

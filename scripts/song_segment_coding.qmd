@@ -643,6 +643,8 @@ rep_row <- function(k, lab) {
 repeatability_years <- rbind(rep_row(same_dy == 1, "1 (consecutive years)"), rep_row(same_dy >= 2 & same_dy <= 5, "2-5"),
                              rep_row(same_dy > 5, "> 5"), rep_row(same_dy > 0, "all pairs"))
 k_rep <- repeatability_years$kappa[1]
+dir.create("./output/song_coding", recursive = TRUE, showWarnings = FALSE)
+write.csv(repeatability_years, "./output/song_coding/repeatability_by_years.csv", row.names = FALSE)
 repeatability_years
 
 ```
@@ -682,6 +684,7 @@ agreement_2019 <- data.frame(
   pairs = c(sum(cross$same), sum(!cross$same), nrow(same), nrow(old_same)),
   agreement = round(c(mean(cross$agree[cross$same]), mean(cross$agree[!cross$same]), mean(a20 == b20), mean(old_agree)), 3),
   kappa = round(c(kappa(xa(cross$same), xb(cross$same)), kappa(xa(!cross$same), xb(!cross$same)), kappa(a20, b20), kappa(oa, ob)), 3))
+write.csv(agreement_2019, "./output/song_coding/agreement_2019_coding.csv", row.names = FALSE)
 agreement_2019
 
 ```

@@ -1,0 +1,8 @@
+"comparison","song_types","pairs","agreement","kappa"
+"Same song type, recordings in consecutive years",35,81,0.943,0.881
+"Same song type, recordings 2-5 years apart",31,99,0.934,0.863
+"Same song type, recordings more than 5 years apart",2,2,0.9,0.801
+"Same song type, recordings any years apart",42,182,0.938,0.871
+"Present vs previous coding, same song type",104,764,0.876,0.747
+"Present vs previous coding, different song types of the same lek",NA,17525,0.682,0.35
+"Previous coding, same song type",188,1178,0.934,0.866

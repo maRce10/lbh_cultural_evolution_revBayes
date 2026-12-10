@@ -1,0 +1,5 @@
+"comparison","song_types","pairs","agreement","kappa"
+"this coding vs 2019, same song type",104,764,0.876,0.747
+"this coding vs 2019, different song types (same lek)",NA,17525,0.682,0.35
+"within this coding, same song type",42,182,0.938,0.871
+"within the 2019 coding, same song type",188,1178,0.934,0.866

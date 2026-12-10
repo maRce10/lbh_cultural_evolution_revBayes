@@ -1,0 +1,5 @@
+"years_apart","song_types","pairs","agreement","kappa"
+"1 (consecutive years)",35,81,0.943,0.881
+"2-5",31,99,0.934,0.863
+"> 5",2,2,0.9,0.801
+"all pairs",42,182,0.938,0.871
