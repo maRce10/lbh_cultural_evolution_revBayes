@@ -6,12 +6,14 @@
 # Both the stationary frequencies and exchangeability rates #
 # are drawn from uniform Dirichlet distributions #
 
-# First the stationary frequencies of the 6 segment types #
-sf_hp <- v(1,1,1,1,1,1)
+# First the stationary frequencies of the 5 segment types (d, f, p, s, u) #
+# (the 57 final models were run with 6 frequencies, one for a state absent from the data;
+#  5-state runs of the same datasets gave the same estimates, see scripts/revbayes_beast2_comparison) #
+sf_hp <- v(1,1,1,1,1)
 sf ~ dnDirichlet(sf_hp)
 
-# Then the exchangeability rates = 15 for 6 segment types#
-er_hp <- v(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)
+# Then the exchangeability rates = 10 for 5 segment types #
+er_hp <- v(1,1,1,1,1,1,1,1,1,1)
 er ~ dnDirichlet(er_hp)
 
 moves.append( mvSimplexElementScale(er, alpha=10.0, weight=20.0) )
