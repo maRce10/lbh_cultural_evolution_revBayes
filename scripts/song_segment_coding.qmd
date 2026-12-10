@@ -627,6 +627,26 @@ data.frame(measure = c("5 ms sequences, similarity", "20 equal-length parts, pos
 ```
 
 
+## Repeatability of the broad sections
+
+Repeatability of the manual tone and trill sections, measured as the position-by-position agreement (20 equal-length parts, as above) between recordings of the same song type, grouped by the number of years between them. No song type has two recordings from the same year, so recordings from consecutive years are the closest copies available. Consecutive years is the repeatability reported in the paper.
+
+```{r repeatability by years}
+
+yr <- setNames(rec$year, rec$ID)
+same_dy <- abs(yr[same[, 1]] - yr[same[, 2]])
+rep_row <- function(k, lab) {
+  a <- unlist(B20[same[k, 1]]); b <- unlist(B20[same[k, 2]])
+  data.frame(years_apart = lab, song_types = length(unique(rec$lek.song.type[match(same[k, 1], rec$ID)])),
+             pairs = sum(k), agreement = round(mean(a == b), 3), kappa = round(kappa(a, b), 3))
+}
+repeatability_years <- rbind(rep_row(same_dy == 1, "1 (consecutive years)"), rep_row(same_dy >= 2 & same_dy <= 5, "2-5"),
+                             rep_row(same_dy > 5, "> 5"), rep_row(same_dy > 0, "all pairs"))
+k_rep <- repeatability_years$kappa[1]
+repeatability_years
+
+```
+
 ## Agreement with the earlier manual coding
 
 The first version of the study coded each song by hand into 20 equal-length segments (`complete_segment_analysis_nov-2019.RDS`, 697 renditions, other recordings of the same song types). Here the manual broad sections of step 1 are also split into 20 equal-length parts (as above), and both codings are reduced to tone vs trill, the only distinction both share as manual annotations. Each recording is compared position by position with every 2019 rendition of the same song type. The baselines are recordings vs 2019 renditions of other song types from the same lek, and the agreement within each coding between copies of the same song type.
@@ -722,6 +742,7 @@ cat("\n\n:::\n\n")
 - `r nrow(rec)` recordings of `r nrow(by_type)` song types were coded as sequences of `r segment_ms` ms segments (median length `r median(rec$length)`, range `r min(rec$length)` - `r max(rec$length)`) with 5 states: fast and slow trills (< `r trill_cut_ms` ms and ≥ `r trill_cut_ms` ms trill period, measured over each trill section) and descending, flat and ascending tones (slope thresholds of ±`r tone_cut` kHz/s, measured per segment in a `r 2 * tone_window_ms + segment_ms` ms window)
 - Copies of the same song type have a mean similarity of `r sprintf("%.3f", mean(same_sim))`, compared with `r sprintf("%.3f", mean(diff_sim))` for different song types from the same lek
 - For the broad categories alone, copies of the same song type have a mean similarity of `r sprintf("%.3f", mean(same_broad))` (`r sprintf("%.3f", mean(diff_broad))` for different song types from the same lek)
+- The manual broad sections are repeatable: recordings of the same song type from consecutive years agree with kappa `r k_rep` (`r sprintf("%.0f%%", 100 * repeatability_years$agreement[1])` of the 20 positions, `r repeatability_years$pairs[1]` pairs of `r repeatability_years$song_types[1]` song types)
 - The manual broad sections agree with the independent manual coding of the first version of the study (20 segments per song, other recordings): kappa `r k_cross` for tone vs trill between copies of the same song type (substantial agreement), somewhat below the agreement between copies within each coding (`r k_new` and `r k_old`)
 - Sequences cover all `r length(rb_types)` song types used in the RevBayes analyses
 
