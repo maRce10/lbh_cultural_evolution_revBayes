@@ -149,9 +149,9 @@ We conducted two independent MCMC runs for each analysis, using the Metropolis-c
 
 ### Model reliability
 
-We used predictive data simulations to test for absolute model fit, also implemented in RevBayes [@hohna2018p3] v.1.2.2. During parameter inference, a Stochastic-Variable-Monitor stored the stochastic variable values for each posterior sample. Then, these values were used to simulate new datasets under the fitted model. We specified a thinning of two for the stochastic variable trace, thus simulating 3 000 datasets for the ‘large’ leks (CCE, SUR) and 1 500 datasets for the ‘small’ leks (BR1, HC1, TR1).
+We used posterior predictive data simulations to test for absolute model fit, also implemented in RevBayes [@hohna2018p3] v.1.4.2. During parameter inference, a Stochastic-Variable-Monitor stored the stochastic variable values for each posterior sample. Then, the values of every third sample were used to simulate new datasets under the fitted model, giving 1,000 simulated datasets per model.
  
-We present data-based test statistics comparing simulated and empirical datasets, as tests of absolute model fit. We calculated 10 such statistics: 1) the number of invariant sites in the alignment, 2) the number of segregating sites in the alignment, 3) the maximum length of invariant blocks, 4) the maximum length of variable blocks, 5) the number of invariant blocks, 6) the maximum pairwise difference between two sequences in an alignment, 7) the minimum pairwise difference between two sequences in an alignment, and three measurements of genetic diversity: 8) Watterson’s $\theta$, an estimate of the population mutation rate [@watterson1975number], 9) Tajima’s D, a statistic used to test departures from neutral evolution [@tajima1989statistical], and 10) $\pi$, the average number of pairwise differences in the alignment, which is used to calculate Tajima’s D and measures character diversity. For more details about these statistics and how they are calculated see Höhna et al. [-@hohna2018p3].
+We present data-based test statistics comparing simulated and empirical datasets, as tests of absolute model fit. We calculated 10 such statistics: 1) the number of invariant sites in the alignment, 2) the number of segregating sites in the alignment, 3) the maximum length of invariant blocks, 4) the maximum length of variable blocks, 5) the number of invariant blocks, 6) the maximum pairwise difference between two sequences in an alignment, 7) the minimum pairwise difference between two sequences in an alignment, and three measurements of genetic diversity: 8) Watterson’s $\theta$, an estimate of the population mutation rate [@watterson1975number], 9) Tajima’s D, a statistic used to test departures from neutral evolution [@tajima1989statistical], and 10) $\pi$, the average number of pairwise differences in the alignment, which is used to calculate Tajima’s D and measures character diversity. For more details about these statistics and how they are calculated see Höhna et al. [-@hohna2018p3]. Statistics were calculated excluding ambiguous characters (gaps), which are treated as missing data in the likelihood. Because Watterson's $\theta$ and the number of segregating sites yield the same p-values as the number of invariant sites, summaries across statistics only include the remaining eight. We grouped the statistics into those describing variation among songs regardless of segment order (invariant and segregating sites, pairwise differences, $\theta$, $\pi$ and Tajima's D) and those describing the arrangement of variation along songs (number of invariant blocks and maximum length of invariant and variable blocks).
 
 For each test, we report a posterior predictive effect size (PPES) and a two-tailed posterior predictive p-value [@hohna2018p3]. The PPES of each statistic corresponds to the difference between the median of the posterior distribution of simulated datasets and the empirical value, normalized by the standard deviation of the posterior distribution [@hohna2018p3]. The two-tailed posterior predictive p-value is calculated by first obtaining lower- and upper-tail p-values and multiplying the smaller of the one-tailed p-values by two. The lower one-tailed p-value is the proportion of simulated datasets in which the value for the test statistic is lower than or equal to the observed value. The upper one-tailed test is the proportion of simulated datasets in which the value for the test statistic is greater than or equal to the observed value. Especially with small datasets, it is possible that multiple simulated datasets produce the same test statistic as the empirical dataset. In these cases the smaller of the two one-tailed p-values could be greater than 0.5. When this occurred, the posterior predictive p-value was set to 1.
 
@@ -195,87 +195,36 @@ A relaxed clock model of song cultural evolution (in which different song lineag
 
 ### Model reliability
 
-Simulated data under our inference models accurately reflected certain features of most empirical datasets. Namely, the number of segregating and invariant sites, the maximum length of variable and invariant blocks and the minimum pairwise distance between sequences were generally in agreement between simulated and empirical data (Table 1; Fig. 5; Fig. S3-S32). The two measures of song segment diversity (Watterson's $\theta$ and $\pi$), analogous to population genetic diversity, were generally well reproduced by the models with the exception of about a third of the PRANK alignments, and four MAFFT-agnostic alignments, in which simulated data underestimated diversity (Fig. 6; Fig. S23-S29). Consequently, several of these alignments also resulted in relatively low values of Tajima's D in simulated data, consistent with our models overestimating the effect of drift (Fig. S30-32). Finally, the maximum pairwise distance between sequences was the data feature most often in conflict between simulated and empirical datasets (Fig. 7), and was overall underestimated in simulated data (Fig. S20-S22). 
+Data simulated under the fitted models reproduced the variation among songs well, but not the arrangement of this variation along songs (Table 1; Fig. 5). Statistics describing variation among songs regardless of segment order were rarely in conflict with the empirical data: the number of invariant sites differed from simulations in 2 of the 57 models, the minimum pairwise difference in 3, and segment diversity ($\pi$) in none. In contrast, statistics describing runs of adjacent conserved or variable segments often differed: the empirical alignments had fewer invariant blocks than the simulated data in 34 models, and longer invariant and variable blocks in 13 and 10 models, respectively. Because each sound section spans several consecutive 5 ms segments, which tend to change together, empirical variation is clumped along songs, whereas the model assumes that sites evolve independently. 
 
-**Table 1.** Summary of absolute model fit statistics obtained by comparing properties of empirical data to posterior predictive data simulations.
+**Table 1.** Summary of absolute model fit obtained by comparing properties of empirical data to posterior predictive data simulations, for eight test statistics calculated excluding ambiguous characters. PPES: posterior predictive effect size.
 
 ```{r process-p3-results, message=F, echo=F}
-require(tidyverse)
 require(kableExtra)
 
-p3_output_files <- list.files(path = "./output/P3_Results/", recursive = TRUE, pattern = "effectsizes", full.names = TRUE)
+pps <- read.delim("./output/revbayes/pps/pps_results.tsv")
+# statistics excluding ambiguous characters; theta and segregating sites are redundant with invariant sites
+pps <- pps[grepl("Excluding Ambiguous", pps$statistic), ]
+pps$statistic <- sub(" Excluding Ambiguous", "", pps$statistic)
+pps <- pps[!pps$statistic %in% c("Theta", "Segregating-Sites"), ]
+pps$Align <- factor(pps$alignment, levels = c("agnostic", "optimal", "prank"), labels = c("MAFFT-agnostic", "MAFFT-optimal", "PRANK-TN93"))
+pps$Record <- factor(pps$historical, levels = c("full", "recent", "none"), labels = c("Full", "Recent", "None"))
 
-p3_results_l <- lapply(p3_output_files, function(x){
-  
-  Y <- read.csv(file.path(x))
-  Y$model <- sapply(strsplit(x, "/results_", fixed = TRUE), "[", 2)
-  Y$model <- sapply(strsplit(Y$model, "/data", fixed = TRUE), "[", 1)
-  
-  return(Y)
-})
-
-p3_results <- do.call(rbind, p3_results_l)
-
-p3_results$Lek <- sapply(strsplit(p3_results$model, "_"), "[[", 1)
-p3_results$Lek <- factor(p3_results$Lek, levels = c("BR1", "TR1", "CCE", "HC1", "SUR"))
-
-p3_results$Align <- sapply(strsplit(p3_results$model, "_"), "[[", 2)
-p3_results$Align <- factor(p3_results$Align, levels = c("all.equal", "optimal", "prank"), labels = c("MAFFT-agnostic", "MAFFT-optimal", "PRANK-TN93"))
-
-p3_results$Sampling <- sapply(strsplit(p3_results$model, "_"), "[[", 4)
-p3_results$Sampling[p3_results$Sampling == "full.process"] <- "none"
-p3_results$Sampling <- factor(p3_results$Sampling, levels = c("all", "early", "none"))
-Sampling.labs <- c("all", "earliest", "none")
-names(Sampling.labs) <- c("all", "early", "none") 
-
-p3_results$Record <- sapply(strsplit(p3_results$model, "_"), "[[", 3)
-p3_results$Record <- factor(p3_results$Record, levels= c("old", "new", "no.fossils"), labels = c("Old gapped",  "Recent complete", "None"))
-
-p3_results$signif <- ifelse(p3_results$Two.tailed < 0.05, " < 0.05", " >= 0.05")
-p3_results$Two.tailed.adj <- ifelse(p3_results$Two.tailed > 1, 1, p3_results$Two.tailed)
-p3_results$signif <- factor(p3_results$signif, levels = c(" >= 0.05", " < 0.05"))
-
-# First, get the summary statistics except percent
-p3_summ_base <- aggregate(
-  Effect.Size ~ Align + Record,
-  data = p3_results,
-  FUN = function(x) c(
-    mean = mean(x, na.rm = TRUE),
-    sd = sd(x, na.rm = TRUE),
-    min = min(x, na.rm = TRUE),
-    max = max(x, na.rm = TRUE)
-  )
-)
-
-# Convert the matrix columns to separate columns
-p3_summ_base <- cbind(
-  p3_summ_base[, c("Align", "Record")],
-  as.data.frame(p3_summ_base$Effect.Size)
-)
-
-# Calculate percent separately
-percent_data <- aggregate(
-  signif ~ Align + Record,
-  data = p3_results,
-  FUN = function(x) length(x[x == " >= 0.05"]) / length(x)
-)
-
-# Rename the percent column
-colnames(percent_data)[3] <- "percent"
-
-# Merge the two dataframes
-p3_summ <- merge(p3_summ_base, percent_data, by = c("Align", "Record"))
-
-p3_summ <- p3_summ[order(p3_summ$Align, p3_summ$Record),]
+p3_summ <- do.call(rbind, lapply(split(pps, list(pps$Align, pps$Record), drop = TRUE), function(z)
+  data.frame(Align = z$Align[1], Record = z$Record[1], models = length(unique(paste(z$lek, z$times))),
+             mean = mean(z$effect_size, na.rm = TRUE), sd = sd(z$effect_size, na.rm = TRUE),
+             min = min(z$effect_size, na.rm = TRUE), max = max(z$effect_size, na.rm = TRUE),
+             percent = 100 * mean(z$two_tailed >= 0.05))))
+p3_summ <- p3_summ[order(p3_summ$Align, p3_summ$Record), ]
 
 p3_summ |>
-kbl(booktabs =T, linesep="", row.names = F, align = c("l", "l", "r", "r", "r", "r", "r"), col.names = c("Alignment", "Historical record", "Mean PPE", "SD", "Min", "Max", "Percent p-value > 0.05"), digits = 2 ) |>
-kable_styling(latex_options =c("striped",  "HOLD_position"))
+kbl(booktabs = T, linesep = "", row.names = F, align = c("l", "l", "r", "r", "r", "r", "r", "r"), col.names = c("Alignment", "Historical record", "Models", "Mean PPES", "SD", "Min", "Max", "Percent p-value $\\geq$ 0.05"), digits = c(0, 0, 0, 2, 2, 2, 2, 0), escape = FALSE) |>
+kable_styling(latex_options = c("striped", "HOLD_position"))
 
 ```
 
 
-Discrepancies between empirical and simulated data were found in all leks and alignment strategies (Fig. S3-S32). For the same lek and historical record, PRANK-TN93 alignments tended to result in relatively high song-segment diversity ($\pi$), in both empirical and simulated datasets. Nonetheless, such high song diversity was often underestimated, while the strength of drift in these alignments was overestimated, particularly in the TR1 lek (Fig. 6; Fig. S27-32). Similarly, where estimates of the maximum pairwise distance between songs were highest, mainly in PRANK-TN93 and MAFFT-optimal alignments, such song divergence tended to be underestimated (Fig. 7; Fig. S20-22).
+The maximum pairwise difference between songs was larger in the empirical data than in simulations in 11 models, 7 of them with the PRANK-TN93 alignment, and so was Tajima's D in 6 models, all with the PRANK-TN93 alignment and the full historical record. Overall, at least one statistic differed from simulations in 44 of the 57 models. Conflicts were more frequent with the PRANK-TN93 alignment (25% of tests, vs 15% and 13% with the MAFFT-agnostic and MAFFT-optimal alignments) and with the full historical record (22% of tests, vs 15% with recent records only and 17% without historical records), and were found in all leks (10 to 25% of tests).
 
 
 
