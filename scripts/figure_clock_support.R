@@ -1,6 +1,6 @@
 # Figure 4 of the manuscript: relative fit of the relaxed vs global clock.
-# Adapted from the clock chunks of Figures_and_tables.Rmd; the innermost lines mark
-# natural log Bayes factors of +-1, the threshold for support used in the text.
+# Adapted from the clock chunks of Figures_and_tables.Rmd; the lines mark
+# the thresholds of Jeffreys (1961): 0.5 (substantial), 1 (strong) and 2 (decisive).
 # Run from the project root.
 library(tidyverse)
 library(rcartocolor)
@@ -16,7 +16,7 @@ clck <- ml |>
          alignment = fct_recode(alignment, "MAFFT-agnostic" = "agnostic", "MAFFT-optimal" = "optimal", "PRANK-TN93" = "prank"))
 stopifnot(!anyNA(clck$log10BF))
 
-threshold <- log10(exp(1))
+threshold <- 0.5
 
 p <- ggplot(clck, aes(y = log10BF, x = times, fill = alignment, color = alignment)) +
   geom_hline(yintercept = 0, color = "grey", lty = 3) +
