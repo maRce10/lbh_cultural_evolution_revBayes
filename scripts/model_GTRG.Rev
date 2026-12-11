@@ -8,7 +8,7 @@
 
 # First the stationary frequencies of the 5 segment types (d, f, p, s, u) #
 # (the 57 final models were run with 6 frequencies, one for a state absent from the data;
-#  5-state runs of the same datasets gave the same estimates, see scripts/revbayes_beast2_comparison) #
+#  5-state runs of six of these datasets gave nearly identical estimates, see scripts/revbayes_beast2_comparison) #
 sf_hp <- v(1,1,1,1,1)
 sf ~ dnDirichlet(sf_hp)
 
